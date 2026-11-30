@@ -2364,7 +2364,7 @@
       // BYOK yang ditempel pengguna lewat tombol "Kunci Gemini".
       const ENV_API_KEY = "";
       const TEXT_MODEL_FALLBACKS = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.0-flash'];
-      const IMAGE_MODEL_FALLBACKS = ['gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation'];
+      const IMAGE_MODEL_FALLBACKS = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image', 'gemini-3-pro-image'];
       function effectiveApiKey() {
         if (typeof ENV_API_KEY === 'string' && ENV_API_KEY.trim().length > 8) return ENV_API_KEY.trim();
         return (state.apiKey && state.apiKey.trim().length > 8) ? state.apiKey.trim() : '';
@@ -4545,6 +4545,7 @@
 
         let response = null;
         let lastModelError = null;
+        let saw429 = false;
         for (const model of IMAGE_MODEL_FALLBACKS) {
           response = await fetch(geminiModelUrl(model, key), {
             method: 'POST',
@@ -4566,11 +4567,17 @@
             throw new Error(`Kunci Gemini API ditolak atau tidak valid (HTTP ${response.status}). ${apiMsg}`.trim());
           }
           if (response.status === 429) {
-            throw new Error('Kuota permintaan Gemini Image sementara penuh (HTTP 429). Tunggu beberapa saat lalu coba lagi.');
+            saw429 = true;
+            lastModelError = new Error(`Kuota model ${model} penuh (HTTP 429).`);
+            response = null;
+            continue;
           }
           throw new Error(`Permintaan gambar ke Gemini gagal (HTTP ${response.status}). ${apiMsg}`.trim());
         }
-        if (!response) throw lastModelError || new Error('Semua model gambar gagal dicoba.');
+        if (!response) {
+          if (saw429) throw new Error('Kuota gambar Gemini habis (HTTP 429) di semua model yang dicoba. Ini kuota harian free tier — coba lagi besok, atau pakai kunci dari akun Google lain.');
+          throw lastModelError || new Error('Semua model gambar gagal dicoba.');
+        }
 
         const data = await response.json();
         const parts = data?.candidates?.[0]?.content?.parts || [];
