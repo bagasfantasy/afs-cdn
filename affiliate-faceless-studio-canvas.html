@@ -2017,6 +2017,28 @@
           </fieldset>
 
           <fieldset class="choice-group">
+            <legend class="fieldset-legend">Format</legend>
+            <div class="choice-grid">
+              <div class="choice-option">
+                <input type="radio" name="format" id="format-video3060" value="video_30_60" checked>
+                <label for="format-video3060">Video 30–60 dtk</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="format" id="format-video15" value="video_15">
+                <label for="format-video15">Video 15 dtk</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="format" id="format-live" value="live_3_5">
+                <label for="format-live">LIVE 3–5 mnt</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="format" id="format-carousel" value="carousel_9">
+                <label for="format-carousel">Carousel 9 Slide</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
             <legend class="fieldset-legend">Gaya Bahasa</legend>
             <div class="choice-grid">
               <div class="choice-option">
@@ -2259,6 +2281,16 @@
                 <option value="hard_selling">Hard-Selling</option>
               </select>
             </div>
+          </div>
+
+          <div class="field">
+            <label for="b-format">Format</label>
+            <select id="b-format" class="select">
+              <option value="video_30_60">Video 30–60 dtk</option>
+              <option value="video_15">Video 15 dtk (Hook Cepat)</option>
+              <option value="live_3_5">LIVE 3–5 menit</option>
+              <option value="carousel_9">Carousel 9 Slide</option>
+            </select>
           </div>
 
           <div class="field">
@@ -2883,6 +2915,25 @@
         }
       };
 
+      const FORMAT_META = {
+        video_30_60: {
+          label: 'Video 30–60 dtk',
+          instruction: ''
+        },
+        video_15: {
+          label: 'Video 15 dtk (Hook Cepat)',
+          instruction: 'ATURAN FORMAT 15 DETIK: abaikan aturan 5, 8, dan 12. Naskah hanya 15 detik: Hook (00:00-00:03), 1 kalimat masalah (00:03-00:08), 1 kalimat demo/bukti (00:08-00:12), CTA singkat "cek keranjang kuning" (00:12-00:15). Teks VO maksimal 40 kata. scriptBeats cukup 3 item. onScreenText cukup 2 sampai 3 baris. flowPrompts tetap dibuat per beat (3 klip).'
+        },
+        live_3_5: {
+          label: 'LIVE 3–5 menit',
+          instruction: 'ATURAN FORMAT LIVE 3-5 MENIT: abaikan aturan 5, 6, 8, 12, dan 13. Naskah LIVE untuk dibaca seller sambil live di TikTok Shop/Shopee Live, durasi 3 sampai 5 menit. scriptBeats berisi 6 segmen, field time berupa rentang menit (misal "0:00-0:30"): (1) Sapaan & pembuka live, (2) Perkenalan produk, (3) Demo dipakai, (4) Jawab 2-3 pertanyaan yang sering ditanya, (5) Promo & CTA keranjang kuning, (6) Penutup & ajakan follow. voiceOver berisi naskah live lengkap, 300 sampai 450 kata, dengan jeda natural antar segmen. onScreenText berisi 4 sampai 6 teks pin/komentar yang bisa ditempel saat live (field time berupa menit, misal "1:00"). flowPrompts: isi array kosong, karena live tidak memakai klip Flow. Caption dan hashtags tetap dibuat.'
+        },
+        carousel_9: {
+          label: 'Carousel 9 Slide',
+          instruction: 'ATURAN FORMAT CAROUSEL 9 SLIDE: abaikan aturan 5, 7, 8, 12, dan 13. Output berupa carousel foto 9 slide untuk TikTok (bukan video). scriptBeats berisi tepat 9 item, field time diisi "Slide 1" sampai "Slide 9", field section diisi judul slide, field spoken diisi TEKS SLIDE (maksimal 12 kata per slide), field visual diisi IDE GAMBAR untuk slide itu (foto produk, flat lay, try-on, atau close-up detail). Slide 1 = hook besar, slide 2-8 = keunggulan dan bukti, slide 9 = CTA "cek keranjang kuning". voiceOver: isi dengan teks semua slide digabung, satu slide per baris. onScreenText: isi array kosong. flowPrompts: isi array kosong. Caption dan hashtags tetap dibuat.'
+        }
+      };
+
       const TONE_META = {
         santai: {
           label: 'Santai',
@@ -3168,6 +3219,7 @@
         bCategory: document.getElementById('b-category'),
         bStyle: document.getElementById('b-style'),
         bMode: document.getElementById('b-mode'),
+        bFormat: document.getElementById('b-format'),
         bAngle: document.getElementById('b-angle'),
         bTone: document.getElementById('b-tone'),
         bNote: document.getElementById('b-note'),
@@ -3339,6 +3391,13 @@
         const styleLabel = STYLE_META[pkg.input.style]?.label || pkg.input.style;
         const modeLabel = MODE_META[pkg.input.mode]?.label || pkg.input.mode;
         const toneLabel = TONE_META[pkg.input.tone]?.label || '';
+        const formatLabel = FORMAT_META[pkg.input.format]?.label || 'Video 30–60 dtk';
+        const isCarouselFmt = pkg.input.format === 'carousel_9';
+        const isLiveFmt = pkg.input.format === 'live_3_5';
+        const scriptHeading = isCarouselFmt ? 'Carousel 9 Slide' : isLiveFmt ? 'Naskah LIVE (3-5 Menit)' : (pkg.input.format === 'video_15' ? 'Naskah Video (15 Detik)' : 'Naskah Video (30-60 Detik)');
+        const voHeading = isCarouselFmt ? 'Teks Carousel Lengkap' : isLiveFmt ? 'Naskah LIVE Lengkap' : 'Teks Voice-Over (Siap Baca)';
+        const ostHeading = isLiveFmt ? 'Teks Pin / Komentar Saat Live' : 'Teks di Layar (On-Screen Text)';
+        const durationLine = isCarouselFmt ? '9 slide' : `~${estimateDurationSeconds(pkg.voiceOver)} detik (${countWords(pkg.voiceOver)} kata)`;
         const activeHook = pkg.hooks[pkg.selectedHookIndex || 0] || pkg.hooks[0];
 
         const lines = [];
@@ -3347,8 +3406,8 @@
           if (pkg.isDemo) lines.push('> Catatan: Ini adalah paket contoh mode demo.');
           lines.push(`- **Platform:** ${pkg.input.platform}`);
           lines.push(`- **Harga:** ${pkg.input.price}`);
-          lines.push(`- **Kategori:** ${catLabel} | **Gaya:** ${styleLabel} | **Mode:** ${modeLabel}`);
-          lines.push(`- **Estimasi Durasi:** ~${estimateDurationSeconds(pkg.voiceOver)} detik (${countWords(pkg.voiceOver)} kata)`);
+          lines.push(`- **Kategori:** ${catLabel} | **Gaya:** ${styleLabel} | **Mode:** ${modeLabel} | **Format:** ${formatLabel}`);
+          lines.push(`- **Estimasi Durasi:** ${durationLine}`);
           lines.push('');
           lines.push('## 3 Pilihan Hook');
           pkg.hooks.forEach((h, i) => {
@@ -3356,11 +3415,11 @@
             lines.push(`${i + 1}. **${h.angle}${mark}:** ${h.text}`);
           });
           lines.push('');
-          lines.push('## Naskah Video (30-60 Detik)');
+          lines.push(`## ${scriptHeading}`);
           pkg.scriptBeats.forEach((b) => {
             lines.push(`### ${b.time} | ${b.section}`);
             lines.push(`- **Visual:** ${b.visual}`);
-            lines.push(`- **Ucapan:** ${b.spoken}`);
+            lines.push(`- **${isCarouselFmt ? 'Teks Slide' : 'Ucapan'}:** ${b.spoken}`);
           });
           lines.push('');
           const flowPrompts = Array.isArray(pkg.flowPrompts) ? pkg.flowPrompts : [];
@@ -3378,10 +3437,11 @@
             lines.push('> Info kuota: Akun Google Flow gratis punya batas harian — cek kuota di akun Google-mu.');
             lines.push('');
           }
-          lines.push('## Teks Voice-Over (Siap Baca)');
+          lines.push(`## ${voHeading}`);
           lines.push(pkg.voiceOver);
           lines.push('');
-          lines.push('## Teks di Layar (On-Screen Text)');
+          lines.push(`## ${ostHeading}`);
+          if (pkg.onScreenText.length === 0) lines.push('(Tidak ada — format ini tidak memakai teks layar.)');
           pkg.onScreenText.forEach((o) => {
             lines.push(`- \`${o.time}\` ${o.line}`);
           });
@@ -3394,8 +3454,8 @@
           lines.push(`PAKET VIDEO AFFILIATE: ${pkg.input.productName}`);
           if (pkg.isDemo) lines.push('[CONTOH PAKET MODE DEMO]');
           lines.push(`Platform: ${pkg.input.platform} | Harga: ${pkg.input.price}`);
-          lines.push(`Kategori: ${catLabel} | Gaya: ${styleLabel} | Mode: ${modeLabel}`);
-          lines.push(`Estimasi Durasi: ~${estimateDurationSeconds(pkg.voiceOver)} detik`);
+          lines.push(`Kategori: ${catLabel} | Gaya: ${styleLabel} | Mode: ${modeLabel} | Format: ${formatLabel}`);
+          lines.push(`Estimasi Durasi: ${durationLine}`);
           lines.push('');
           lines.push('--- 3 PILIHAN HOOK ---');
           pkg.hooks.forEach((h, i) => {
@@ -3403,11 +3463,11 @@
             lines.push(`${i + 1}. (${h.angle}${mark}) ${h.text}`);
           });
           lines.push('');
-          lines.push('--- NASKAH VIDEO (30-60 DETIK) ---');
+          lines.push(`--- ${scriptHeading.toUpperCase()} ---`);
           pkg.scriptBeats.forEach((b) => {
             lines.push(`[${b.time}] ${b.section}`);
             lines.push(`Visual: ${b.visual}`);
-            lines.push(`Ucapan: ${b.spoken}`);
+            lines.push(`${isCarouselFmt ? 'Teks Slide' : 'Ucapan'}: ${b.spoken}`);
             lines.push('');
           });
           const flowPromptsTxt = Array.isArray(pkg.flowPrompts) ? pkg.flowPrompts : [];
@@ -3425,10 +3485,11 @@
             lines.push('Info kuota: Akun Google Flow gratis punya batas harian — cek kuota di akun Google-mu.');
             lines.push('');
           }
-          lines.push('--- TEKS VOICE-OVER (SIAP BACA) ---');
+          lines.push(`--- ${voHeading.toUpperCase()} ---`);
           lines.push(pkg.voiceOver);
           lines.push('');
-          lines.push('--- TEKS DI LAYAR ---');
+          lines.push(`--- ${ostHeading.toUpperCase()} ---`);
+          if (pkg.onScreenText.length === 0) lines.push('(Tidak ada — format ini tidak memakai teks layar.)');
           pkg.onScreenText.forEach((o) => {
             lines.push(`[${o.time}] ${o.line}`);
           });
@@ -3647,6 +3708,7 @@
         const cat = CATEGORY_META[input.category];
         const style = STYLE_META[input.style];
         const mode = MODE_META[input.mode];
+        const format = FORMAT_META[input.format] || FORMAT_META.video_30_60;
         const tone = TONE_META[input.tone] || TONE_META.santai;
         const angleText = ANGLE_META[input.angle] || ANGLE_META.fokus_manfaat;
 
@@ -3670,6 +3732,7 @@
           `Aturan gaya video (${style.label}): ${style.direction}`,
           `Aturan mode (${mode.label}): ${mode.instruction}`,
           `Aturan gaya bahasa (${tone.label}): ${tone.instruction}`,
+          ...(format.instruction ? [`Aturan format (${format.label}): ${format.instruction}`] : []),
           'Instruksi tambahan pengguna (jika ada) wajib diikuti selama tidak melanggar aturan keras di atas: jangan overclaim, jangan mengarang detail yang tidak ada di data input.',
           ...(input.advantages.length === 0 ? ['Aturan keunggulan kosong: pengguna tidak mengisi keunggulan — turunkan tepat 3 keunggulan dari nama produk dan kategori saja. DILARANG menulis angka, persentase, bahan, atau ukuran spesifik yang tidak ada di input; gunakan keunggulan umum yang aman (tekstur, kemasan, kepraktisan).'] : []),
         ].join('\n');
@@ -3686,6 +3749,7 @@
           `- Kategori: ${cat.label}`,
           `- Gaya Video Faceless: ${style.label}`,
           `- Mode Naskah: ${mode.label}`,
+          `- Format: ${format.label}`,
           `- Gaya Bahasa: ${tone.label}`,
           ...(input.customNote ? [`- Instruksi tambahan dari pengguna (ikuti selama tidak melanggar aturan keras): ${input.customNote}`] : [])
         ].join('\n');
@@ -3954,6 +4018,7 @@
           category: document.querySelector('input[name="category"]:checked')?.value || 'skincare',
           style: document.querySelector('input[name="style"]:checked')?.value || 'review_ugc',
           mode: document.querySelector('input[name="mode"]:checked')?.value || 'review_jujur',
+          format: document.querySelector('input[name="format"]:checked')?.value || 'video_30_60',
           tone: document.querySelector('input[name="tone"]:checked')?.value || 'santai',
           customNote: document.getElementById('custom-note').value.trim()
         };
@@ -3986,6 +4051,8 @@
         if (modeRadio) modeRadio.checked = true;
         const toneRadio = document.querySelector(`input[name="tone"][value="${input.tone || 'santai'}"]`);
         if (toneRadio) toneRadio.checked = true;
+        const formatRadio = document.querySelector(`input[name="format"][value="${input.format || 'video_30_60'}"]`);
+        if (formatRadio) formatRadio.checked = true;
         document.getElementById('custom-note').value = input.customNote || '';
 
         updateCategoryHint();
@@ -4012,7 +4079,7 @@
           container.innerHTML = `
             <div class="state-box">
               <h2>Paket video akan muncul di sini</h2>
-              <p>Setelah data produk diisi dan kamu klik <strong>Buat Paket Video</strong>, bagian ini menampilkan 3 pilihan hook spesifik, naskah 30 sampai 60 detik per adegan, teks voice-over siap baca, teks di layar, caption, dan pemeriksaan klaim aman.</p>
+              <p>Setelah data produk diisi dan kamu klik <strong>Buat Paket Video</strong>, bagian ini menampilkan 3 pilihan hook spesifik, naskah video / LIVE / carousel, teks voice-over siap baca, teks di layar, caption, dan pemeriksaan klaim aman.</p>
               <div class="state-actions">
                 <button type="button" class="btn btn-primary" id="empty-demo-btn">Muat Contoh Paket Demo (Tanpa Kunci API)</button>
                 <button type="button" class="btn btn-secondary" id="empty-key-btn">Pasang Kunci Gemini</button>
@@ -4069,7 +4136,15 @@
         const styleLabel = STYLE_META[pkg.input.style]?.label || pkg.input.style;
         const modeLabel = MODE_META[pkg.input.mode]?.label || pkg.input.mode;
         const toneLabel = TONE_META[pkg.input.tone]?.label || '';
+        const formatLabel = FORMAT_META[pkg.input.format]?.label || '';
+        const isCarousel = pkg.input.format === 'carousel_9';
+        const isLive = pkg.input.format === 'live_3_5';
         const durationSec = estimateDurationSeconds(pkg.voiceOver);
+        const durationLabel = isCarousel ? '9 slide' : (durationSec >= 60 ? `${Math.floor(durationSec / 60)}:${String(durationSec % 60).padStart(2, '0')} mnt` : `~${durationSec} dtk`);
+        const hooksHeading = isLive ? '3 Pilihan Pembuka Live' : isCarousel ? '3 Pilihan Hook Slide 1' : '3 Pilihan Hook Spesifik (0 sampai 5 Detik Pertama)';
+        const scriptHeading = isCarousel ? 'Carousel 9 Slide' : isLive ? 'Naskah LIVE 3–5 Menit' : (pkg.input.format === 'video_15' ? 'Naskah Video 15 Detik' : 'Naskah Video 30 sampai 60 Detik');
+        const voHeading = isCarousel ? 'Teks Carousel Lengkap' : isLive ? 'Naskah LIVE Lengkap (Siap Baca)' : 'Teks Voice-Over (Siap Baca Sekali Take)';
+        const ostHeading = isLive ? 'Teks Pin / Komentar Saat Live' : 'Teks di Layar (On-Screen Text)';
         const wordCount = countWords(pkg.voiceOver);
         const safety = runSafetyAndSlopCheck(pkg);
 
@@ -4099,7 +4174,7 @@
             </div>
             <div class="beat-body">
               <div class="beat-visual"><strong>Visual / Shot:</strong> ${escapeHtml(b.visual)}</div>
-              <p class="beat-spoken"><strong>Ucapan:</strong> ${escapeHtml(b.spoken)}</p>
+              <p class="beat-spoken"><strong>${isCarousel ? 'Teks Slide:' : 'Ucapan:'}</strong> ${escapeHtml(b.spoken)}</p>
             </div>
           </div>
         `).join('');
@@ -4138,7 +4213,7 @@
                 </div>
               `;
             }).join('')
-          : `<div class="flow-note">Proyek ini belum memiliki prompt Google Flow (kemungkinan tersimpan sebelum fitur Flow ditambahkan). Buat ulang paket untuk menghasilkan prompt Flow otomatis.</div>`;
+          : `<div class="flow-note">${isLive ? 'Format LIVE tidak memakai prompt Google Flow — naskah dibacakan langsung saat live.' : isCarousel ? 'Format carousel tidak memakai prompt Google Flow — slide memakai foto (bisa dari Generator Gambar Produk).' : 'Proyek ini belum memiliki prompt Google Flow (kemungkinan tersimpan sebelum fitur Flow ditambahkan). Buat ulang paket untuk menghasilkan prompt Flow otomatis.'}</div>`;
 
         const tagsHtml = (pkg.hashtags || []).map((t) => `<span class="hashtag-chip">${escapeHtml(t)}</span>`).join('');
 
@@ -4159,7 +4234,8 @@
               <span class="meta-tag">${escapeHtml(styleLabel)}</span>
               <span class="meta-tag">${escapeHtml(modeLabel)}</span>
               ${toneLabel ? `<span class="meta-tag">${escapeHtml(toneLabel)}</span>` : ''}
-              <span class="meta-tag mono">~${durationSec} dtk (${wordCount} kata)</span>
+              ${formatLabel ? `<span class="meta-tag">${escapeHtml(formatLabel)}</span>` : ''}
+              <span class="meta-tag mono">${durationLabel} (${wordCount} kata)</span>
             </div>
             <h2 class="output-title">${escapeHtml(pkg.input.productName)}</h2>
             <div class="output-toolbar">
@@ -4175,7 +4251,7 @@
 
           <section class="package-section" aria-labelledby="sec-hooks">
             <div class="section-head">
-              <h3 id="sec-hooks">3 Pilihan Hook Spesifik (0 sampai 5 Detik Pertama)</h3>
+              <h3 id="sec-hooks">${hooksHeading}</h3>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-all-hooks">Salin 3 Hook</button>
             </div>
             <div class="hook-list">${hooksHtml}</div>
@@ -4183,7 +4259,7 @@
 
           <section class="package-section" aria-labelledby="sec-script">
             <div class="section-head">
-              <h3 id="sec-script">Naskah Video 30 sampai 60 Detik</h3>
+              <h3 id="sec-script">${scriptHeading}</h3>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-script">Salin Naskah</button>
             </div>
             <div class="beat-list">${beatsHtml}</div>
@@ -4195,7 +4271,7 @@
               <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-all-flow" ${flowPrompts.length === 0 ? 'disabled' : ''}>Salin Semua Prompt Flow</button>
             </div>
             <div class="flow-list">${flowHtml}</div>
-            <div class="flow-note">
+            ${(!isLive && !isCarousel) ? `<div class="flow-note">
               <div><strong>Cara Pakai Google Flow:</strong></div>
               <ol style="margin:6px 0 0; padding-left:20px;">
                 <li>Salin prompt per klip (tombol Salin di tiap klip) atau semua sekaligus.</li>
@@ -4207,12 +4283,12 @@
               <div style="margin-top:6px;">Kalau tombol Salin tidak merespons, jendela salin manual akan terbuka — teks sudah terpilih, tinggal Ctrl+C.</div>
               ${hasLongBeat ? '<div><strong>Catatan Durasi:</strong> Klip lebih dari 8 detik perlu di-loop atau diperpanjang di editor.</div>' : ''}
               <div><strong>Info Kuota:</strong> Akun Google Flow gratis punya batas harian — cek kuota di akun Google-mu.</div>
-            </div>
+            </div>` : ''}
           </section>
 
           <section class="package-section" aria-labelledby="sec-vo">
             <div class="section-head">
-              <h3 id="sec-vo">Teks Voice-Over (Siap Baca Sekali Take)</h3>
+              <h3 id="sec-vo">${voHeading}</h3>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-vo">Salin VO</button>
             </div>
             <div class="vo-box">${escapeHtml(pkg.voiceOver)}</div>
@@ -4220,10 +4296,10 @@
 
           <section class="package-section" aria-labelledby="sec-ost">
             <div class="section-head">
-              <h3 id="sec-ost">Teks di Layar (On-Screen Text)</h3>
+              <h3 id="sec-ost">${ostHeading}</h3>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-ost">Salin Teks Layar</button>
             </div>
-            <ul class="ost-list">${ostHtml}</ul>
+            <ul class="ost-list">${ostHtml || '<li class="ost-item"><span>Tidak ada teks layar — carousel memakai teks slide.</span></li>'}</ul>
           </section>
 
           <section class="package-section" aria-labelledby="sec-caption">
@@ -5418,6 +5494,7 @@
             category: els.bCategory.value,
             style: els.bStyle.value,
             mode: els.bMode.value,
+            format: els.bFormat.value,
             tone: els.bTone.value,
             customNote: els.bNote.value.trim()
           };
