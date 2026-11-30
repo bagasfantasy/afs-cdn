@@ -4617,12 +4617,10 @@
           showToast('Unggah foto produk dulu');
           return;
         }
-        if (!effectiveApiKey()) {
-          showToast('Pasang kunci Gemini API dulu untuk membuat gambar produk.');
-          openKeyModal();
-          return;
-        }
-
+        // Tanpa kunci pun tetap dicoba dulu: di dalam Gemini Canvas, kunci kadang
+        // disuntik/disalurkan environment (pola AffiliateGo), jadi generate bisa
+        // jalan tanpa kunci tempelan. Kalau API menolak, catch di bawah yang
+        // akan membuka modal kunci.
         const preset = IMAGE_PRESETS.find((p) => p.id === state.imageGen.selectedPresetId) || IMAGE_PRESETS[0];
         const aspectRatio = els.imgAspectRatio ? els.imgAspectRatio.value : '9:16';
         const productNote = els.imgProductNote ? els.imgProductNote.value.trim() : '';
@@ -4656,6 +4654,10 @@
           state.imageGen.status = 'error';
           state.imageGen.error = err.message || 'Gagal menghubungi Gemini Image API.';
           renderImageStudio();
+          if (!effectiveApiKey() && /ditolak atau tidak valid/i.test(err.message || '')) {
+            showToast('Pasang kunci Gemini API dulu untuk membuat gambar produk.');
+            openKeyModal();
+          }
         } finally {
           els.btnGenerateImage.disabled = false;
         }
