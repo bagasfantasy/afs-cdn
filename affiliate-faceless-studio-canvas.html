@@ -3164,7 +3164,8 @@
           error: null,
           progress: null, // { done, total } saat loading
           results: [] // { id, presetId, presetLabel, aspectRatio, mimeType, dataUrl, createdAt, mode, videoPrompt? }
-        }
+        },
+        beatImages: { pkgId: null, items: {}, generatingAll: false, progress: null } // gambar per adegan: items[beatIdx] = { variations: [{id,dataUrl,mimeType,createdAt}], activeId, status, error }
       };
 
       // DOM References
@@ -4216,6 +4217,55 @@
             }).join('')
           : `<div class="flow-note">${isLive ? 'Format LIVE tidak memakai prompt Google Flow — naskah dibacakan langsung saat live.' : isCarousel ? 'Format carousel tidak memakai prompt Google Flow — slide memakai foto (bisa dari Generator Gambar Produk).' : 'Proyek ini belum memiliki prompt Google Flow (kemungkinan tersimpan sebelum fitur Flow ditambahkan). Buat ulang paket untuk menghasilkan prompt Flow otomatis.'}</div>`;
 
+        // Gambar per Adegan — hanya untuk format video (bukan LIVE/carousel).
+        const showBeatImages = !isLive && !isCarousel;
+        if (state.beatImages.pkgId !== pkg.id) state.beatImages = { pkgId: pkg.id, items: {}, generatingAll: false, progress: null };
+        const beatItems = state.beatImages.items;
+        const hasRefPhoto = !!state.imageGen.refFile;
+        const beatImagesHtml = showBeatImages ? `
+          <section class="package-section" aria-labelledby="sec-beat-images">
+            <div class="section-head">
+              <h3 id="sec-beat-images">Gambar per Adegan (Frame Awal Video)</h3>
+              ${hasRefPhoto ? `<button type="button" class="btn btn-secondary btn-sm" id="btn-generate-all-beats" ${state.beatImages.generatingAll ? 'disabled' : ''}>Generate Semua Gambar Adegan</button>` : ''}
+            </div>
+            <div class="flow-note">Satu gambar untuk tiap adegan, digenerate dari foto produk + prompt Flow adegan itu — jadi gambarnya nyambung sama naskah, bukan foto generik. Gambar dipakai sebagai frame awal di Google Flow (image-to-video). Tiap gambar = 1 panggilan API; kalau kuota habis (429), coba lagi besok. Tiap adegan bisa punya sampai 4 variasi — kalau kurang cocok, generate ulang dan pilih yang paling pas.</div>
+            ${state.beatImages.progress ? `<p>Generating ${state.beatImages.progress.done} dari ${state.beatImages.progress.total} adegan…</p>` : ''}
+            ${!hasRefPhoto ? `
+              <div class="flow-note">Butuh foto produk dulu — upload di tab Gambar Produk, lalu balik ke sini. <button type="button" class="btn btn-secondary btn-sm" id="btn-beat-upload-photo">Upload Foto Produk</button></div>
+            ` : `
+              <div class="image-results-grid">
+                ${pkg.scriptBeats.map((b, idx) => {
+                  const item = beatItems[idx] || { variations: [], activeId: null, status: 'empty', error: '' };
+                  const active = item.variations.find((v) => v.id === item.activeId) || item.variations[item.variations.length - 1] || null;
+                  const flowPrompt = (pkg.flowPrompts || [])[idx]?.prompt || '';
+                  return `
+                    <article class="image-result-card">
+                      <div class="image-result-media">
+                        ${active ? `<img src="${active.dataUrl}" alt="Gambar adegan ${escapeHtml(b.section)}">` : `<div class="state-box"><p>Belum ada gambar untuk adegan ini.</p></div>`}
+                      </div>
+                      <div class="image-result-body">
+                        <div class="output-meta-row">
+                          <span class="meta-tag mono">${escapeHtml(b.time)}</span>
+                          <span class="meta-tag">${escapeHtml(b.section)}</span>
+                          ${item.status === 'loading' ? '<span class="meta-tag">Generating…</span>' : ''}
+                          ${item.status === 'error' ? '<span class="meta-tag demo">Gagal</span>' : ''}
+                        </div>
+                        ${item.variations.length > 1 ? `<div class="output-meta-row">${item.variations.map((v, vi) => `<button type="button" class="btn btn-ghost btn-sm" data-beat-action="pick-variation" data-idx="${idx}" data-vid="${escapeHtml(v.id)}">Variasi ${vi + 1}${v.id === item.activeId ? ' ✓ dipakai' : ''}</button>`).join('')}</div>` : ''}
+                        ${item.status === 'error' && item.error ? `<p>${escapeHtml(item.error)}</p>` : ''}
+                        <div class="image-result-actions">
+                          <button type="button" class="btn btn-primary btn-sm" data-beat-action="generate" data-idx="${idx}" ${item.status === 'loading' || state.beatImages.generatingAll ? 'disabled' : ''}>${item.variations.length ? 'Generate Ulang' : 'Generate Gambar'}</button>
+                          ${active && flowPrompt ? `<button type="button" class="btn btn-secondary btn-sm" data-beat-action="video-prompt" data-idx="${idx}">Salin Prompt Video</button>` : ''}
+                          ${active ? `<button type="button" class="btn btn-secondary btn-sm" data-beat-action="download" data-idx="${idx}">Unduh Gambar</button>` : ''}
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+        ` : '';
+
         const tagsHtml = (pkg.hashtags || []).map((t) => `<span class="hashtag-chip">${escapeHtml(t)}</span>`).join('');
 
         const safetyHtml = safety.ok
@@ -4266,6 +4316,8 @@
             <div class="beat-list">${beatsHtml}</div>
           </section>
 
+          ${beatImagesHtml}
+
           <section class="package-section" aria-labelledby="sec-flow">
             <div class="section-head">
               <h3 id="sec-flow">Prompt Video Google Flow</h3>
@@ -4277,7 +4329,7 @@
               <ol style="margin:6px 0 0; padding-left:20px;">
                 <li>Salin prompt per klip (tombol Salin di tiap klip) atau semua sekaligus.</li>
                 <li>Buka <a href="https://flow.google.com" target="_blank" rel="noopener">flow.google.com</a>, buat proyek baru.</li>
-                <li>Upload foto produk sebagai frame awal — biar produk di video mirip aslinya, bukan nebak-nebak dari teks.</li>
+                <li>Upload gambar adegan sebagai frame awal (kalau sudah generate Gambar per Adegan di atas) atau foto produk — biar produk di video mirip aslinya, bukan nebak-nebak dari teks.</li>
                 <li>Tempel prompt, lalu generate. Satu klip jadinya 4–8 detik.</li>
                 <li>Ulangi per klip, download semua, lalu rangkai di CapCut bareng VO + teks layar sesuai timestamp di atas.</li>
               </ol>
@@ -4333,6 +4385,40 @@
         document.getElementById('btn-copy-all-flow').addEventListener('click', () => {
           const text = flowPrompts.map((fp, i) => `[Klip ${fp.beatIndex || i + 1} | ${fp.time} | ${fp.durationSec}s | ${fp.camera}]\n${fp.prompt}`).join('\n\n');
           copyText(text, 'Semua prompt Google Flow');
+        });
+        const btnGenerateAllBeats = document.getElementById('btn-generate-all-beats');
+        if (btnGenerateAllBeats) btnGenerateAllBeats.addEventListener('click', () => generateAllBeatImages(pkg));
+        const btnBeatUploadPhoto = document.getElementById('btn-beat-upload-photo');
+        if (btnBeatUploadPhoto) btnBeatUploadPhoto.addEventListener('click', () => switchTab('image'));
+        container.querySelectorAll('[data-beat-action]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const action = btn.dataset.beatAction;
+            const idx = Number(btn.dataset.idx);
+            const item = state.beatImages.items[idx];
+            if (action === 'generate') {
+              generateBeatImage(pkg, idx);
+            } else if (action === 'pick-variation') {
+              if (item) { item.activeId = btn.dataset.vid; renderOutputStudio(); }
+            } else if (action === 'video-prompt') {
+              const preset = buildBeatImagePreset(pkg, idx);
+              if (preset.videoPrompt) {
+                await copyText(preset.videoPrompt, 'Prompt video disalin — tempel di Google Flow (image-to-video) dengan gambar adegan ini sebagai frame awal');
+              } else {
+                showToast('Adegan ini tidak punya prompt Flow');
+              }
+            } else if (action === 'download') {
+              const active = item?.variations.find((v) => v.id === item.activeId) || item?.variations[item?.variations.length - 1];
+              if (!active) return;
+              const ext = active.mimeType.includes('jpeg') || active.mimeType.includes('jpg') ? 'jpg' : active.mimeType.includes('webp') ? 'webp' : 'png';
+              const a = document.createElement('a');
+              a.href = active.dataUrl;
+              a.download = `adegan-${idx + 1}-${slugifyFilename(pkg.input.productName)}-${Date.now()}.${ext}`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              showToast('Gambar adegan diunduh');
+            }
+          });
         });
         container.querySelectorAll('[data-action="copy-flow"]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -5337,6 +5423,102 @@
           }
         } finally {
           els.btnGenerateImage.disabled = false;
+        }
+      }
+
+      // Gambar per Adegan — satu workflow: naskah -> gambar adegan -> video (Flow image-to-video).
+      // Tiap adegan digenerate dari foto produk (+ foto model kalau mode try-on) dan prompt
+      // Flow adegan itu, jadi gambarnya align dengan naskah. Tiap adegan bisa punya sampai
+      // 4 variasi; yang aktif dipakai buat prompt video + unduhan.
+      function beatImageRefFiles() {
+        const isTryOn = state.imageGen.mode === 'tryon' && state.imageGen.modelFile;
+        return isTryOn ? [state.imageGen.modelFile, state.imageGen.refFile] : [state.imageGen.refFile];
+      }
+
+      function buildBeatImagePreset(pkg, beatIdx) {
+        const beat = pkg.scriptBeats[beatIdx] || {};
+        const flow = (pkg.flowPrompts || [])[beatIdx];
+        const isTryOn = state.imageGen.mode === 'tryon' && state.imageGen.modelFile;
+        const basePrompt = flow?.prompt
+          || `9:16 vertical video, ${beat.visual || beat.spoken || 'product demo'}, 100% faceless, only hands visible, no face in frame, no text, no captions, no watermarks`;
+        const tryOnNote = isTryOn ? ' FIRST image is the model, SECOND image is the product. Keep the model\'s face, body, skin, and hairstyle identical; only change the outfit to the product.' : '';
+        return {
+          id: 'beat-' + beatIdx,
+          label: beat.section || ('Adegan ' + (beatIdx + 1)),
+          prompt: `Still image, first frame of a vertical video. ${basePrompt}${tryOnNote}`,
+          videoPrompt: flow?.prompt ? `Use this image as the first frame. ${flow.prompt}` : ''
+        };
+      }
+
+      async function generateBeatImage(pkg, beatIdx) {
+        const items = state.beatImages.items;
+        const item = items[beatIdx] || (items[beatIdx] = { variations: [], activeId: null, status: 'empty', error: '' });
+        if (item.status === 'loading') return;
+        if (!state.imageGen.refFile) {
+          showToast('Unggah foto produk dulu di tab Gambar Produk');
+          switchTab('image');
+          return;
+        }
+        item.status = 'loading';
+        item.error = '';
+        renderOutputStudio();
+        try {
+          const preset = buildBeatImagePreset(pkg, beatIdx);
+          const productNote = (els.imgProductNote && els.imgProductNote.value.trim()) || pkg.input.productName || '';
+          const generated = await callGeminiImageForPreset(beatImageRefFiles(), preset, '9:16', productNote, effectiveApiKey());
+          const variation = {
+            id: 'beatimg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            dataUrl: generated.dataUrl,
+            mimeType: generated.mimeType,
+            createdAt: new Date().toISOString()
+          };
+          item.variations.push(variation);
+          while (item.variations.length > 4) item.variations.shift();
+          item.activeId = variation.id;
+          item.status = 'ready';
+          renderOutputStudio();
+          showToast(`Gambar adegan ${beatIdx + 1} selesai dibuat`);
+        } catch (err) {
+          item.status = 'error';
+          item.error = err.message || 'Gagal menghubungi Gemini Image API.';
+          renderOutputStudio();
+          if (!effectiveApiKey() && /ditolak atau tidak valid/i.test(err.message || '')) {
+            showToast('Pasang kunci Gemini API dulu untuk membuat gambar adegan.');
+            openKeyModal();
+          }
+        }
+      }
+
+      async function generateAllBeatImages(pkg) {
+        if (state.beatImages.generatingAll) return;
+        if (!state.imageGen.refFile) {
+          showToast('Unggah foto produk dulu di tab Gambar Produk');
+          switchTab('image');
+          return;
+        }
+        state.beatImages.generatingAll = true;
+        state.beatImages.progress = { done: 0, total: pkg.scriptBeats.length };
+        renderOutputStudio();
+        let made = 0;
+        try {
+          for (let i = 0; i < pkg.scriptBeats.length; i++) {
+            const item = state.beatImages.items[i];
+            if (item && item.variations.length > 0) {
+              state.beatImages.progress.done++;
+              renderOutputStudio();
+              continue;
+            }
+            await generateBeatImage(pkg, i);
+            made++;
+            state.beatImages.progress.done++;
+            renderOutputStudio();
+          }
+          const skipped = pkg.scriptBeats.length - made;
+          showToast(skipped > 0 ? `${made} gambar adegan baru dibuat, ${skipped} adegan sudah punya gambar` : `${made} gambar adegan selesai dibuat`);
+        } finally {
+          state.beatImages.generatingAll = false;
+          state.beatImages.progress = null;
+          renderOutputStudio();
         }
       }
 
