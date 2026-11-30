@@ -80,6 +80,12 @@
       box-sizing: border-box;
     }
 
+    /* Guard: beberapa class pakai display:flex yang menimpa atribut hidden.
+       Tanpa ini, kotak deteksi link / preview foto selalu kelihatan walau hidden. */
+    [hidden] {
+      display: none !important;
+    }
+
     html {
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
@@ -570,6 +576,51 @@
       .stepper li:not(:first-child)::before {
         top: 21px;
       }
+    }
+
+    /* Manual fallback: hint + contoh produk sekali ketuk */
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 6px 0 0;
+    }
+
+    .example-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .example-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .example-chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .example-chip:hover {
+      background: var(--primary-tint);
+      border-color: var(--primary);
+    }
+
+    .example-chip:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
     }
 
     /* Buttons */
@@ -2117,6 +2168,13 @@
               <input type="text" id="prod-clean-name" class="input" placeholder="Tulis nama singkat produk untuk disebut di video">
             </div>
             <span class="field-error" id="err-prod-input" hidden></span>
+            <p class="field-hint">Nggak punya link? Ketik nama produknya aja, langsung bisa.</p>
+            <div class="example-row" aria-label="Contoh produk">
+              <span class="example-label">Coba contoh:</span>
+              <button type="button" class="example-chip" data-example="serum">Serum Niacinamide</button>
+              <button type="button" class="example-chip" data-example="kitty">Kotak Tisu Kitty</button>
+              <button type="button" class="example-chip" data-example="kemeja">Kemeja Pria</button>
+            </div>
           </div>
 
           <div class="field-row">
@@ -4284,6 +4342,66 @@
         };
       }
 
+      // Contoh produk sekali ketuk (P4: fallback manual tanpa link).
+      // rawInput sengaja nama produk, bukan URL — biar nunjukin jalur manual jalan.
+      const EXAMPLE_PRODUCTS = {
+        serum: {
+          rawInput: 'Serum Wajah Niacinamide 5% + Panthenol 20ml',
+          productName: 'Serum Wajah Niacinamide 5% + Panthenol 20ml',
+          platform: 'Shopee',
+          price: 'Rp68.000',
+          angle: 'voucher_ongkir',
+          advantages: [
+            'Tekstur cair cepat meresap, tidak lengket di kulit berminyak',
+            'Kombinasi Niacinamide 5% dan Panthenol untuk bantu jaga skin barrier',
+            'Botol pipet kaca 20ml praktis untuk pemakaian rutin 3 sampai 4 minggu'
+          ],
+          photoUrl: '',
+          category: 'skincare',
+          style: 'unboxing_tangan',
+          mode: 'review_jujur'
+        },
+        kitty: {
+          rawInput: 'Kotak Tisu Kitty',
+          productName: 'Kotak Tisu Kitty',
+          platform: 'Shopee',
+          price: 'Rp25.000',
+          angle: 'fokus_manfaat',
+          advantages: [
+            'Desain kucing lucu, cocok buat meja kerja atau kamar',
+            'Bahan plastik tebal, gampang dibersihkan',
+            'Tutup atas lebar, tisu gampang ditarik'
+          ],
+          photoUrl: '',
+          category: 'perabot',
+          style: 'unboxing_tangan',
+          mode: 'review_jujur'
+        },
+        kemeja: {
+          rawInput: 'Kemeja Pria Lengan Panjang Katun',
+          productName: 'Kemeja Pria Lengan Panjang Katun',
+          platform: 'Shopee',
+          price: 'Rp129.000',
+          angle: 'fokus_manfaat',
+          advantages: [
+            'Bahan katun adem, nyaman dipakai seharian',
+            'Potongan slim fit, rapi tanpa perlu disetrika lama',
+            'Kancing depan kuat, jahitan rapi'
+          ],
+          photoUrl: '',
+          category: 'fashion_pria',
+          style: 'tryon_bawah',
+          mode: 'review_jujur'
+        }
+      };
+
+      function applyExampleProduct(key) {
+        const example = EXAMPLE_PRODUCTS[key];
+        if (!example) return;
+        fillSingleFormFromInput(example);
+        showToast(`Contoh ${example.productName} dimuat. Tinggal klik Buat Paket Video.`);
+      }
+
       function fillSingleFormFromInput(input) {
         els.prodInput.value = input.rawInput || input.productName || '';
         const parsed = parseProductInput(els.prodInput.value);
@@ -5828,6 +5946,8 @@
       function bindEvents() {
         els.desktopTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
         els.mobileTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        document.querySelectorAll('.example-chip').forEach((btn) => btn.addEventListener('click', () => applyExampleProduct(btn.dataset.example)));
 
         document.querySelectorAll('.stepper-step').forEach((btn) => btn.addEventListener('click', () => {
           const target = document.getElementById(btn.dataset.stepTarget) || els.outputStudio;
