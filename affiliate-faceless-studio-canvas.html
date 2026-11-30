@@ -6,56 +6,65 @@
   <title>Affiliate Faceless Studio - Paket Video Siap Syuting</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F6F5F1;
+      --bg: #FDF2F8;
       --surface: #FFFFFF;
-      --surface-alt: #EDEBE4;
-      --text: #18181B;
-      --text-muted: #52525B;
-      --primary: #0F766E;
-      --primary-hover: #115E59;
-      --primary-ink: #0F524C;
-      --primary-tint: #E6F4F1;
+      --surface-alt: #FCE7F3;
+      --text: #831843;
+      --text-muted: #9C4A6E;
+      --primary: #C2410C;
+      --primary-hover: #9A3412;
+      --primary-ink: #9A3412;
+      --primary-tint: #FFF7ED;
       --accent: #C2410C;
       --accent-hover: #9A3412;
       --accent-ink: #FFFFFF;
-      --border: #D6D3CD;
-      --border-strong: #78716C;
+      --brand: #EC4899;
+      --brand-strong: #BE185D;
+      --brand-ink: #9D174D;
+      --brand-tint: #FCE7F3;
+      --border: #FBCFE8;
+      --border-strong: #9D174D;
       --danger: #B91C1C;
       --danger-tint: #FEF2F2;
       --success: #15803D;
       --success-tint: #F0FDF4;
       --warning: #854D0E;
       --warning-tint: #FEFCE8;
-      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.06);
-      --shadow-md: 0 6px 18px rgba(24, 24, 27, 0.08);
+      --shadow-sm: 0 1px 2px rgba(131, 24, 67, 0.07);
+      --shadow-md: 0 6px 18px rgba(131, 24, 67, 0.09);
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Outfit', 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --nav-height: 60px;
       --mobile-bar-height: 64px;
-      --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.35);
+      --focus-ring: 0 0 0 3px rgba(194, 65, 12, 0.35);
     }
 
     html[data-theme="dark"] {
-      --bg: #121417;
-      --surface: #1B1F24;
-      --surface-alt: #252A31;
-      --text: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --primary: #2DD4BF;
-      --primary-hover: #5EEAD4;
-      --primary-ink: #042F2E;
-      --primary-tint: #132F2D;
+      --bg: #1D1017;
+      --surface: #2A1822;
+      --surface-alt: #3A2230;
+      --text: #FDF2F8;
+      --text-muted: #D8A7BC;
+      --primary: #FB923C;
+      --primary-hover: #FDBA74;
+      --primary-ink: #431407;
+      --primary-tint: #431407;
       --accent: #FB923C;
       --accent-hover: #FDBA74;
-      --accent-ink: #18181B;
-      --border: #323842;
-      --border-strong: #71717A;
+      --accent-ink: #431407;
+      --brand: #F472B6;
+      --brand-strong: #BE185D;
+      --brand-ink: #F9A8D4;
+      --brand-tint: #3A2230;
+      --border: #4A2C3C;
+      --border-strong: #9A6B7E;
       --danger: #FCA5A5;
       --danger-tint: #35181B;
       --success: #86EFAC;
@@ -64,7 +73,7 @@
       --warning-tint: #2D2611;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-      --focus-ring: 0 0 0 3px rgba(45, 212, 191, 0.4);
+      --focus-ring: 0 0 0 3px rgba(251, 146, 60, 0.4);
     }
 
     *, *::before, *::after {
@@ -91,6 +100,10 @@
       body {
         padding-bottom: 40px;
       }
+    }
+
+    h1, h2, h3, .brand-title, .card-title, .output-title {
+      font-family: var(--font-display);
     }
 
     ::selection {
@@ -189,14 +202,10 @@
       height: 34px;
       flex-shrink: 0;
       border-radius: var(--radius-sm);
-      background: var(--primary);
+      background: var(--brand-strong);
       color: #FFFFFF;
       display: grid;
       place-items: center;
-    }
-
-    html[data-theme="dark"] .brand-mark {
-      color: var(--primary-ink);
     }
 
     .brand-title {
@@ -444,6 +453,125 @@
       flex-shrink: 0;
     }
 
+    /* Workflow Stepper (1-2-3-4) */
+    .stepper {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: flex;
+      gap: 4px;
+    }
+
+    .stepper li {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+    }
+
+    .stepper li:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 19px;
+      width: 8px;
+      height: 2px;
+      background: var(--border);
+    }
+
+    .stepper-step {
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 4px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .stepper-step:hover {
+      background: var(--surface-alt);
+    }
+
+    .stepper-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .stepper-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .stepper-step[data-state="active"] {
+      color: var(--primary-ink);
+    }
+
+    .stepper-step[data-state="active"] .stepper-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stepper-step[data-state="active"] .stepper-label {
+      font-weight: 700;
+    }
+
+    .stepper-step[data-state="done"] {
+      color: var(--primary-ink);
+    }
+
+    .stepper-step[data-state="done"] .stepper-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: transparent;
+    }
+
+    .stepper-step[data-state="done"] .stepper-num::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid var(--accent-ink);
+      border-bottom: 2px solid var(--accent-ink);
+      transform: rotate(-45deg) translateY(-1px);
+    }
+
+    @media (min-width: 640px) {
+      .stepper-step {
+        flex-direction: row;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 10px;
+      }
+
+      .stepper-label {
+        font-size: 0.85rem;
+      }
+
+      .stepper li:not(:first-child)::before {
+        top: 21px;
+      }
+    }
+
     /* Buttons */
     .btn {
       min-height: 44px;
@@ -614,7 +742,6 @@
 
     .input::placeholder, .textarea::placeholder {
       color: var(--text-muted);
-      opacity: 0.85;
     }
 
     .input:focus, .select:focus, .textarea:focus {
@@ -688,6 +815,11 @@
       flex-shrink: 0;
     }
 
+    /* Empty preview images (no photo yet) stay hidden instead of showing a broken icon */
+    .photo-preview-img[src=""], .upload-preview-thumb[src=""] {
+      display: none;
+    }
+
     /* Fieldsets & Choice Grids */
     fieldset.choice-group {
       border: 0;
@@ -742,13 +874,22 @@
     }
 
     .choice-option input:checked + label {
-      background: var(--primary-tint);
-      border-color: var(--primary);
-      color: var(--primary-ink);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
     }
 
-    html[data-theme="dark"] .choice-option input:checked + label {
-      color: var(--primary);
+    .choice-option input:checked + label::before {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid var(--accent-ink);
+      border-bottom: 2px solid var(--accent-ink);
+      transform: rotate(-45deg) translateY(-1px);
+      margin-right: 7px;
+      flex-shrink: 0;
     }
 
     .choice-option input:focus-visible + label {
@@ -923,6 +1064,117 @@
       color: var(--warning);
     }
 
+    /* Checklist Sebelum Upload */
+    .checklist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checklist-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .check-item:last-child {
+      border-bottom: 0;
+    }
+
+    .check-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+      margin-top: 1px;
+    }
+
+    .check-item.ok .check-mark {
+      background: var(--success-tint);
+      border: 1px solid var(--success);
+    }
+
+    .check-item.ok .check-mark::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 9px;
+      width: 8px;
+      height: 5px;
+      border-left: 2px solid var(--success);
+      border-bottom: 2px solid var(--success);
+      transform: rotate(-45deg);
+    }
+
+    .check-item.bad .check-mark {
+      background: var(--danger-tint);
+      border: 1px solid var(--danger);
+    }
+
+    .check-item.bad .check-mark::before,
+    .check-item.bad .check-mark::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 13px;
+      width: 12px;
+      height: 2px;
+      background: var(--danger);
+    }
+
+    .check-item.bad .check-mark::before {
+      transform: rotate(45deg);
+    }
+
+    .check-item.bad .check-mark::after {
+      transform: rotate(-45deg);
+    }
+
+    .check-item-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.9rem;
+    }
+
+    .check-item-text strong {
+      font-weight: 700;
+    }
+
+    .check-item.bad .check-item-text strong {
+      color: var(--danger);
+    }
+
+    .check-item-text span {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .checklist-note {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
     .package-section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -963,8 +1215,9 @@
     }
 
     .hook-item.selected {
-      border-color: var(--primary);
+      border: 2px solid var(--accent);
       background: var(--primary-tint);
+      box-shadow: var(--shadow-sm);
     }
 
     .hook-item-top {
@@ -1273,13 +1526,15 @@
     }
 
     .preset-btn[aria-pressed="true"] {
-      background: var(--primary-tint);
-      border-color: var(--primary);
-      color: var(--primary-ink);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: var(--shadow-sm);
     }
 
-    html[data-theme="dark"] .preset-btn[aria-pressed="true"] {
-      color: var(--primary);
+    .preset-btn[aria-pressed="true"] .preset-btn-sub {
+      color: inherit;
+      opacity: 0.85;
     }
 
     .preset-btn-sub {
@@ -1379,6 +1634,19 @@
       width: 0%;
       background: var(--primary);
       transition: width 200ms ease;
+    }
+
+    .beat-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .beat-progress p {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     .batch-list {
@@ -1818,13 +2086,20 @@
       <div class="page-head">
         <div>
           <h1>Ubah link atau nama produk jadi paket video siap syuting</h1>
-          <p class="page-sub">Isi detail produk Shopee atau TikTok Shop, pilih gaya faceless tanpa wajah, lalu dapatkan 3 hook spesifik, naskah 30 sampai 60 detik, teks VO, teks layar, dan caption.</p>
+          <p class="page-sub">Isi detail produk, pilih gaya video, lalu dapatkan paket naskah siap syuting.</p>
         </div>
         <div class="head-actions">
           <button type="button" class="btn btn-primary" id="btn-load-demo">Lihat Contoh Demo (Tanpa Kunci)</button>
           <button type="button" class="btn btn-secondary" id="btn-reset-single">Kosongkan Form</button>
         </div>
       </div>
+
+      <ol class="stepper" aria-label="Alur kerja">
+        <li><button type="button" class="stepper-step" data-state="active" data-step-target="single-form"><span class="stepper-num" aria-hidden="true">1</span><span class="stepper-label">Isi produk</span></button></li>
+        <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="output-studio"><span class="stepper-num" aria-hidden="true">2</span><span class="stepper-label">Naskah</span></button></li>
+        <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="sec-beat-images"><span class="stepper-num" aria-hidden="true">3</span><span class="stepper-label">Gambar Adegan</span></button></li>
+        <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="sec-flow"><span class="stepper-num" aria-hidden="true">4</span><span class="stepper-label">Video</span></button></li>
+      </ol>
 
       <div class="workbench">
         <form id="single-form" class="card form-stack" novalidate>
@@ -1863,19 +2138,19 @@
           </div>
 
           <div class="field">
-            <label for="adv-1">Keunggulan Utama 1 <span class="label-hint">(opsional — kosongkan kalau mau AI yang mikirin)</span></label>
+            <label for="adv-1">Keunggulan Utama 1 <span class="label-hint">(opsional, kosongkan kalau mau AI yang mikirin)</span></label>
             <input type="text" id="adv-1" class="input" placeholder="Contoh: Tekstur cair cepat meresap, tidak lengket">
             <span class="field-error" id="err-adv-1" hidden></span>
           </div>
 
           <div class="field">
-            <label for="adv-2">Keunggulan Utama 2 <span class="label-hint">(opsional — kosongkan kalau mau AI yang mikirin)</span></label>
+            <label for="adv-2">Keunggulan Utama 2 <span class="label-hint">(opsional, kosongkan kalau mau AI yang mikirin)</span></label>
             <input type="text" id="adv-2" class="input" placeholder="Contoh: Niacinamide 5% dan Panthenol untuk jaga skin barrier">
             <span class="field-error" id="err-adv-2" hidden></span>
           </div>
 
           <div class="field">
-            <label for="adv-3">Keunggulan Utama 3 <span class="label-hint">(opsional — kosongkan kalau mau AI yang mikirin)</span></label>
+            <label for="adv-3">Keunggulan Utama 3 <span class="label-hint">(opsional, kosongkan kalau mau AI yang mikirin)</span></label>
             <input type="text" id="adv-3" class="input" placeholder="Contoh: Botol pipet kaca 20ml praktis dibawa bepergian">
             <span class="field-error" id="err-adv-3" hidden></span>
           </div>
@@ -2062,9 +2337,9 @@
           </fieldset>
 
           <div class="field">
-            <label for="custom-note">Deskripsi Tambahan <span class="label-hint">(opsional — tulis maumu di sini)</span></label>
+            <label for="custom-note">Deskripsi Tambahan <span class="label-hint">(opsional, tulis maumu di sini)</span></label>
             <textarea id="custom-note" class="textarea" rows="3" placeholder="Contoh: target penonton ibu-ibu, sebutkan kalau bahannya adem buat cuaca panas, jangan pakai bahasa Inggris"></textarea>
-            <span class="label-hint">Ditulis apa adanya ke naskah — tapi aturan anti-overclaim tetap berlaku.</span>
+            <span class="label-hint">Ditulis apa adanya ke naskah, tapi aturan anti-overclaim tetap berlaku.</span>
           </div>
 
           <div class="submit-stack">
@@ -2075,7 +2350,7 @@
               Masukkan ke Antrean Batch
             </button>
             <p class="byok-inline-note">
-              BYOK (Bring Your Own Key): generasi kustom memakai kunci Gemini milikmu sendiri di browser ini. Belum punya kunci? Klik "Lihat Contoh Demo" di atas.
+              Belum punya kunci? Klik "Lihat Contoh Demo" di atas.
             </p>
           </div>
         </form>
@@ -2091,7 +2366,7 @@
       <div class="page-head">
         <div>
           <h1>Generator Gambar Produk (AI Image-to-Image)</h1>
-          <p class="page-sub">Unggah satu foto produk asli sebagai referensi, pilih suasana latar, lalu buat foto variasi untuk supporting shot B-roll video affiliate memakai model Gemini 2.5 Flash Image. Mode Try-On: unggah juga foto model, AI memakaikan produknya ke model, plus prompt video Flow untuk menggerakkan hasilnya.</p>
+          <p class="page-sub">Unggah foto produk, pilih suasana, lalu buat foto variasi buat B-roll. Try-On: unggah juga foto model, produknya dipakaikan ke model.</p>
         </div>
         <div class="head-actions">
           <button type="button" class="btn btn-secondary" id="btn-img-clear-all">Bersihkan Hasil</button>
@@ -2135,7 +2410,7 @@
           </div>
 
           <div class="field" id="img-model-upload-field" hidden>
-            <label for="img-model-upload-input">Unggah Foto Model / Orang <span class="label-hint">(JPG, PNG, WebP — wajah &amp; badan harus jelas)</span></label>
+            <label for="img-model-upload-input">Unggah Foto Model / Orang <span class="label-hint">(JPG, PNG, WebP, wajah dan badan harus jelas)</span></label>
             <div class="upload-dropzone">
               <input type="file" id="img-model-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
               <div id="img-model-upload-preview-card" class="upload-preview-card" hidden>
@@ -2150,11 +2425,11 @@
               </div>
               <span class="field-error" id="err-img-model-upload" hidden></span>
             </div>
-            <span class="label-hint">Foto model hanya dipakai untuk generate ini — tidak disimpan di server mana pun.</span>
+            <span class="label-hint">Foto model hanya dipakai untuk generate ini, tidak disimpan di server mana pun.</span>
           </div>
 
           <div class="category-hint">
-            <strong>Privasi Foto:</strong> Foto HANYA diproses di browser kamu lalu dikirim ke Gemini API dengan kunci milikmu sendiri &mdash; tidak disimpan di server mana pun.
+            Foto hanya dipakai untuk generate ini, tidak disimpan di server mana pun.
           </div>
 
           <div class="field">
@@ -2177,7 +2452,7 @@
           </div>
 
           <div class="field">
-            <label for="img-count">Jumlah Gambar <span class="label-hint">(maks 4 per klik — tiap gambar 1 panggilan API)</span></label>
+            <label for="img-count">Jumlah Gambar <span class="label-hint">(maks 4 per klik)</span></label>
             <select id="img-count" class="select">
               <option value="1" selected>1 gambar</option>
               <option value="2">2 gambar</option>
@@ -2187,17 +2462,14 @@
 
           <div class="safety-banner warn">
             <div>
-              <span class="safety-label">Peringatan Penting:</span> AI bisa menggambar ulang detail produk (label, bentuk) sehingga hasilnya tidak 100% sama dengan aslinya. Periksa produk di hasil sebelum dipakai. Foto asli tetap dipakai untuk hero shot, gambar AI untuk supporting shot dan background.
+              Cek hasil gambar sebelum dipakai. AI kadang mengubah detail produk, jadi foto asli tetap yang paling aman buat hero shot.
             </div>
           </div>
 
           <div class="submit-stack">
             <button type="button" class="btn btn-accent" id="btn-generate-image">
-              Buat Gambar Produk (Gemini 2.5 Flash Image)
+              Buat Gambar Produk
             </button>
-            <p class="byok-inline-note">
-              Memakai kunci Gemini BYOK yang sama (tersimpan di browser ini). Belum pasang kunci? Klik tombol Kunci Gemini di kanan atas.
-            </p>
           </div>
         </div>
 
@@ -2213,7 +2485,7 @@
       <div class="page-head">
         <div>
           <h1>Mode Batch: Antre hingga 10 produk sekaligus</h1>
-          <p class="page-sub">Siapkan stok konten harian dalam satu sesi. Tambahkan hingga 10 produk ke antrean, jalankan pembuatan naskah berurutan, lalu ekspor semuanya dalam satu file.</p>
+          <p class="page-sub">Tambah sampai 10 produk, generate sekali jalan, lalu ekspor semuanya.</p>
         </div>
         <div class="head-actions">
           <button type="button" class="btn btn-primary" id="btn-batch-demo-sample">Muat &amp; Jalankan 3 Contoh Demo</button>
@@ -2316,7 +2588,7 @@
           </div>
 
           <div class="field">
-            <label for="b-adv">3 Keunggulan Utama <span class="label-hint">(opsional — kosongkan kalau mau AI yang mikirin; pisahkan per baris atau tanda ;)</span></label>
+            <label for="b-adv">3 Keunggulan Utama <span class="label-hint">(opsional, kosongkan kalau mau AI yang mikirin; pisahkan per baris atau tanda ;)</span></label>
             <textarea id="b-adv" class="textarea" placeholder="Keunggulan 1&#10;Keunggulan 2&#10;Keunggulan 3"></textarea>
             <span class="field-error" id="err-b-adv" hidden></span>
           </div>
@@ -2361,7 +2633,7 @@
       <div class="page-head">
         <div>
           <h1>Proyek Tersimpan</h1>
-          <p class="page-sub">Semua paket video yang kamu simpan tersimpan lokal di browser perangkat ini (localStorage).</p>
+          <p class="page-sub">Paket tersimpan di browser ini.</p>
         </div>
       </div>
 
@@ -2408,7 +2680,7 @@
       <div class="page-head">
         <div>
           <h1>Panduan Singkat (Baca di Bawah 5 Menit) &amp; Contoh Lengkap</h1>
-          <p class="page-sub">Cara memakai Affiliate Faceless Studio dari nol, satu contoh lengkap dari link produk hingga naskah siap rekam, dan keterbukaan soal biaya kunci API.</p>
+          <p class="page-sub">Cara pakai dari nol, plus satu contoh lengkap dari link produk sampai naskah siap rekam.</p>
         </div>
       </div>
 
@@ -2416,17 +2688,18 @@
         <article class="guide-block">
           <h2>Alur Kerja 5 Menit untuk 3 sampai 5 Video per Hari</h2>
           <ol class="step-list">
-            <li><strong>Mode Canvas &mdash; tanpa pasang kunci:</strong> Di dalam Gemini Canvas, kunci API disuntik otomatis oleh Gemini, jadi kamu bisa langsung generate. Kalau file ini dibuka di luar Canvas, pasang kunci dulu: buka Google AI Studio (aistudio.google.com), buat API Key gratis, lalu klik tombol "Kunci Gemini" di pojok kanan atas.</li>
-            <li><strong>Siapkan 4 data produk:</strong> Tempel link atau nama produk Shopee/TikTok Shop, tulis harga saat ini, lalu salin 3 keunggulan nyata dari deskripsi toko (misal bahan, ukuran, atau tekstur, bukan kata promosi kosong).</li>
-            <li><strong>Pilih kategori, gaya syuting tangan/layar, dan mode naskah:</strong> Gunakan mode <em>Review Jujur</em> untuk membangun kepercayaan jangka panjang, atau <em>Hard-Selling</em> saat produk sedang punya promo harga atau voucher ongkir.</li>
-            <li><strong>Rekam langsung pakai HP:</strong> Baca bagian <em>Teks Voice-Over</em> untuk rekaman suara, ikuti kolom <em>Visual / Shot</em> untuk rekaman meja/tangan tanpa wajah, lalu tempel <em>Teks di Layar</em> dan <em>Caption</em> saat upload.</li>
-            <li><strong>Pakai Mode Batch saat stok konten menipis:</strong> Antrekan sampai 10 produk sekaligus, jalankan sekali, lalu unduh file gabungan `.md` atau `.txt` untuk jadwal syuting 2 sampai 3 hari ke depan.</li>
+            <li>Isi link atau nama produk dan harga. Keunggulan boleh dikosongkan, AI yang mikirin.</li>
+            <li>Pilih kategori, gaya video, format, dan gaya bahasa.</li>
+            <li>Generate, pilih hook yang paling kena, lalu salin naskah dan VO.</li>
+            <li>Rekam pakai HP mengikuti kolom Visual, lalu upload dengan caption yang sudah dibuat.</li>
+            <li>Stok menipis? Pakai Mode Batch, sampai 10 produk sekaligus.</li>
           </ol>
+          <p style="margin:10px 0 0;">Aplikasi ini bikin paket naskah dan gambar, bukan video jadi. Rekam dan edit di CapCut.</p>
         </article>
 
         <article class="guide-block">
           <h2>1 Contoh Lengkap: Input hingga Paket Siap Syuting</h2>
-          <p>Di bawah ini contoh nyata alur input ke output tanpa kata klise AI dan tanpa overclaim. Untuk mencoba contoh interaktif produk Serum Wajah di Studio, klik tombol "Lihat Contoh Demo" di tab Buat Satuan.</p>
+          <p>Contoh nyata dari input sampai naskah siap rekam. Buat coba versi interaktifnya, klik "Lihat Contoh Demo" di tab Buat Satuan.</p>
           <div class="worked-example-grid">
             <div class="example-box">
               <h3>Data Input (Produk Perabot)</h3>
@@ -2452,7 +2725,7 @@
 
         <article class="guide-block">
           <h2>Pola Hook per Kategori &amp; Batas Klaim Aman</h2>
-          <p>Setiap kategori punya pola pembuka berbeda dan batasan aturan platform (TikTok Shop &amp; Shopee Affiliate) agar video tidak terkena pelanggaran klaim berlebih.</p>
+          <p>Tiap kategori punya pola hook dan klaim yang harus dihindari.</p>
           <div class="table-scroll">
             <table class="guide-table">
               <thead>
@@ -2538,30 +2811,20 @@
           </div>
         </article>
 
-        <article class="guide-block">
-          <h2>Keterbukaan Biaya, Privasi BYOK &amp; Batasan Nyata</h2>
-          <ul class="step-list">
-            <li><strong>Privasi Kunci API (BYOK):</strong> Aplikasi ini berjalan 100% di browser kamu sebagai file HTML tunggal. API Key Gemini hanya disimpan di <code>localStorage</code> browser perangkatmu dan hanya dikirim langsung ke server resmi Google (<code>generativelanguage.googleapis.com</code>) untuk naskah (<code>gemini-3-flash-preview</code>) dan gambar produk (<code>gemini-2.5-flash-image</code>).</li>
-            <li><strong>Biaya AI:</strong> Pemakaian AI memakai kuota dan kunci akun Google AI Studio milikmu sendiri. Google menyediakan tier gratis dengan batas permintaan harian dan per menit; jika batas terlewati atau kamu memakai akun berbayar, biaya mengikuti ketentuan Google.</li>
-            <li><strong>Kuota Google Flow:</strong> Akun Google Flow gratis punya batas harian — cek kuota di akun Google-mu.</li>
-            <li><strong>Batas Alat Ini:</strong> Alat ini menghasilkan paket naskah, hook, prompt video Google Flow, VO, teks layar, caption siap syuting, serta variasi gambar pendukung produk. Alat ini tidak merender file video MP4 dan tidak melakukan auto-posting ke TikTok atau Shopee.</li>
-            <li><strong>Kejujuran Hasil:</strong> Tidak ada jaminan komisi, jumlah tayangan, atau penghasilan tertentu. Hasil akun affiliate bergantung pada konsistensi produksi konten, kualitas visual di 3 detik pertama, daya tarik produk, dan kepatuhan terhadap aturan platform.</li>
-          </ul>
-        </article>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Affiliate Faceless Studio - Alat bantu produksi naskah affiliate berbasis browser (BYOK Gemini).</span>
-    <span>Kunci API dan proyek tersimpan lokal di browser kamu. Tidak ada jaminan penghasilan; hasil bergantung pada eksekusi visual, konsistensi, dan aturan TikTok/Shopee.</span>
+    <span>Affiliate Faceless Studio, alat bantu naskah affiliate.</span>
+    <span>Tidak ada jaminan penghasilan. Hasil tergantung eksekusi dan konsistensi.</span>
   </footer>
 
   <!-- API KEY DIALOG -->
   <dialog id="key-dialog" class="modal" aria-labelledby="key-dialog-title">
     <form method="dialog" id="key-form">
       <div class="modal-head">
-        <h2 id="key-dialog-title">Atur Kunci Gemini API (BYOK)</h2>
+        <h2 id="key-dialog-title">Kunci Gemini</h2>
         <button type="button" class="btn-icon" id="close-key-modal" aria-label="Tutup jendela pengaturan kunci API">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -2569,19 +2832,16 @@
         </button>
       </div>
       <div class="modal-body">
-        <p style="margin:0; font-size:0.9rem;">
-          Kunci API disimpan hanya di <code>localStorage</code> browser perangkat ini dan dikirim langsung ke <code>generativelanguage.googleapis.com</code> (<code>gemini-3-flash-preview</code> untuk naskah dan <code>gemini-2.5-flash-image</code> untuk gambar produk). Tidak dikirim ke server lain.
-        </p>
         <div class="field">
           <label for="gemini-key-input">Gemini API Key</label>
           <div style="display:flex; gap:8px;">
             <input type="password" id="gemini-key-input" class="input input-mono" placeholder="AIza..." autocomplete="off" spellcheck="false">
             <button type="button" class="btn btn-secondary btn-sm" id="toggle-key-visibility" aria-label="Tampilkan atau sembunyikan kunci API">Lihat</button>
           </div>
-          <span class="label-hint">Mode Canvas: kunci disuntik otomatis oleh Gemini, jadi kolom ini boleh kosong. Isi hanya kalau kamu membuka file ini di luar Canvas &mdash; dapatkan kunci gratis di Google AI Studio (aistudio.google.com).</span>
+          <span class="label-hint">Kosongkan kalau kamu pakai di Gemini Canvas. Di luar Canvas, isi kunci gratis dari Google AI Studio (aistudio.google.com).</span>
         </div>
         <div class="category-hint">
-          <strong>Info Biaya &amp; Demo:</strong> Kamu tetap bisa membuka contoh paket lengkap dan simulasi batch tanpa kunci API. Kunci hanya dibutuhkan saat membuat naskah kustom untuk produkmu sendiri.
+          Tanpa kunci, kamu tetap bisa lihat contoh paket dan simulasi batch.
         </div>
       </div>
       <div class="modal-foot">
@@ -2604,7 +2864,7 @@
       </div>
       <div class="modal-body">
         <p style="margin:0; font-size:0.9rem;">
-          Salin otomatis diblokir di jendela ini (biasa terjadi di dalam Gemini Canvas). Teks di bawah sudah terpilih &mdash; tekan <strong>Ctrl+C</strong> (Windows) atau <strong>Cmd+C</strong> (Mac), lalu tutup jendela ini.
+          Salin otomatis diblokir di jendela ini. Teks di bawah sudah terpilih. Tekan <strong>Ctrl+C</strong> (Windows) atau <strong>Cmd+C</strong> (Mac), lalu tutup jendela ini.
         </p>
         <div class="field">
           <label for="copy-textarea">Teks yang disalin</label>
@@ -2693,7 +2953,7 @@
           id: 'pose_fashion',
           label: 'Pose Fashion',
           sub: 'Model berdiri, tampak depan',
-          prompt: 'Dress the person in the FIRST reference image wearing the exact product from the SECOND reference image. Keep the person\'s face, body shape, skin tone, hairstyle, and pose exactly the same — only replace their outfit with the product, matching its true color, shape, fabric, and details. Full-body standing shot, front view, clean neutral studio background, soft natural lighting, realistic e-commerce fashion photography.',
+          prompt: 'Dress the person in the FIRST reference image wearing the exact product from the SECOND reference image. Keep the person\'s face, body shape, skin tone, hairstyle, and pose exactly the same, only replace their outfit with the product, matching its true color, shape, fabric, and details. Full-body standing shot, front view, clean neutral studio background, soft natural lighting, realistic e-commerce fashion photography.',
           suffix: ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.',
           videoPrompt: 'The model wearing {product} slowly turns left and right to show the fit from the front and side, natural relaxed movement, 9:16 vertical video, smooth slow motion, no text, no captions, no watermarks.'
         },
@@ -2701,7 +2961,7 @@
           id: 'mirror_check',
           label: 'Mirror Check',
           sub: 'Gaya selfie cermin',
-          prompt: 'Show the person in the FIRST reference image wearing the exact product from the SECOND reference image, as if taking a mirror selfie: the person stands in front of a large clean mirror holding a phone, full outfit visible in the mirror reflection. Keep the person\'s face, body shape, skin tone, and hairstyle exactly the same — only their outfit becomes the product, matching its true color, shape, fabric, and details. Bright tidy room, natural daylight, realistic casual fashion photo.',
+          prompt: 'Show the person in the FIRST reference image wearing the exact product from the SECOND reference image, as if taking a mirror selfie: the person stands in front of a large clean mirror holding a phone, full outfit visible in the mirror reflection. Keep the person\'s face, body shape, skin tone, and hairstyle exactly the same, only their outfit becomes the product, matching its true color, shape, fabric, and details. Bright tidy room, natural daylight, realistic casual fashion photo.',
           suffix: ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.',
           videoPrompt: 'The model holds the phone as if taking a mirror selfie, then slowly steps back to reveal the full outfit in the mirror, natural casual movement, 9:16 vertical video, smooth slow motion, no text, no captions, no watermarks.'
         },
@@ -2709,7 +2969,7 @@
           id: 'closeup_fit',
           label: 'Close-up Fit',
           sub: 'Detail potongan & bahan',
-          prompt: 'Close-up shot of the person in the FIRST reference image wearing the exact product from the SECOND reference image, framing from chest to waist to show the fit, drape of the fabric, and stitching details. Keep the person\'s skin tone and body exactly the same — only their outfit becomes the product, matching its true color, shape, fabric, and details. Soft natural lighting, shallow depth of field, realistic fashion detail photography.',
+          prompt: 'Close-up shot of the person in the FIRST reference image wearing the exact product from the SECOND reference image, framing from chest to waist to show the fit, drape of the fabric, and stitching details. Keep the person\'s skin tone and body exactly the same, only their outfit becomes the product, matching its true color, shape, fabric, and details. Soft natural lighting, shallow depth of field, realistic fashion detail photography.',
           suffix: ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.',
           videoPrompt: 'The camera slowly pans down across the model wearing {product}, showing the fit and fabric texture in close-up, gentle handheld movement, 9:16 vertical video, no text, no captions, no watermarks.'
         }
@@ -3436,14 +3696,13 @@
             if (flowPrompts.some((fp, idx) => parseBeatDurationSec(pkg.scriptBeats[idx]?.time || fp.time) > 8)) {
               lines.push('> Catatan: Klip lebih dari 8 detik perlu di-loop atau diperpanjang di editor.');
             }
-            lines.push('> Info kuota: Akun Google Flow gratis punya batas harian — cek kuota di akun Google-mu.');
             lines.push('');
           }
           lines.push(`## ${voHeading}`);
           lines.push(pkg.voiceOver);
           lines.push('');
           lines.push(`## ${ostHeading}`);
-          if (pkg.onScreenText.length === 0) lines.push('(Tidak ada — format ini tidak memakai teks layar.)');
+          if (pkg.onScreenText.length === 0) lines.push('(Tidak ada. Format ini tidak memakai teks layar.)');
           pkg.onScreenText.forEach((o) => {
             lines.push(`- \`${o.time}\` ${o.line}`);
           });
@@ -3484,14 +3743,13 @@
             if (flowPromptsTxt.some((fp, idx) => parseBeatDurationSec(pkg.scriptBeats[idx]?.time || fp.time) > 8)) {
               lines.push('Catatan: Klip lebih dari 8 detik perlu di-loop atau diperpanjang di editor.');
             }
-            lines.push('Info kuota: Akun Google Flow gratis punya batas harian — cek kuota di akun Google-mu.');
             lines.push('');
           }
           lines.push(`--- ${voHeading.toUpperCase()} ---`);
           lines.push(pkg.voiceOver);
           lines.push('');
           lines.push(`--- ${ostHeading.toUpperCase()} ---`);
-          if (pkg.onScreenText.length === 0) lines.push('(Tidak ada — format ini tidak memakai teks layar.)');
+          if (pkg.onScreenText.length === 0) lines.push('(Tidak ada. Format ini tidak memakai teks layar.)');
           pkg.onScreenText.forEach((o) => {
             lines.push(`[${o.time}] ${o.line}`);
           });
@@ -3592,7 +3850,7 @@
         try {
           localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(state.savedProjects));
         } catch (_) {
-          showToast('Gagal menyimpan ke localStorage (kuota penuh)');
+          showToast('Gagal menyimpan proyek (penyimpanan browser penuh)');
         }
         updateNavCounts();
       }
@@ -3654,7 +3912,7 @@
       function openManualCopyModal(text, label) {
         state.lastFocusedBeforeDialog = document.activeElement;
         const title = document.getElementById('copy-dialog-title');
-        if (title) title.textContent = `Salin Manual — ${label}`;
+        if (title) title.textContent = `Salin Manual: ${label}`;
         els.copyTextarea.value = text;
         if (typeof els.copyDialog.showModal === 'function') {
           els.copyDialog.showModal();
@@ -4081,15 +4339,16 @@
           container.innerHTML = `
             <div class="state-box">
               <h2>Paket video akan muncul di sini</h2>
-              <p>Setelah data produk diisi dan kamu klik <strong>Buat Paket Video</strong>, bagian ini menampilkan 3 pilihan hook spesifik, naskah video / LIVE / carousel, teks voice-over siap baca, teks di layar, caption, dan pemeriksaan klaim aman.</p>
+              <p>Isi data produk, klik Buat Paket Video, paketmu muncul di sini: 3 hook, naskah, VO, teks layar, dan caption.</p>
               <div class="state-actions">
-                <button type="button" class="btn btn-primary" id="empty-demo-btn">Muat Contoh Paket Demo (Tanpa Kunci API)</button>
+                <button type="button" class="btn btn-primary" id="empty-demo-btn">Lihat Contoh Demo</button>
                 <button type="button" class="btn btn-secondary" id="empty-key-btn">Pasang Kunci Gemini</button>
               </div>
             </div>
           `;
           document.getElementById('empty-demo-btn').addEventListener('click', loadDemoPackage);
           document.getElementById('empty-key-btn').addEventListener('click', openKeyModal);
+          updateStepper();
           return;
         }
 
@@ -4098,7 +4357,7 @@
           container.innerHTML = `
             <div class="state-box">
               <h2>Menyusun paket video untuk ${escapeHtml(prodName)}</h2>
-              <p>Memanggil <code>gemini-3-flash-preview</code> langsung dari browser. Waktu berjalan: <span id="loading-elapsed" class="input-mono">0 dtk</span>.</p>
+              <p>Waktu berjalan: <span id="loading-elapsed" class="input-mono">0 dtk</span>.</p>
               <div class="skeleton-line"></div>
               <div class="skeleton-line med"></div>
               <div class="skeleton-line short"></div>
@@ -4215,7 +4474,7 @@
                 </div>
               `;
             }).join('')
-          : `<div class="flow-note">${isLive ? 'Format LIVE tidak memakai prompt Google Flow — naskah dibacakan langsung saat live.' : isCarousel ? 'Format carousel tidak memakai prompt Google Flow — slide memakai foto (bisa dari Generator Gambar Produk).' : 'Proyek ini belum memiliki prompt Google Flow (kemungkinan tersimpan sebelum fitur Flow ditambahkan). Buat ulang paket untuk menghasilkan prompt Flow otomatis.'}</div>`;
+          : `<div class="flow-note">${isLive ? 'Format LIVE tidak memakai prompt Google Flow. Naskah dibacakan langsung saat live.' : isCarousel ? 'Format carousel tidak memakai prompt Google Flow. Slide memakai foto (bisa dari Generator Gambar Produk).' : 'Paket ini belum punya prompt Flow. Buat ulang paket untuk menghasilkannya.'}</div>`;
 
         // Gambar per Adegan — hanya untuk format video (bukan LIVE/carousel).
         const showBeatImages = !isLive && !isCarousel;
@@ -4228,10 +4487,16 @@
               <h3 id="sec-beat-images">Gambar per Adegan (Frame Awal Video)</h3>
               ${hasRefPhoto ? `<button type="button" class="btn btn-secondary btn-sm" id="btn-generate-all-beats" ${state.beatImages.generatingAll ? 'disabled' : ''}>Generate Semua Gambar Adegan</button>` : ''}
             </div>
-            <div class="flow-note">Satu gambar untuk tiap adegan, digenerate dari foto produk + prompt Flow adegan itu — jadi gambarnya nyambung sama naskah, bukan foto generik. Gambar dipakai sebagai frame awal di Google Flow (image-to-video). Tiap gambar = 1 panggilan API; kalau kuota habis (429), coba lagi besok. Tiap adegan bisa punya sampai 4 variasi — kalau kurang cocok, generate ulang dan pilih yang paling pas.</div>
-            ${state.beatImages.progress ? `<p>Generating ${state.beatImages.progress.done} dari ${state.beatImages.progress.total} adegan…</p>` : ''}
+            <div class="flow-note">Satu gambar per adegan, nyambung sama naskah. Gambar dipakai sebagai frame awal di Google Flow. Tiap adegan bisa punya sampai 4 variasi, generate ulang kalau kurang cocok.</div>
+            ${state.beatImages.progress ? `
+              <div class="beat-progress" role="status">
+                <p>Generating ${state.beatImages.progress.done} dari ${state.beatImages.progress.total} adegan…</p>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${state.beatImages.progress.total}" aria-valuenow="${state.beatImages.progress.done}" aria-label="Progress gambar adegan">
+                  <div class="progress-fill" style="width: ${Math.round((state.beatImages.progress.done / Math.max(1, state.beatImages.progress.total)) * 100)}%"></div>
+                </div>
+              </div>` : ''}
             ${!hasRefPhoto ? `
-              <div class="flow-note">Butuh foto produk dulu — upload di tab Gambar Produk, lalu balik ke sini. <button type="button" class="btn btn-secondary btn-sm" id="btn-beat-upload-photo">Upload Foto Produk</button></div>
+              <div class="flow-note">Butuh foto produk dulu. Upload di tab Gambar Produk, lalu balik ke sini. <button type="button" class="btn btn-secondary btn-sm" id="btn-beat-upload-photo">Upload Foto Produk</button></div>
             ` : `
               <div class="image-results-grid">
                 ${pkg.scriptBeats.map((b, idx) => {
@@ -4268,13 +4533,36 @@
 
         const tagsHtml = (pkg.hashtags || []).map((t) => `<span class="hashtag-chip">${escapeHtml(t)}</span>`).join('');
 
-        const safetyHtml = safety.ok
-          ? `<div class="safety-banner ok">
-               <div><span class="safety-label">Cek Klaim Aman &amp; Anti-Slop Lolos:</span> Tidak ditemukan kata overclaim terlarang atau frasa klise AI di naskah ini. Tetap pastikan pernyataan sesuai kondisi fisik produk.</div>
-             </div>`
-          : `<div class="safety-banner warn">
-               <div><span class="safety-label">Perlu Tinjau Sebelum Posting:</span> Ditemukan kata berisiko (${escapeHtml([...safety.foundOverclaims, ...safety.foundSlop].join(', '))}). Pertimbangkan ubah agar aman dari pelanggaran klaim TikTok/Shopee.</div>
-             </div>`;
+        const scriptText = [...(pkg.scriptBeats || []).map((b) => b.spoken), pkg.voiceOver || ''].join(' ');
+        const priceDigits = String(pkg.input.price || '').replace(/\D/g, '');
+        const scriptDigits = scriptText.replace(/\D/g, '');
+        const thousandsWord = priceDigits.length > 3 && priceDigits.endsWith('000') ? priceDigits.slice(0, -3) + ' ribu' : '';
+        const priceShown = priceDigits.length >= 4 && (scriptDigits.includes(priceDigits) || (thousandsWord && scriptText.toLowerCase().includes(thousandsWord)));
+        const disclosureShown = /affiliate/i.test((pkg.caption || '') + ' ' + (pkg.hashtags || []).join(' '));
+
+        const safetyHtml = `
+          <section class="checklist-card" aria-labelledby="checklist-title">
+            <h3 id="checklist-title">Checklist Sebelum Upload</h3>
+            <ul class="checklist">
+              <li class="check-item ${safety.foundOverclaims.length === 0 ? 'ok' : 'bad'}">
+                <span class="check-mark" aria-hidden="true"></span>
+                <div class="check-item-text"><strong>Klaim terlarang</strong><span>${safety.foundOverclaims.length === 0 ? 'Tidak ada kata overclaim di naskah.' : 'Ditemukan: ' + escapeHtml(safety.foundOverclaims.join(', ')) + '. Ubah dulu biar aman.'}</span></div>
+              </li>
+              <li class="check-item ${safety.foundSlop.length === 0 ? 'ok' : 'bad'}">
+                <span class="check-mark" aria-hidden="true"></span>
+                <div class="check-item-text"><strong>Frasa klise AI</strong><span>${safety.foundSlop.length === 0 ? 'Tidak ada frasa klise AI di naskah.' : 'Ditemukan: ' + escapeHtml(safety.foundSlop.join(', ')) + '. Ubah ke bahasa sehari-hari.'}</span></div>
+              </li>
+              <li class="check-item ${priceShown ? 'ok' : 'bad'}">
+                <span class="check-mark" aria-hidden="true"></span>
+                <div class="check-item-text"><strong>Harga tercantum</strong><span>${priceShown ? 'Harga sudah ada di naskah.' : 'Harga belum tercantum di naskah. Tambahkan manual sebelum rekam.'}</span></div>
+              </li>
+              <li class="check-item ${disclosureShown ? 'ok' : 'bad'}">
+                <span class="check-mark" aria-hidden="true"></span>
+                <div class="check-item-text"><strong>Disclosure affiliate</strong><span>${disclosureShown ? 'Caption sudah menyebut affiliate.' : 'Caption belum menyebut affiliate. Tambahkan #affiliate sebelum posting.'}</span></div>
+              </li>
+            </ul>
+            <p class="checklist-note">Tetap pastikan pernyataan sesuai kondisi fisik produk.</p>
+          </section>`;
 
         container.innerHTML = `
           <div class="output-header">
@@ -4327,15 +4615,12 @@
             ${(!isLive && !isCarousel) ? `<div class="flow-note">
               <div><strong>Cara Pakai Google Flow:</strong></div>
               <ol style="margin:6px 0 0; padding-left:20px;">
-                <li>Salin prompt per klip (tombol Salin di tiap klip) atau semua sekaligus.</li>
-                <li>Buka <a href="https://flow.google.com" target="_blank" rel="noopener">flow.google.com</a>, buat proyek baru.</li>
-                <li>Upload gambar adegan sebagai frame awal (kalau sudah generate Gambar per Adegan di atas) atau foto produk — biar produk di video mirip aslinya, bukan nebak-nebak dari teks.</li>
-                <li>Tempel prompt, lalu generate. Satu klip jadinya 4–8 detik.</li>
-                <li>Ulangi per klip, download semua, lalu rangkai di CapCut bareng VO + teks layar sesuai timestamp di atas.</li>
+                <li>Salin prompt per klip, atau semua sekaligus.</li>
+                <li>Buka <a href="https://flow.google.com" target="_blank" rel="noopener">flow.google.com</a>, buat proyek baru, upload gambar adegan sebagai frame awal, atau foto produk.</li>
+                <li>Tempel prompt, generate, lalu rangkai di CapCut bareng VO dan teks layar.</li>
               </ol>
-              <div style="margin-top:6px;">Kalau tombol Salin tidak merespons, jendela salin manual akan terbuka — teks sudah terpilih, tinggal Ctrl+C.</div>
-              ${hasLongBeat ? '<div><strong>Catatan Durasi:</strong> Klip lebih dari 8 detik perlu di-loop atau diperpanjang di editor.</div>' : ''}
-              <div><strong>Info Kuota:</strong> Akun Google Flow gratis punya batas harian — cek kuota di akun Google-mu.</div>
+              <div style="margin-top:6px;">Tombol Salin tidak merespons? Jendela salin manual akan terbuka, tinggal Ctrl+C.</div>
+              ${hasLongBeat ? '<div>Klip lebih dari 8 detik perlu di-loop atau diperpanjang di editor.</div>' : ''}
             </div>` : ''}
           </section>
 
@@ -4352,7 +4637,7 @@
               <h3 id="sec-ost">${ostHeading}</h3>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-ost">Salin Teks Layar</button>
             </div>
-            <ul class="ost-list">${ostHtml || '<li class="ost-item"><span>Tidak ada teks layar — carousel memakai teks slide.</span></li>'}</ul>
+            <ul class="ost-list">${ostHtml || '<li class="ost-item"><span>Tidak ada teks layar. Carousel memakai teks slide.</span></li>'}</ul>
           </section>
 
           <section class="package-section" aria-labelledby="sec-caption">
@@ -4402,7 +4687,7 @@
             } else if (action === 'video-prompt') {
               const preset = buildBeatImagePreset(pkg, idx);
               if (preset.videoPrompt) {
-                await copyText(preset.videoPrompt, 'Prompt video disalin — tempel di Google Flow (image-to-video) dengan gambar adegan ini sebagai frame awal');
+                await copyText(preset.videoPrompt, 'Prompt video disalin. Tempel di Google Flow (image-to-video) dengan gambar adegan ini sebagai frame awal');
               } else {
                 showToast('Adegan ini tidak punya prompt Flow');
               }
@@ -4459,6 +4744,7 @@
             showToast(`Hook ${idx + 1} diterapkan ke Naskah & VO`);
           });
         });
+        updateStepper();
       }
 
       function switchSelectedHook(pkg, idx) {
@@ -5002,8 +5288,8 @@
           els.imgStatusArea.innerHTML = `
             <div class="state-box">
               <h2>Membuat gambar gaya "${escapeHtml(activePreset?.label || '')}"...</h2>
-              ${prog ? `<p>Gambar ${Math.min(prog.done + 1, prog.total)} dari ${prog.total} — tiap gambar 1 panggilan API, mohon tunggu.</p>` : ''}
-              <p>Mengirim foto referensi ke <code>gemini-2.5-flash-image</code> langsung dari browser. Proses biasanya memakan waktu 10 sampai 25 detik per gambar.</p>
+              ${prog ? `<p>Gambar ${Math.min(prog.done + 1, prog.total)} dari ${prog.total}, mohon tunggu.</p>` : ''}
+              <p>Proses biasanya memakan waktu 10 sampai 25 detik per gambar.</p>
               <div class="skeleton-line"></div>
               <div class="skeleton-line med"></div>
             </div>
@@ -5025,7 +5311,7 @@
           els.imgStatusArea.innerHTML = `
             <div class="state-box">
               <h2>Hasil gambar produk akan muncul di sini</h2>
-              <p>Unggah foto produk di sebelah kiri, pilih salah satu preset gaya, lalu klik <strong>Buat Gambar Produk</strong>. Mode Try-On butuh foto model juga — hasilnya dapat prompt video Flow. Setiap hasil akan ditambahkan ke grid ini untuk diperiksa dan diunduh.</p>
+              <p>Unggah foto produk di sebelah kiri, pilih salah satu preset gaya, lalu klik <strong>Buat Gambar Produk</strong>. Mode Try-On butuh foto model juga, dan hasilnya dapat prompt video Flow.</p>
             </div>
           `;
         } else {
@@ -5084,7 +5370,7 @@
             } else if (action === 'video-prompt') {
               const text = target.videoPrompt || '';
               if (text) {
-                await copyText(text, 'Prompt video disalin — tempel di Google Flow (image-to-video) dengan gambar ini sebagai frame awal');
+                await copyText(text, 'Prompt video disalin. Tempel di Google Flow (image-to-video) dengan gambar ini sebagai frame awal');
               }
             } else if (action === 'delete') {
               state.imageGen.results = state.imageGen.results.filter((r) => r.id !== id);
@@ -5310,7 +5596,7 @@
           throw new Error(`Permintaan gambar ke Gemini gagal (HTTP ${response.status}). ${apiMsg}`.trim());
         }
         if (!response) {
-          if (saw429) throw new Error('Kuota gambar Gemini habis (HTTP 429) di semua model yang dicoba. Ini kuota harian free tier — coba lagi besok, atau pakai kunci dari akun Google lain.');
+          if (saw429) throw new Error('Kuota gambar Gemini habis (HTTP 429) di semua model yang dicoba. Ini kuota harian free tier. Coba lagi besok, atau pakai kunci dari akun Google lain.');
           throw lastModelError || new Error('Semua model gambar gagal dicoba.');
         }
 
@@ -5522,10 +5808,31 @@
         }
       }
 
+      // Workflow Stepper (1 Isi produk → 2 Naskah → 3 Gambar Adegan → 4 Video)
+      function updateStepper() {
+        const steps = document.querySelectorAll('.stepper-step');
+        if (!steps.length) return;
+        const hasPkg = !!state.currentPackage;
+        const beatCount = state.beatImages && state.beatImages.items ? Object.keys(state.beatImages.items).length : 0;
+        const states = ['active', 'upcoming', 'upcoming', 'upcoming'];
+        if (hasPkg) {
+          states[0] = 'done';
+          states[1] = 'done';
+          states[2] = beatCount > 0 ? 'done' : 'active';
+          states[3] = beatCount > 0 ? 'active' : 'upcoming';
+        }
+        steps.forEach((el, i) => el.setAttribute('data-state', states[i] || 'upcoming'));
+      }
+
       // Event Bindings
       function bindEvents() {
         els.desktopTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
         els.mobileTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        document.querySelectorAll('.stepper-step').forEach((btn) => btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.stepTarget) || els.outputStudio;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
 
         els.themeToggle.addEventListener('click', () => {
           applyTheme(state.theme === 'light' ? 'dark' : 'light');
