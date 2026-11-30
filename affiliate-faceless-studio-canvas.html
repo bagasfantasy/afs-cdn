@@ -1863,20 +1863,20 @@
           </div>
 
           <div class="field">
-            <label for="adv-1">Keunggulan Utama 1</label>
-            <input type="text" id="adv-1" class="input" placeholder="Contoh: Tekstur cair cepat meresap, tidak lengket" required>
+            <label for="adv-1">Keunggulan Utama 1 <span class="label-hint">(opsional — kosongkan kalau mau AI yang mikirin)</span></label>
+            <input type="text" id="adv-1" class="input" placeholder="Contoh: Tekstur cair cepat meresap, tidak lengket">
             <span class="field-error" id="err-adv-1" hidden></span>
           </div>
 
           <div class="field">
-            <label for="adv-2">Keunggulan Utama 2</label>
-            <input type="text" id="adv-2" class="input" placeholder="Contoh: Niacinamide 5% dan Panthenol untuk jaga skin barrier" required>
+            <label for="adv-2">Keunggulan Utama 2 <span class="label-hint">(opsional — kosongkan kalau mau AI yang mikirin)</span></label>
+            <input type="text" id="adv-2" class="input" placeholder="Contoh: Niacinamide 5% dan Panthenol untuk jaga skin barrier">
             <span class="field-error" id="err-adv-2" hidden></span>
           </div>
 
           <div class="field">
-            <label for="adv-3">Keunggulan Utama 3</label>
-            <input type="text" id="adv-3" class="input" placeholder="Contoh: Botol pipet kaca 20ml praktis dibawa bepergian" required>
+            <label for="adv-3">Keunggulan Utama 3 <span class="label-hint">(opsional — kosongkan kalau mau AI yang mikirin)</span></label>
+            <input type="text" id="adv-3" class="input" placeholder="Contoh: Botol pipet kaca 20ml praktis dibawa bepergian">
             <span class="field-error" id="err-adv-3" hidden></span>
           </div>
 
@@ -1912,6 +1912,42 @@
                 <input type="radio" name="category" id="cat-suplemen" value="suplemen">
                 <label for="cat-suplemen">Suplemen</label>
               </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-fashion-pria" value="fashion_pria">
+                <label for="cat-fashion-pria">Fashion Pria</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-fashion-wanita" value="fashion_wanita">
+                <label for="cat-fashion-wanita">Fashion Wanita</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-elektronik" value="elektronik">
+                <label for="cat-elektronik">Elektronik &amp; Gadget</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-ibu-bayi" value="ibu_bayi">
+                <label for="cat-ibu-bayi">Ibu &amp; Bayi</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-olahraga" value="olahraga">
+                <label for="cat-olahraga">Olahraga &amp; Outdoor</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-kecantikan" value="kecantikan">
+                <label for="cat-kecantikan">Makeup &amp; Kecantikan</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-sepatu" value="sepatu_sandal">
+                <label for="cat-sepatu">Sepatu &amp; Sandal</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-tas" value="tas_aksesoris">
+                <label for="cat-tas">Tas &amp; Aksesoris</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="category" id="cat-batik" value="batik">
+                <label for="cat-batik">Batik &amp; Busana Tradisional</label>
+              </div>
             </div>
             <div class="category-hint" id="category-hint"></div>
           </fieldset>
@@ -1939,6 +1975,30 @@
                 <input type="radio" name="style" id="style-overlay" value="teks_overlay">
                 <label for="style-overlay">Teks Overlay</label>
               </div>
+              <div class="choice-option">
+                <input type="radio" name="style" id="style-tryon" value="tryon_bawah">
+                <label for="style-tryon">Try-On Leher ke Bawah</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="style" id="style-3gaya" value="satu_baju_tiga_gaya">
+                <label for="style-3gaya">Satu Baju Tiga Gaya</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="style" id="style-detail" value="detail_bahan">
+                <label for="style-detail">Detail Bahan &amp; Jahitan</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="style" id="style-flatlay" value="flat_lay">
+                <label for="style-flatlay">Padu Padan Flat Lay</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="style" id="style-unbox-fashion" value="unboxing_fashion">
+                <label for="style-unbox-fashion">Unboxing Fashion</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="style" id="style-banding" value="banding_ukuran_harga">
+                <label for="style-banding">Perbandingan Ukuran &amp; Harga</label>
+              </div>
             </div>
           </fieldset>
 
@@ -1955,6 +2015,34 @@
               </div>
             </div>
           </fieldset>
+
+          <fieldset class="choice-group">
+            <legend class="fieldset-legend">Gaya Bahasa</legend>
+            <div class="choice-grid">
+              <div class="choice-option">
+                <input type="radio" name="tone" id="tone-santai" value="santai" checked>
+                <label for="tone-santai">Santai</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="tone" id="tone-formal" value="formal">
+                <label for="tone-formal">Formal</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="tone" id="tone-lucu" value="lucu">
+                <label for="tone-lucu">Lucu</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="tone" id="tone-genz" value="gen_z">
+                <label for="tone-genz">Gen Z</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="custom-note">Deskripsi Tambahan <span class="label-hint">(opsional — tulis maumu di sini)</span></label>
+            <textarea id="custom-note" class="textarea" rows="3" placeholder="Contoh: target penonton ibu-ibu, sebutkan kalau bahannya adem buat cuaca panas, jangan pakai bahasa Inggris"></textarea>
+            <span class="label-hint">Ditulis apa adanya ke naskah — tapi aturan anti-overclaim tetap berlaku.</span>
+          </div>
 
           <div class="submit-stack">
             <button type="submit" class="btn btn-accent" id="btn-generate-single">
@@ -2101,6 +2189,15 @@
                 <option value="fashion_muslim">Fashion Muslim</option>
                 <option value="perabot">Perabot</option>
                 <option value="suplemen">Suplemen</option>
+                <option value="fashion_pria">Fashion Pria</option>
+                <option value="fashion_wanita">Fashion Wanita</option>
+                <option value="elektronik">Elektronik &amp; Gadget</option>
+                <option value="ibu_bayi">Ibu &amp; Bayi</option>
+                <option value="olahraga">Olahraga &amp; Outdoor</option>
+                <option value="kecantikan">Makeup &amp; Kecantikan</option>
+                <option value="sepatu_sandal">Sepatu &amp; Sandal</option>
+                <option value="tas_aksesoris">Tas &amp; Aksesoris</option>
+                <option value="batik">Batik &amp; Busana Tradisional</option>
               </select>
             </div>
           </div>
@@ -2114,6 +2211,12 @@
                 <option value="unboxing_tangan">Unboxing Tangan</option>
                 <option value="screen_recording">Screen Recording</option>
                 <option value="teks_overlay">Teks Overlay</option>
+                <option value="tryon_bawah">Try-On Leher ke Bawah</option>
+                <option value="satu_baju_tiga_gaya">Satu Baju Tiga Gaya</option>
+                <option value="detail_bahan">Detail Bahan &amp; Jahitan</option>
+                <option value="flat_lay">Padu Padan Flat Lay</option>
+                <option value="unboxing_fashion">Unboxing Fashion</option>
+                <option value="banding_ukuran_harga">Perbandingan Ukuran &amp; Harga</option>
               </select>
             </div>
             <div class="field">
@@ -2137,9 +2240,24 @@
           </div>
 
           <div class="field">
-            <label for="b-adv">3 Keunggulan Utama <span class="label-hint">(pisahkan per baris atau tanda ;)</span></label>
-            <textarea id="b-adv" class="textarea" placeholder="Keunggulan 1&#10;Keunggulan 2&#10;Keunggulan 3" required></textarea>
+            <label for="b-tone">Gaya Bahasa</label>
+            <select id="b-tone" class="select">
+              <option value="santai">Santai</option>
+              <option value="formal">Formal</option>
+              <option value="lucu">Lucu</option>
+              <option value="gen_z">Gen Z</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="b-adv">3 Keunggulan Utama <span class="label-hint">(opsional — kosongkan kalau mau AI yang mikirin; pisahkan per baris atau tanda ;)</span></label>
+            <textarea id="b-adv" class="textarea" placeholder="Keunggulan 1&#10;Keunggulan 2&#10;Keunggulan 3"></textarea>
             <span class="field-error" id="err-b-adv" hidden></span>
+          </div>
+
+          <div class="field">
+            <label for="b-note">Deskripsi Tambahan <span class="label-hint">(opsional)</span></label>
+            <textarea id="b-note" class="textarea" rows="2" placeholder="Contoh: target penonton ibu-ibu, jangan pakai bahasa Inggris"></textarea>
           </div>
 
           <button type="submit" class="btn btn-secondary" id="btn-add-batch">Tambahkan ke Antrean</button>
@@ -2195,6 +2313,15 @@
             <option value="fashion_muslim">Fashion Muslim</option>
             <option value="perabot">Perabot</option>
             <option value="suplemen">Suplemen</option>
+            <option value="fashion_pria">Fashion Pria</option>
+            <option value="fashion_wanita">Fashion Wanita</option>
+            <option value="elektronik">Elektronik &amp; Gadget</option>
+            <option value="ibu_bayi">Ibu &amp; Bayi</option>
+            <option value="olahraga">Olahraga &amp; Outdoor</option>
+            <option value="kecantikan">Makeup &amp; Kecantikan</option>
+            <option value="sepatu_sandal">Sepatu &amp; Sandal</option>
+            <option value="tas_aksesoris">Tas &amp; Aksesoris</option>
+            <option value="batik">Batik &amp; Busana Tradisional</option>
           </select>
         </div>
         <div class="field">
@@ -2295,6 +2422,51 @@
                   <td>Bentuk kapsul/sachet, aturan minum harian, nomor izin edar BPOM jika tertera di kemasan</td>
                   <td>Mengobati atau menyembuhkan penyakit tertentu, klaim hasil pasti</td>
                 </tr>
+                <tr>
+                  <td><strong>Fashion Pria</strong></td>
+                  <td>Jenis kain, fit/potongan saat dipakai, panduan ukuran, kerapian kerah/kancing</td>
+                  <td>Klaim slimming instan atau ukuran yang tidak sesuai size chart</td>
+                </tr>
+                <tr>
+                  <td><strong>Fashion Wanita</strong></td>
+                  <td>Bahan, potongan, warna, dan ide padu-padan</td>
+                  <td>Klaim mengubah bentuk tubuh atau hasil pakai yang tidak realistis</td>
+                </tr>
+                <tr>
+                  <td><strong>Elektronik &amp; Gadget</strong></td>
+                  <td>Spesifikasi kunci, kompatibilitas, demo fungsi nyata</td>
+                  <td>Angka spesifikasi (mAh, watt, jam) di luar spesifikasi resmi</td>
+                </tr>
+                <tr>
+                  <td><strong>Ibu &amp; Bayi</strong></td>
+                  <td>Keamanan bahan, batas usia, cara cuci/pakai</td>
+                  <td>Klaim medis atau manfaat tumbuh kembang instan</td>
+                </tr>
+                <tr>
+                  <td><strong>Olahraga &amp; Outdoor</strong></td>
+                  <td>Kenyamanan saat bergerak, daya tahan, grip/penyerapan keringat</td>
+                  <td>Klaim performa instan (lari lebih cepat, dsb.)</td>
+                </tr>
+                <tr>
+                  <td><strong>Makeup &amp; Kecantikan</strong></td>
+                  <td>Shade/warna, ketahanan, hasil akhir di kulit</td>
+                  <td>Klaim memutihkan instan atau mengubah warna kulit permanen</td>
+                </tr>
+                <tr>
+                  <td><strong>Sepatu &amp; Sandal</strong></td>
+                  <td>Kenyamanan, kecocokan ukuran, material sol/atas</td>
+                  <td>Klaim ukuran pas untuk semua kaki tanpa size chart</td>
+                </tr>
+                <tr>
+                  <td><strong>Tas &amp; Aksesoris</strong></td>
+                  <td>Dimensi, kapasitas muat, material, detail resleting/tali</td>
+                  <td>Klaim kulit asli tanpa bukti bahan</td>
+                </tr>
+                <tr>
+                  <td><strong>Batik &amp; Busana Tradisional</strong></td>
+                  <td>Motif, jenis kain, kecocokan occasion</td>
+                  <td>Klaim batik tulis tanpa bukti proses</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -2350,6 +2522,32 @@
         <button type="button" class="btn btn-danger btn-sm" id="btn-clear-key">Hapus Kunci</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-key">Batal</button>
         <button type="submit" class="btn btn-primary btn-sm" id="btn-save-key">Simpan Kunci</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="copy-dialog" class="modal" aria-labelledby="copy-dialog-title">
+    <form method="dialog" id="copy-form">
+      <div class="modal-head">
+        <h2 id="copy-dialog-title">Salin Manual</h2>
+        <button type="button" class="btn-icon" id="close-copy-modal" aria-label="Tutup jendela salin manual">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0; font-size:0.9rem;">
+          Salin otomatis diblokir di jendela ini (biasa terjadi di dalam Gemini Canvas). Teks di bawah sudah terpilih &mdash; tekan <strong>Ctrl+C</strong> (Windows) atau <strong>Cmd+C</strong> (Mac), lalu tutup jendela ini.
+        </p>
+        <div class="field">
+          <label for="copy-textarea">Teks yang disalin</label>
+          <textarea id="copy-textarea" class="input input-mono" rows="10" readonly style="width:100%; resize:vertical;"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-manual-select">Pilih Semua</button>
+        <button type="submit" class="btn btn-primary btn-sm">Tutup</button>
       </div>
     </form>
   </dialog>
@@ -2472,6 +2670,96 @@
             'Contoh: Isi 30 kapsul cukup untuk konsumsi 1 bulan',
             'Contoh: Kemasan botol tersegel rapi dengan tutup ulir'
           ]
+        },
+        fashion_pria: {
+          label: 'Fashion Pria',
+          hint: 'Tonjolkan bahan kain, potongan/fit saat dipakai, dan panduan ukuran (lingkar dada, panjang badan).',
+          promptRule: 'Fokus pada jenis kain, potongan dan fit saat dipakai, panduan ukuran, serta tampilan rapi atau kasual sesuai occasion.',
+          placeholders: [
+            'Contoh: Bahan katun adem, potongan regular fit tidak sempit di perut',
+            'Contoh: Kancing depan rapi, kerah tegak tidak lemas',
+            'Contoh: Size M muat untuk lingkar dada 100 sampai 104cm'
+          ]
+        },
+        fashion_wanita: {
+          label: 'Fashion Wanita',
+          hint: 'Tonjolkan bahan, potongan, warna, dan padu-padan (mix and match) dengan item lain.',
+          promptRule: 'Fokus pada jenis kain, potongan, pilihan warna, dan ide padu-padan. Hindari klaim mengubah bentuk tubuh.',
+          placeholders: [
+            'Contoh: Bahan rayon jatuh adem, tidak menerawang',
+            'Contoh: Potongan A-line menutupi area perut',
+            'Contoh: Warna sage cocok dipadukan dengan celana putih'
+          ]
+        },
+        elektronik: {
+          label: 'Elektronik & Gadget',
+          hint: 'Sebutkan spesifikasi kunci, kompatibilitas, dan demo fungsi nyata. Jangan klaim angka yang tidak ada di spesifikasi.',
+          promptRule: 'Fokus pada spesifikasi utama, kompatibilitas perangkat, cara pakai, dan demo fungsi. DILARANG mengklaim angka (mAh, watt, jam) di luar spesifikasi resmi.',
+          placeholders: [
+            'Contoh: Baterai 5000mAh, isi penuh sekitar 2 jam',
+            'Contoh: Bluetooth 5.3, jarak stabil sampai 10 meter',
+            'Contoh: Colokan USB-C, cocok untuk HP Android dan iPhone 15 ke atas'
+          ]
+        },
+        ibu_bayi: {
+          label: 'Ibu & Bayi',
+          hint: 'Tonjolkan keamanan bahan, batas usia pakai, dan manfaat tumbuh kembang. Hindari klaim medis.',
+          promptRule: 'Fokus pada keamanan bahan, batas usia, cara pakai/cuci, dan manfaat tumbuh kembang. DILARANG klaim medis atau tumbuh kembang instan.',
+          placeholders: [
+            'Contoh: Bahan katun organik lembut, aman untuk kulit bayi',
+            'Contoh: Cocok untuk usia 0 sampai 6 bulan',
+            'Contoh: Bisa dicuci mesin, cepat kering'
+          ]
+        },
+        olahraga: {
+          label: 'Olahraga & Outdoor',
+          hint: 'Tonjolkan kenyamanan saat dipakai bergerak, daya tahan, dan performa (ringan, menyerap keringat, anti selip).',
+          promptRule: 'Fokus pada kenyamanan saat bergerak, daya tahan material, dan performa nyata (ringan, breathable, grip). Hindari klaim performa instan.',
+          placeholders: [
+            'Contoh: Sol karet anti selip, nyaman dipakai lari 5km',
+            'Contoh: Bahan dry-fit cepat kering, tidak bau setelah dipakai',
+            'Contoh: Bobot ringan, cuma 200 gram per sepatu'
+          ]
+        },
+        kecantikan: {
+          label: 'Makeup & Kecantikan',
+          hint: 'Sebutkan shade/warna, ketahanan (long lasting), dan hasil akhir di kulit. Hindari klaim memutihkan instan.',
+          promptRule: 'Fokus pada shade/warna, ketahanan, hasil akhir (matte/glowy), dan kecocokan jenis kulit. DILARANG klaim memutihkan instan atau mengubah warna kulit permanen.',
+          placeholders: [
+            'Contoh: Shade 02 natural, cocok untuk kulit sawo matang',
+            'Contoh: Tahan 8 jam, tidak mudah luntur kena keringat',
+            'Contoh: Hasil matte, tidak bikin kulit kering'
+          ]
+        },
+        sepatu_sandal: {
+          label: 'Sepatu & Sandal',
+          hint: 'Tonjolkan kenyamanan, ukuran yang pas, dan bahan sol/atas. Sebutkan patokan ukuran kaki.',
+          promptRule: 'Fokus pada kenyamanan, kecocokan ukuran, material sol dan atas, serta tampilan saat dipakai jalan.',
+          placeholders: [
+            'Contoh: Sol empuk, nyaman dipakai jalan seharian',
+            'Contoh: Size 40 muat untuk kaki 25cm',
+            'Contoh: Bahan atas breathable, tidak bikin kaki gerah'
+          ]
+        },
+        tas_aksesoris: {
+          label: 'Tas & Aksesoris',
+          hint: 'Sebutkan ukuran, kapasitas, material, dan detail (resleting, tali, kompartemen).',
+          promptRule: 'Fokus pada dimensi, kapasitas muat, material, dan detail fungsional (resleting, tali, kompartemen).',
+          placeholders: [
+            'Contoh: Muat laptop 14 inci plus dompet dan botol minum',
+            'Contoh: Bahan kulit sintetis tebal, jahitan rapi',
+            'Contoh: Tali bisa diatur panjang-pendek'
+          ]
+        },
+        batik: {
+          label: 'Batik & Busana Tradisional',
+          hint: 'Tonjolkan motif, jenis kain, dan occasion (kondangan, kerja, acara resmi).',
+          promptRule: 'Fokus pada motif batik, jenis kain, kerapian jahitan, dan kecocokan occasion.',
+          placeholders: [
+            'Contoh: Motif parang, bahan katun primisima adem',
+            'Contoh: Cocok untuk kondangan dan acara kantor',
+            'Contoh: Jahitan rapi, kancing tertutup'
+          ]
         }
       };
 
@@ -2495,6 +2783,30 @@
         teks_overlay: {
           label: 'Teks Overlay',
           direction: 'Klip b-roll fokus produk bergerak pelan dengan teks besar terbaca jelas di tengah layar sebagai alur cerita utama.'
+        },
+        tryon_bawah: {
+          label: 'Try-On Leher ke Bawah',
+          direction: 'Kreator memakai produk dengan framing dagu ke bawah disertai VO, agar penonton fokus menilai fit, jatuhnya bahan, dan panjang potongan tanpa wajah tampil.'
+        },
+        satu_baju_tiga_gaya: {
+          label: 'Satu Baju Tiga Gaya',
+          direction: 'Satu item dipadukan menjadi tiga look berbeda (kasual, kerja, hangout) untuk membuktikan value dan versatilitasnya.'
+        },
+        detail_bahan: {
+          label: 'Detail Bahan & Jahitan',
+          direction: 'Close-up tangan meraba bahan, memperlihatkan jahitan, kancing, dan label, sebagai bukti kualitas yang tidak terlihat dari foto listing.'
+        },
+        flat_lay: {
+          label: 'Padu Padan Flat Lay',
+          direction: 'Satu set outfit lengkap ditata dari atas di lantai atau meja dengan teks layar per item, sehingga penonton melihat kombinasi tanpa produk harus dipakai.'
+        },
+        unboxing_fashion: {
+          label: 'Unboxing Fashion',
+          direction: 'Tangan membuka paket lalu memeriksa jahitan, ukuran, dan warna asli dibanding foto listing untuk membangun kepercayaan sebelum checkout.'
+        },
+        banding_ukuran_harga: {
+          label: 'Perbandingan Ukuran & Harga',
+          direction: 'Produk yang sama dibandingkan antar ukuran/varian, atau dengan produk sejenis, lewat split-screen dan teks layar agar keraguan ukuran dan harga terjawab.'
         }
       };
 
@@ -2506,6 +2818,25 @@
         hard_selling: {
           label: 'Hard-Selling',
           instruction: 'Gaya cepat, padat, langsung menyorot masalah, keunggulan spesifik, alasan promo/urgency nyata, dan dorongan kuat cek keranjang kuning tanpa janji palsu.'
+        }
+      };
+
+      const TONE_META = {
+        santai: {
+          label: 'Santai',
+          instruction: 'Gaya bahasa santai seperti ngobrol dengan teman: pakai "kamu", kalimat pendek, nada ringan dan akrab.'
+        },
+        formal: {
+          label: 'Formal',
+          instruction: 'Gaya bahasa rapi dan sopan: kalimat lengkap, tanpa slang, cocok untuk penonton dewasa dan produk premium.'
+        },
+        lucu: {
+          label: 'Lucu',
+          instruction: 'Gaya bahasa humoris dengan candaan ringan dan perbandingan kocak, tapi tetap jelas dan tidak menghina produk.'
+        },
+        gen_z: {
+          label: 'Gen Z',
+          instruction: 'Gaya bahasa anak muda kekinian: slang ringan yang masih sopan, ritme cepat, nada hype tapi tidak lebay.'
         }
       };
 
@@ -2733,6 +3064,10 @@
         keyInput: document.getElementById('gemini-key-input'),
         toggleKeyVis: document.getElementById('toggle-key-visibility'),
         btnClearKey: document.getElementById('btn-clear-key'),
+        copyDialog: document.getElementById('copy-dialog'),
+        copyTextarea: document.getElementById('copy-textarea'),
+        closeCopyModal: document.getElementById('close-copy-modal'),
+        btnCopyManualSelect: document.getElementById('btn-copy-manual-select'),
         keyDot: document.getElementById('key-dot'),
         keyBtnLabel: document.getElementById('key-btn-label'),
         themeToggle: document.getElementById('theme-toggle'),
@@ -2770,6 +3105,8 @@
         bStyle: document.getElementById('b-style'),
         bMode: document.getElementById('b-mode'),
         bAngle: document.getElementById('b-angle'),
+        bTone: document.getElementById('b-tone'),
+        bNote: document.getElementById('b-note'),
         bAdv: document.getElementById('b-adv'),
         batchLimitLabel: document.getElementById('batch-limit-label'),
         batchStatusSummary: document.getElementById('batch-status-summary'),
@@ -2929,6 +3266,7 @@
         const catLabel = CATEGORY_META[pkg.input.category]?.label || pkg.input.category;
         const styleLabel = STYLE_META[pkg.input.style]?.label || pkg.input.style;
         const modeLabel = MODE_META[pkg.input.mode]?.label || pkg.input.mode;
+        const toneLabel = TONE_META[pkg.input.tone]?.label || '';
         const activeHook = pkg.hooks[pkg.selectedHookIndex || 0] || pkg.hooks[0];
 
         const lines = [];
@@ -3053,24 +3391,38 @@
       }
 
       async function copyText(text, label) {
+        // 1. Clipboard API — sering diblokir di iframe preview Canvas (butuh
+        // izin clipboard-write yang tidak dimiliki iframe), jadi gagal di
+        // sini itu normal, bukan berarti tombolnya mati.
         try {
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
+            showToast(`${label} disalin ke clipboard`);
+            return true;
           }
-          showToast(`${label} disalin ke clipboard`);
-        } catch (_) {
-          showToast('Gagal menyalin otomatis. Silakan salin manual.');
-        }
+        } catch (_) { /* lanjut ke fallback */ }
+        // 2. Fallback execCommand — hasilnya HARUS dicek: di iframe yang
+        // diblokir, execCommand mengembalikan false tanpa error, dan kode
+        // lama tetap menampilkan toast sukses palsu.
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          if (ok) {
+            showToast(`${label} disalin ke clipboard`);
+            return true;
+          }
+        } catch (_) { /* lanjut ke fallback manual */ }
+        // 3. Fallback terakhir yang selalu bisa: modal salin manual —
+        // teks sudah terpilih, tinggal Ctrl+C (Windows) / Cmd+C (Mac).
+        openManualCopyModal(text, label);
+        return false;
       }
 
       // Storage persistence
@@ -3164,6 +3516,31 @@
         }
       }
 
+      function openManualCopyModal(text, label) {
+        state.lastFocusedBeforeDialog = document.activeElement;
+        const title = document.getElementById('copy-dialog-title');
+        if (title) title.textContent = `Salin Manual — ${label}`;
+        els.copyTextarea.value = text;
+        if (typeof els.copyDialog.showModal === 'function') {
+          els.copyDialog.showModal();
+        } else {
+          els.copyDialog.setAttribute('open', 'open');
+        }
+        els.copyTextarea.focus();
+        els.copyTextarea.select();
+      }
+
+      function closeManualCopyModal() {
+        if (typeof els.copyDialog.close === 'function' && els.copyDialog.open) {
+          els.copyDialog.close();
+        } else {
+          els.copyDialog.removeAttribute('open');
+        }
+        if (state.lastFocusedBeforeDialog && typeof state.lastFocusedBeforeDialog.focus === 'function') {
+          state.lastFocusedBeforeDialog.focus();
+        }
+      }
+
       // Tab Navigation
       function switchTab(tabName) {
         state.activeTab = tabName;
@@ -3198,6 +3575,7 @@
         const cat = CATEGORY_META[input.category];
         const style = STYLE_META[input.style];
         const mode = MODE_META[input.mode];
+        const tone = TONE_META[input.tone] || TONE_META.santai;
         const angleText = ANGLE_META[input.angle] || ANGLE_META.fokus_manfaat;
 
         const systemInstruction = [
@@ -3218,7 +3596,10 @@
           '13. ATURAN PROMPT VIDEO GOOGLE FLOW (flowPrompts): Untuk setiap item di scriptBeats (urutan dan field time sama persis, dengan beatIndex mulai 1), buat satu prompt video di field flowPrompts dalam BAHASA INGGRIS (Veo/Flow paling bagus dengan prompt Inggris). Setiap prompt WAJIB memenuhi semua syarat ini: (a) format vertikal 9:16 ("9:16 vertical video"); (b) 100% faceless, hanya menampilkan tangan/lengan tanpa wajah sama sekali ("100% faceless, only hands visible, no face in frame"); (c) deskripsi produk ditulis IDENTIK kata demi kata di setiap prompt agar produk konsisten antar klip (pakai nama produk lengkap + 2 sampai 3 ciri fisik utama dari data input yang sama persis di semua prompt); (d) sebutkan gerakan kamera secara eksplisit (misal: static close-up, slow pan left, top-down, handheld follow); (e) DILARANG meminta teks, subtitle, atau tulisan di dalam video (teks layar ditambahkan belakangan di CapCut karena Veo tidak bisa render teks dengan andal, tulis "no text, no captions, no watermarks"). Field durationSec diisi angka bulat 4 sampai 8 (durasi klip Veo per adegan). durationSec adalah durasi KLIP, BUKAN durasi beat: isi selalu 4 sampai 8 walau beat-nya 15 detik. Field camera diisi gerakan kameranya saja dalam bahasa Inggris singkat (misal "static close-up"). Contoh pelanggaran (berlaku juga untuk prompt Inggris): menulis "opening the cat\'s ear" padahal input hanya bilang "tersembunyi di telinga" — gambarkan saja hasil akhirnya ("revealing the hidden toothpick storage in the ear") tanpa menjelaskan mekanisme membukanya.',
           `Aturan kategori (${cat.label}): ${cat.promptRule}`,
           `Aturan gaya video (${style.label}): ${style.direction}`,
-          `Aturan mode (${mode.label}): ${mode.instruction}`
+          `Aturan mode (${mode.label}): ${mode.instruction}`,
+          `Aturan gaya bahasa (${tone.label}): ${tone.instruction}`,
+          'Instruksi tambahan pengguna (jika ada) wajib diikuti selama tidak melanggar aturan keras di atas: jangan overclaim, jangan mengarang detail yang tidak ada di data input.',
+          ...(input.advantages.length === 0 ? ['Aturan keunggulan kosong: pengguna tidak mengisi keunggulan — turunkan tepat 3 keunggulan dari nama produk dan kategori saja. DILARANG menulis angka, persentase, bahan, atau ukuran spesifik yang tidak ada di input; gunakan keunggulan umum yang aman (tekstur, kemasan, kepraktisan).'] : []),
         ].join('\n');
 
         const userPrompt = [
@@ -3227,12 +3608,14 @@
           `- Platform Asal: ${input.platform}`,
           `- Harga: ${input.price}`,
           `- Angle Komisi / Alasan Beli: ${angleText}`,
-          `- Keunggulan 1: ${input.advantages[0]}`,
-          `- Keunggulan 2: ${input.advantages[1]}`,
-          `- Keunggulan 3: ${input.advantages[2]}`,
+          ...(input.advantages.length > 0
+            ? input.advantages.map((a, i) => `- Keunggulan ${i + 1}: ${a}`)
+            : ['- Keunggulan: (tidak diisi pengguna — turunkan tepat 3 keunggulan dari nama produk + kategori, tanpa angka/bahan/ukuran spesifik yang tidak ada di input)']),
           `- Kategori: ${cat.label}`,
           `- Gaya Video Faceless: ${style.label}`,
-          `- Mode Naskah: ${mode.label}`
+          `- Mode Naskah: ${mode.label}`,
+          `- Gaya Bahasa: ${tone.label}`,
+          ...(input.customNote ? [`- Instruksi tambahan dari pengguna (ikuti selama tidak melanggar aturan keras): ${input.customNote}`] : [])
         ].join('\n');
 
         return { systemInstruction, userPrompt };
@@ -3245,7 +3628,7 @@
               text: stripEmDash(h.text || ''),
               visual: stripEmDash(h.visual || '')
             }))
-          : [{ angle: 'Hook 1', text: `${input.productName} (${input.price}): ${input.advantages[0]}.` }];
+          : [{ angle: 'Hook 1', text: input.advantages?.[0] ? `${input.productName} (${input.price}): ${input.advantages[0]}.` : `${input.productName} (${input.price})` }];
 
         const scriptBeats = Array.isArray(rawJson.scriptBeats) && rawJson.scriptBeats.length
           ? rawJson.scriptBeats.map((b) => ({
@@ -3485,19 +3868,7 @@
           setFieldError('err-prod-price', 'Isi harga produk (misal Rp68.000).');
           valid = false;
         }
-        if (!adv1) {
-          setFieldError('err-adv-1', 'Isi keunggulan pertama produk.');
-          valid = false;
-        }
-        if (!adv2) {
-          setFieldError('err-adv-2', 'Isi keunggulan kedua produk.');
-          valid = false;
-        }
-        if (!adv3) {
-          setFieldError('err-adv-3', 'Isi keunggulan ketiga produk.');
-          valid = false;
-        }
-
+        // Keunggulan opsional: kalau kosong, AI yang turunkan dari nama produk + kategori.
         if (!valid) return null;
 
         return {
@@ -3506,11 +3877,13 @@
           platform: parsed.platform,
           price,
           angle: els.prodAngle.value,
-          advantages: [adv1, adv2, adv3],
+          advantages: [adv1, adv2, adv3].filter(Boolean),
           photoUrl: els.prodPhoto.value.trim(),
           category: document.querySelector('input[name="category"]:checked')?.value || 'skincare',
           style: document.querySelector('input[name="style"]:checked')?.value || 'review_ugc',
-          mode: document.querySelector('input[name="mode"]:checked')?.value || 'review_jujur'
+          mode: document.querySelector('input[name="mode"]:checked')?.value || 'review_jujur',
+          tone: document.querySelector('input[name="tone"]:checked')?.value || 'santai',
+          customNote: document.getElementById('custom-note').value.trim()
         };
       }
 
@@ -3539,6 +3912,9 @@
         if (styleRadio) styleRadio.checked = true;
         const modeRadio = document.querySelector(`input[name="mode"][value="${input.mode}"]`);
         if (modeRadio) modeRadio.checked = true;
+        const toneRadio = document.querySelector(`input[name="tone"][value="${input.tone || 'santai'}"]`);
+        if (toneRadio) toneRadio.checked = true;
+        document.getElementById('custom-note').value = input.customNote || '';
 
         updateCategoryHint();
         clearSingleErrors();
@@ -3620,6 +3996,7 @@
         const catLabel = CATEGORY_META[pkg.input.category]?.label || pkg.input.category;
         const styleLabel = STYLE_META[pkg.input.style]?.label || pkg.input.style;
         const modeLabel = MODE_META[pkg.input.mode]?.label || pkg.input.mode;
+        const toneLabel = TONE_META[pkg.input.tone]?.label || '';
         const durationSec = estimateDurationSeconds(pkg.voiceOver);
         const wordCount = countWords(pkg.voiceOver);
         const safety = runSafetyAndSlopCheck(pkg);
@@ -3709,6 +4086,7 @@
               <span class="meta-tag">${escapeHtml(catLabel)}</span>
               <span class="meta-tag">${escapeHtml(styleLabel)}</span>
               <span class="meta-tag">${escapeHtml(modeLabel)}</span>
+              ${toneLabel ? `<span class="meta-tag">${escapeHtml(toneLabel)}</span>` : ''}
               <span class="meta-tag mono">~${durationSec} dtk (${wordCount} kata)</span>
             </div>
             <h2 class="output-title">${escapeHtml(pkg.input.productName)}</h2>
@@ -3746,6 +4124,15 @@
             </div>
             <div class="flow-list">${flowHtml}</div>
             <div class="flow-note">
+              <div><strong>Cara Pakai Google Flow:</strong></div>
+              <ol style="margin:6px 0 0; padding-left:20px;">
+                <li>Salin prompt per klip (tombol Salin di tiap klip) atau semua sekaligus.</li>
+                <li>Buka <a href="https://flow.google.com" target="_blank" rel="noopener">flow.google.com</a>, buat proyek baru.</li>
+                <li>Upload foto produk sebagai frame awal — biar produk di video mirip aslinya, bukan nebak-nebak dari teks.</li>
+                <li>Tempel prompt, lalu generate. Satu klip jadinya 4–8 detik.</li>
+                <li>Ulangi per klip, download semua, lalu rangkai di CapCut bareng VO + teks layar sesuai timestamp di atas.</li>
+              </ol>
+              <div style="margin-top:6px;">Kalau tombol Salin tidak merespons, jendela salin manual akan terbuka — teks sudah terpilih, tinggal Ctrl+C.</div>
               ${hasLongBeat ? '<div><strong>Catatan Durasi:</strong> Klip lebih dari 8 detik perlu di-loop atau diperpanjang di editor.</div>' : ''}
               <div><strong>Info Kuota:</strong> Akun Google Flow gratis punya batas harian — cek kuota di akun Google-mu.</div>
             </div>
@@ -4715,6 +5102,20 @@
         els.keyDialog.addEventListener('click', (e) => {
           if (e.target === els.keyDialog) closeKeyModal();
         });
+
+        // Manual Copy Modal
+        els.closeCopyModal.addEventListener('click', closeManualCopyModal);
+        els.btnCopyManualSelect.addEventListener('click', () => {
+          els.copyTextarea.focus();
+          els.copyTextarea.select();
+        });
+        els.copyDialog.addEventListener('cancel', (e) => {
+          e.preventDefault();
+          closeManualCopyModal();
+        });
+        els.copyDialog.addEventListener('click', (e) => {
+          if (e.target === els.copyDialog) closeManualCopyModal();
+        });
         els.toggleKeyVis.addEventListener('click', () => {
           const isPwd = els.keyInput.type === 'password';
           els.keyInput.type = isPwd ? 'text' : 'password';
@@ -4821,10 +5222,7 @@
             setFieldError('err-b-price', 'Isi harga produk.');
             valid = false;
           }
-          if (advList.length < 3) {
-            setFieldError('err-b-adv', 'Tulis 3 keunggulan produk (pisahkan dengan baris baru atau tanda ;).');
-            valid = false;
-          }
+          // Keunggulan batch opsional: kalau kosong, AI yang turunkan dari nama produk + kategori.
           if (!valid) return;
 
           const parsed = parseProductInput(rawInput);
@@ -4838,7 +5236,9 @@
             photoUrl: '',
             category: els.bCategory.value,
             style: els.bStyle.value,
-            mode: els.bMode.value
+            mode: els.bMode.value,
+            tone: els.bTone.value,
+            customNote: els.bNote.value.trim()
           };
 
           if (addBatchItem(input)) {
