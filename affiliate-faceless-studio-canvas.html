@@ -2068,7 +2068,7 @@
       <div class="page-head">
         <div>
           <h1>Generator Gambar Produk (AI Image-to-Image)</h1>
-          <p class="page-sub">Unggah satu foto produk asli sebagai referensi, pilih suasana latar, lalu buat foto variasi untuk supporting shot B-roll video affiliate memakai model Gemini 2.5 Flash Image.</p>
+          <p class="page-sub">Unggah satu foto produk asli sebagai referensi, pilih suasana latar, lalu buat foto variasi untuk supporting shot B-roll video affiliate memakai model Gemini 2.5 Flash Image. Mode Try-On: unggah juga foto model, AI memakaikan produknya ke model, plus prompt video Flow untuk menggerakkan hasilnya.</p>
         </div>
         <div class="head-actions">
           <button type="button" class="btn btn-secondary" id="btn-img-clear-all">Bersihkan Hasil</button>
@@ -2078,6 +2078,20 @@
       <div class="workbench">
         <div class="card form-stack">
           <h2 class="card-title">1. Foto Referensi &amp; Preset Gaya</h2>
+
+          <div class="field">
+            <span class="fieldset-legend">Mode Gambar</span>
+            <div class="choice-grid">
+              <div class="choice-option">
+                <input type="radio" name="img-mode" id="img-mode-product" value="product" checked>
+                <label for="img-mode-product">Foto Produk</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="img-mode" id="img-mode-tryon" value="tryon">
+                <label for="img-mode-tryon">Try-On (Model Pakai Produk)</label>
+              </div>
+            </div>
+          </div>
 
           <div class="field">
             <label for="img-upload-input">Unggah Foto Produk <span class="label-hint">(JPG, PNG, WebP)</span></label>
@@ -2095,6 +2109,25 @@
               </div>
               <span class="field-error" id="err-img-upload" hidden></span>
             </div>
+          </div>
+
+          <div class="field" id="img-model-upload-field" hidden>
+            <label for="img-model-upload-input">Unggah Foto Model / Orang <span class="label-hint">(JPG, PNG, WebP — wajah &amp; badan harus jelas)</span></label>
+            <div class="upload-dropzone">
+              <input type="file" id="img-model-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
+              <div id="img-model-upload-preview-card" class="upload-preview-card" hidden>
+                <img id="img-model-upload-preview-img" class="upload-preview-thumb" src="" alt="Pratinjau foto model yang diunggah">
+                <div class="upload-meta">
+                  <div id="img-model-upload-filename" class="upload-filename"></div>
+                  <div id="img-model-upload-dims" class="label-hint"></div>
+                  <div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-img-remove-model" style="min-height: 34px; padding: 4px 10px;">Ganti / Hapus Foto</button>
+                  </div>
+                </div>
+              </div>
+              <span class="field-error" id="err-img-model-upload" hidden></span>
+            </div>
+            <span class="label-hint">Foto model hanya dipakai untuk generate ini — tidak disimpan di server mana pun.</span>
           </div>
 
           <div class="category-hint">
@@ -2620,6 +2653,35 @@
         }
       ];
 
+      // Preset Try-On: gambar 1 = foto model/orang, gambar 2 = foto produk.
+      // videoPrompt dipakai tombol "Salin Prompt Video" di kartu hasil try-on.
+      const TRYON_PRESETS = [
+        {
+          id: 'pose_fashion',
+          label: 'Pose Fashion',
+          sub: 'Model berdiri, tampak depan',
+          prompt: 'Dress the person in the FIRST reference image wearing the exact product from the SECOND reference image. Keep the person\'s face, body shape, skin tone, hairstyle, and pose exactly the same — only replace their outfit with the product, matching its true color, shape, fabric, and details. Full-body standing shot, front view, clean neutral studio background, soft natural lighting, realistic e-commerce fashion photography.',
+          suffix: ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.',
+          videoPrompt: 'The model wearing {product} slowly turns left and right to show the fit from the front and side, natural relaxed movement, 9:16 vertical video, smooth slow motion, no text, no captions, no watermarks.'
+        },
+        {
+          id: 'mirror_check',
+          label: 'Mirror Check',
+          sub: 'Gaya selfie cermin',
+          prompt: 'Show the person in the FIRST reference image wearing the exact product from the SECOND reference image, as if taking a mirror selfie: the person stands in front of a large clean mirror holding a phone, full outfit visible in the mirror reflection. Keep the person\'s face, body shape, skin tone, and hairstyle exactly the same — only their outfit becomes the product, matching its true color, shape, fabric, and details. Bright tidy room, natural daylight, realistic casual fashion photo.',
+          suffix: ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.',
+          videoPrompt: 'The model holds the phone as if taking a mirror selfie, then slowly steps back to reveal the full outfit in the mirror, natural casual movement, 9:16 vertical video, smooth slow motion, no text, no captions, no watermarks.'
+        },
+        {
+          id: 'closeup_fit',
+          label: 'Close-up Fit',
+          sub: 'Detail potongan & bahan',
+          prompt: 'Close-up shot of the person in the FIRST reference image wearing the exact product from the SECOND reference image, framing from chest to waist to show the fit, drape of the fabric, and stitching details. Keep the person\'s skin tone and body exactly the same — only their outfit becomes the product, matching its true color, shape, fabric, and details. Soft natural lighting, shallow depth of field, realistic fashion detail photography.',
+          suffix: ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.',
+          videoPrompt: 'The camera slowly pans down across the model wearing {product}, showing the fit and fabric texture in close-up, gentle handheld movement, 9:16 vertical video, no text, no captions, no watermarks.'
+        }
+      ];
+
       const CATEGORY_META = {
         skincare: {
           label: 'Skincare',
@@ -3043,11 +3105,13 @@
         lastFocusedBeforeDialog: null,
         imageGen: {
           refFile: null, // { name, mimeType, base64, dataUrl, width, height }
+          modelFile: null, // foto model untuk mode try-on, bentuk sama seperti refFile
+          mode: 'product', // product | tryon
           selectedPresetId: 'studio_putih',
           status: 'empty', // empty | loading | error | ready
           error: null,
           progress: null, // { done, total } saat loading
-          results: [] // { id, presetId, presetLabel, aspectRatio, mimeType, dataUrl, createdAt }
+          results: [] // { id, presetId, presetLabel, aspectRatio, mimeType, dataUrl, createdAt, mode, videoPrompt? }
         }
       };
 
@@ -3139,6 +3203,14 @@
         imgUploadFilename: document.getElementById('img-upload-filename'),
         imgUploadDims: document.getElementById('img-upload-dims'),
         btnImgRemoveRef: document.getElementById('btn-img-remove-ref'),
+        imgModelUploadField: document.getElementById('img-model-upload-field'),
+        imgModelUploadInput: document.getElementById('img-model-upload-input'),
+        imgModelUploadPreviewCard: document.getElementById('img-model-upload-preview-card'),
+        imgModelUploadPreviewImg: document.getElementById('img-model-upload-preview-img'),
+        imgModelUploadFilename: document.getElementById('img-model-upload-filename'),
+        imgModelUploadDims: document.getElementById('img-model-upload-dims'),
+        btnImgRemoveModel: document.getElementById('btn-img-remove-model'),
+        errImgModelUpload: document.getElementById('err-img-model-upload'),
         errImgUpload: document.getElementById('err-img-upload'),
         imgProductNote: document.getElementById('img-product-note'),
         imgPresetGrid: document.getElementById('img-preset-grid'),
@@ -4726,9 +4798,21 @@
       }
 
       // Product Image Generator Logic (Feature B)
+      function activeImagePresets() {
+        return state.imageGen.mode === 'tryon' ? TRYON_PRESETS : IMAGE_PRESETS;
+      }
+
+      function setImageMode(mode) {
+        state.imageGen.mode = mode;
+        const presets = activeImagePresets();
+        state.imageGen.selectedPresetId = presets[0].id;
+        if (els.imgModelUploadField) els.imgModelUploadField.hidden = mode !== 'tryon';
+        renderImagePresets();
+      }
+
       function renderImagePresets() {
         if (!els.imgPresetGrid) return;
-        els.imgPresetGrid.innerHTML = IMAGE_PRESETS.map((preset) => {
+        els.imgPresetGrid.innerHTML = activeImagePresets().map((preset) => {
           const active = preset.id === state.imageGen.selectedPresetId;
           return `
             <button type="button" class="preset-btn" data-preset-id="${escapeHtml(preset.id)}" aria-pressed="${active}">
@@ -4750,7 +4834,7 @@
         const { status, error, results } = state.imageGen;
 
         if (status === 'loading') {
-          const activePreset = IMAGE_PRESETS.find((p) => p.id === state.imageGen.selectedPresetId);
+          const activePreset = activeImagePresets().find((p) => p.id === state.imageGen.selectedPresetId);
           const prog = state.imageGen.progress;
           els.imgStatusArea.innerHTML = `
             <div class="state-box">
@@ -4778,7 +4862,7 @@
           els.imgStatusArea.innerHTML = `
             <div class="state-box">
               <h2>Hasil gambar produk akan muncul di sini</h2>
-              <p>Unggah foto produk di sebelah kiri, pilih salah satu dari 6 preset gaya, lalu klik <strong>Buat Gambar Produk</strong>. Setiap hasil akan ditambahkan ke grid ini untuk diperiksa dan diunduh.</p>
+              <p>Unggah foto produk di sebelah kiri, pilih salah satu preset gaya, lalu klik <strong>Buat Gambar Produk</strong>. Mode Try-On butuh foto model juga — hasilnya dapat prompt video Flow. Setiap hasil akan ditambahkan ke grid ini untuk diperiksa dan diunduh.</p>
             </div>
           `;
         } else {
@@ -4805,6 +4889,7 @@
                   </div>
                   <div class="image-result-actions">
                     <button type="button" class="btn btn-primary btn-sm" data-img-action="download" data-id="${escapeHtml(item.id)}">Unduh Gambar</button>
+                    ${item.mode === 'tryon' ? `<button type="button" class="btn btn-secondary btn-sm" data-img-action="video-prompt" data-id="${escapeHtml(item.id)}">Salin Prompt Video</button>` : ''}
                     <button type="button" class="btn btn-ghost btn-sm" data-img-action="delete" data-id="${escapeHtml(item.id)}">Hapus</button>
                   </div>
                 </div>
@@ -4814,7 +4899,7 @@
         `;
 
         els.imgResultsContainer.querySelectorAll('[data-img-action]').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const action = btn.dataset.imgAction;
             const id = btn.dataset.id;
             const target = state.imageGen.results.find((r) => r.id === id);
@@ -4833,6 +4918,11 @@
               a.click();
               a.remove();
               showToast('Gambar diunduh');
+            } else if (action === 'video-prompt') {
+              const text = target.videoPrompt || '';
+              if (text) {
+                await copyText(text, 'Prompt video disalin — tempel di Google Flow (image-to-video) dengan gambar ini sebagai frame awal');
+              }
             } else if (action === 'delete') {
               state.imageGen.results = state.imageGen.results.filter((r) => r.id !== id);
               if (state.imageGen.results.length === 0 && state.imageGen.status === 'ready') {
@@ -4920,22 +5010,99 @@
         reader.readAsDataURL(file);
       }
 
-      async function callGeminiImageForPreset(refFile, preset, aspectRatio, productNote, apiKey) {
+      function clearModelUpload() {
+        state.imageGen.modelFile = null;
+        if (els.imgModelUploadInput) els.imgModelUploadInput.value = '';
+        if (els.imgModelUploadPreviewCard) els.imgModelUploadPreviewCard.hidden = true;
+        if (els.imgModelUploadPreviewImg) els.imgModelUploadPreviewImg.src = '';
+        if (els.errImgModelUpload) {
+          els.errImgModelUpload.textContent = '';
+          els.errImgModelUpload.hidden = true;
+        }
+      }
+
+      function handleModelFileChange(file) {
+        if (els.errImgModelUpload) {
+          els.errImgModelUpload.textContent = '';
+          els.errImgModelUpload.hidden = true;
+        }
+        if (!file) {
+          clearModelUpload();
+          return;
+        }
+        if (!file.type || !file.type.startsWith('image/')) {
+          setFieldError('err-img-model-upload', 'File harus berupa gambar (JPG, PNG, atau WebP).');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const rawDataUrl = String(reader.result || '');
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1536;
+            let finalDataUrl = rawDataUrl;
+            let finalMime = file.type;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(finalMime)) {
+              finalMime = 'image/jpeg';
+            }
+
+            if (img.naturalWidth > maxDim || img.naturalHeight > maxDim || file.size > 3 * 1024 * 1024 || finalMime !== file.type) {
+              const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+              const w = Math.max(1, Math.round(img.naturalWidth * scale));
+              const h = Math.max(1, Math.round(img.naturalHeight * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              finalMime = file.type === 'image/png' && file.size <= 3 * 1024 * 1024 ? 'image/png' : 'image/jpeg';
+              finalDataUrl = canvas.toDataURL(finalMime, 0.9);
+            }
+
+            const base64 = finalDataUrl.split(',')[1] || '';
+            state.imageGen.modelFile = {
+              name: file.name,
+              mimeType: finalMime,
+              base64,
+              dataUrl: finalDataUrl,
+              width: img.naturalWidth,
+              height: img.naturalHeight
+            };
+
+            els.imgModelUploadPreviewImg.src = finalDataUrl;
+            els.imgModelUploadFilename.textContent = file.name;
+            els.imgModelUploadDims.textContent = `${img.naturalWidth} x ${img.naturalHeight} px (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+            els.imgModelUploadPreviewCard.hidden = false;
+          };
+          img.onerror = () => {
+            setFieldError('err-img-model-upload', 'Gagal membaca gambar. Coba file JPG atau PNG lain.');
+          };
+          img.src = rawDataUrl;
+        };
+        reader.onerror = () => {
+          setFieldError('err-img-model-upload', 'Gagal memuat file dari perangkat.');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      async function callGeminiImageForPreset(refFiles, preset, aspectRatio, productNote, apiKey) {
         const key = apiKey.trim();
         const noteSegment = productNote ? ` Product description for consistency: ${productNote}.` : '';
-        const fullPrompt = `${preset.prompt}${noteSegment} Keep the exact product shape, color, packaging, and label from the reference photo intact and faithful, changing only the background, lighting, surface, and camera composition. No extra text overlays, no watermarks, no faces.`;
+        const suffix = preset.suffix || ' Keep the exact product shape, color, packaging, and label from the reference photo intact and faithful, changing only the background, lighting, surface, and camera composition. No extra text overlays, no watermarks, no faces.';
+        const fullPrompt = `${preset.prompt}${noteSegment}${suffix}`;
 
         const payload = {
           contents: [
             {
               role: 'user',
               parts: [
-                {
+                ...refFiles.map((f) => ({
                   inlineData: {
-                    mimeType: refFile.mimeType,
-                    data: refFile.base64
+                    mimeType: f.mimeType,
+                    data: f.base64
                   }
-                },
+                })),
                 { text: fullPrompt }
               ]
             }
@@ -5016,6 +5183,11 @@
         };
       }
 
+      function buildTryOnVideoPrompt(preset, productNote) {
+        const product = (productNote || 'the product').trim();
+        return (preset.videoPrompt || '').replaceAll('{product}', product);
+      }
+
       async function handleGenerateImage() {
         if (!state.imageGen.refFile) {
           setFieldError('err-img-upload', 'Unggah foto produk dulu sebelum generate.');
@@ -5026,7 +5198,14 @@
         // disuntik/disalurkan environment (pola AffiliateGo), jadi generate bisa
         // jalan tanpa kunci tempelan. Kalau API menolak, catch di bawah yang
         // akan membuka modal kunci.
-        const preset = IMAGE_PRESETS.find((p) => p.id === state.imageGen.selectedPresetId) || IMAGE_PRESETS[0];
+        const isTryOn = state.imageGen.mode === 'tryon';
+        if (isTryOn && !state.imageGen.modelFile) {
+          setFieldError('err-img-model-upload', 'Unggah foto model dulu sebelum generate try-on.');
+          showToast('Unggah foto model dulu');
+          return;
+        }
+        const presets = activeImagePresets();
+        const preset = presets.find((p) => p.id === state.imageGen.selectedPresetId) || presets[0];
         const aspectRatio = els.imgAspectRatio ? els.imgAspectRatio.value : '9:16';
         const productNote = els.imgProductNote ? els.imgProductNote.value.trim() : '';
         // Jumlah gambar: 1 / 2 / 4, maks 4. Tiap gambar = 1 panggilan API, jadi
@@ -5044,7 +5223,7 @@
         try {
           for (let i = 0; i < count; i++) {
             const generated = await callGeminiImageForPreset(
-              state.imageGen.refFile,
+              isTryOn ? [state.imageGen.modelFile, state.imageGen.refFile] : [state.imageGen.refFile],
               preset,
               aspectRatio,
               productNote,
@@ -5057,7 +5236,9 @@
               aspectRatio,
               mimeType: generated.mimeType,
               dataUrl: generated.dataUrl,
-              createdAt: new Date().toISOString()
+              createdAt: new Date().toISOString(),
+              mode: state.imageGen.mode,
+              videoPrompt: isTryOn ? buildTryOnVideoPrompt(preset, productNote) : ''
             });
             made++;
             state.imageGen.progress = { done: made, total: count };
@@ -5311,6 +5492,20 @@
         if (els.imgUploadInput) {
           els.imgUploadInput.addEventListener('change', (e) => {
             handleImageFileChange(e.target.files?.[0] || null);
+          });
+        }
+        document.querySelectorAll('input[name="img-mode"]').forEach((radio) => {
+          radio.addEventListener('change', () => setImageMode(radio.value));
+        });
+        if (els.imgModelUploadInput) {
+          els.imgModelUploadInput.addEventListener('change', (e) => {
+            handleModelFileChange(e.target.files?.[0] || null);
+          });
+        }
+        if (els.btnImgRemoveModel) {
+          els.btnImgRemoveModel.addEventListener('click', () => {
+            clearModelUpload();
+            showToast('Foto model dihapus');
           });
         }
         if (els.btnImgRemoveRef) {
