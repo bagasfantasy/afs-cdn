@@ -2019,7 +2019,7 @@
           </div>
 
           <div class="field">
-            <span class="fieldset-legend">2. Pilih Preset Gaya (1 klik = 1 gambar gaya aktif)</span>
+            <span class="fieldset-legend">2. Pilih Preset Gaya</span>
             <div class="preset-grid" id="img-preset-grid" role="group" aria-label="Preset gaya foto produk"></div>
           </div>
 
@@ -2029,6 +2029,15 @@
               <option value="9:16" selected>9:16 Vertikal (TikTok / Reels / Shorts)</option>
               <option value="1:1">1:1 Persegi (Feed / Katalog)</option>
               <option value="4:5">4:5 Portrait (Feed IG / Shopee)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="img-count">Jumlah Gambar <span class="label-hint">(maks 4 per klik — tiap gambar 1 panggilan API)</span></label>
+            <select id="img-count" class="select">
+              <option value="1" selected>1 gambar</option>
+              <option value="2">2 gambar</option>
+              <option value="4">4 gambar (kayak AffiliateGo)</option>
             </select>
           </div>
 
@@ -2706,6 +2715,7 @@
           selectedPresetId: 'studio_putih',
           status: 'empty', // empty | loading | error | ready
           error: null,
+          progress: null, // { done, total } saat loading
           results: [] // { id, presetId, presetLabel, aspectRatio, mimeType, dataUrl, createdAt }
         }
       };
@@ -2796,6 +2806,7 @@
         imgProductNote: document.getElementById('img-product-note'),
         imgPresetGrid: document.getElementById('img-preset-grid'),
         imgAspectRatio: document.getElementById('img-aspect-ratio'),
+        imgCount: document.getElementById('img-count'),
         btnGenerateImage: document.getElementById('btn-generate-image'),
         btnImgClearAll: document.getElementById('btn-img-clear-all'),
         imgStatusArea: document.getElementById('img-status-area'),
@@ -4348,10 +4359,12 @@
 
         if (status === 'loading') {
           const activePreset = IMAGE_PRESETS.find((p) => p.id === state.imageGen.selectedPresetId);
+          const prog = state.imageGen.progress;
           els.imgStatusArea.innerHTML = `
             <div class="state-box">
               <h2>Membuat gambar gaya "${escapeHtml(activePreset?.label || '')}"...</h2>
-              <p>Mengirim foto referensi ke <code>gemini-2.5-flash-image</code> langsung dari browser. Proses biasanya memakan waktu 10 sampai 25 detik.</p>
+              ${prog ? `<p>Gambar ${Math.min(prog.done + 1, prog.total)} dari ${prog.total} — tiap gambar 1 panggilan API, mohon tunggu.</p>` : ''}
+              <p>Mengirim foto referensi ke <code>gemini-2.5-flash-image</code> langsung dari browser. Proses biasanya memakan waktu 10 sampai 25 detik per gambar.</p>
               <div class="skeleton-line"></div>
               <div class="skeleton-line med"></div>
             </div>
@@ -4624,36 +4637,50 @@
         const preset = IMAGE_PRESETS.find((p) => p.id === state.imageGen.selectedPresetId) || IMAGE_PRESETS[0];
         const aspectRatio = els.imgAspectRatio ? els.imgAspectRatio.value : '9:16';
         const productNote = els.imgProductNote ? els.imgProductNote.value.trim() : '';
+        // Jumlah gambar: 1 / 2 / 4, maks 4. Tiap gambar = 1 panggilan API, jadi
+        // dibuat berurutan (bukan paralel) supaya tidak menghantam rate limit.
+        const countRaw = els.imgCount ? parseInt(els.imgCount.value, 10) : 1;
+        const count = [1, 2, 4].includes(countRaw) ? countRaw : 1;
 
         state.imageGen.status = 'loading';
         state.imageGen.error = null;
+        state.imageGen.progress = { done: 0, total: count };
         els.btnGenerateImage.disabled = true;
         renderImageStudio();
 
+        let made = 0;
         try {
-          const generated = await callGeminiImageForPreset(
-            state.imageGen.refFile,
-            preset,
-            aspectRatio,
-            productNote,
-            effectiveApiKey()
-          );
-          state.imageGen.results.unshift({
-            id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-            presetId: preset.id,
-            presetLabel: preset.label,
-            aspectRatio,
-            mimeType: generated.mimeType,
-            dataUrl: generated.dataUrl,
-            createdAt: new Date().toISOString()
-          });
+          for (let i = 0; i < count; i++) {
+            const generated = await callGeminiImageForPreset(
+              state.imageGen.refFile,
+              preset,
+              aspectRatio,
+              productNote,
+              effectiveApiKey()
+            );
+            state.imageGen.results.unshift({
+              id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              presetId: preset.id,
+              presetLabel: preset.label,
+              aspectRatio,
+              mimeType: generated.mimeType,
+              dataUrl: generated.dataUrl,
+              createdAt: new Date().toISOString()
+            });
+            made++;
+            state.imageGen.progress = { done: made, total: count };
+            renderImageStudio();
+          }
           state.imageGen.status = 'ready';
+          state.imageGen.progress = null;
           renderImageStudio();
-          showToast(`Gambar "${preset.label}" selesai dibuat`);
+          showToast(`${made} gambar "${preset.label}" selesai dibuat`);
         } catch (err) {
           state.imageGen.status = 'error';
           state.imageGen.error = err.message || 'Gagal menghubungi Gemini Image API.';
+          state.imageGen.progress = null;
           renderImageStudio();
+          if (made > 0) showToast(`${made} dari ${count} gambar berhasil dibuat`);
           if (!effectiveApiKey() && /ditolak atau tidak valid/i.test(err.message || '')) {
             showToast('Pasang kunci Gemini API dulu untuk membuat gambar produk.');
             openKeyModal();
