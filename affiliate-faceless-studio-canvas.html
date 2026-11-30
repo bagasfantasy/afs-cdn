@@ -3872,12 +3872,10 @@
         const input = readSingleFormInput();
         if (!input) return;
 
-        if (!effectiveApiKey()) {
-          showToast('Pasang kunci Gemini API dulu, atau klik Lihat Contoh Demo.');
-          openKeyModal();
-          return;
-        }
-
+        // Tanpa kunci pun tetap dicoba dulu: di dalam Gemini Canvas, kunci kadang
+        // disuntik/disalurkan environment (pola AffiliateGo), jadi generate bisa
+        // jalan tanpa kunci tempelan. Kalau API menolak, catch di bawah yang
+        // akan membuka modal kunci.
         if (state.abortController) state.abortController.abort();
         state.abortController = new AbortController();
         state.pendingProductName = input.productName;
@@ -3914,6 +3912,10 @@
             state.studioStatus = 'error';
             state.studioError = err.message || 'Gagal menghubungi Gemini API.';
             renderOutputStudio();
+            if (!effectiveApiKey() && /ditolak atau tidak valid/i.test(err.message || '')) {
+              showToast('Pasang kunci Gemini API dulu untuk membuat naskah.');
+              openKeyModal();
+            }
           }
         } finally {
           clearInterval(state.loadingTimerId);
@@ -4060,12 +4062,10 @@
           return;
         }
 
-        if (!useDemoSimulation && !effectiveApiKey()) {
-          showToast('Pasang kunci Gemini API dulu untuk membuat naskah kustom.');
-          openKeyModal();
-          return;
-        }
-
+        // Tanpa kunci pun tetap dicoba dulu (lihat handleSingleSubmit): di dalam
+        // Gemini Canvas, kunci kadang disuntik/disalurkan environment, jadi
+        // generate bisa jalan tanpa kunci tempelan. Kalau API menolak, catch
+        // per item di bawah yang akan membuka modal kunci dan menghentikan antrean.
         state.batchRunning = true;
         state.batchStopRequested = false;
         state.batchAbortController = new AbortController();
@@ -4096,6 +4096,11 @@
             item.status = 'error';
             item.error = err.message || 'Gagal diproses';
             saveBatchToStorage();
+            if (!useDemoSimulation && !effectiveApiKey() && /ditolak atau tidak valid/i.test(err.message || '')) {
+              showToast('Pasang kunci Gemini API dulu untuk membuat naskah kustom.');
+              openKeyModal();
+              break;
+            }
           }
           renderBatch();
         }
