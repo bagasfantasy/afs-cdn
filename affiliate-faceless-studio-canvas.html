@@ -1186,117 +1186,6 @@
       color: var(--warning);
     }
 
-    /* Checklist Sebelum Upload */
-    .checklist-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .checklist-card h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .checklist {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .check-item:last-child {
-      border-bottom: 0;
-    }
-
-    .check-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      position: relative;
-      margin-top: 1px;
-    }
-
-    .check-item.ok .check-mark {
-      background: var(--success-tint);
-      border: 1px solid var(--success);
-    }
-
-    .check-item.ok .check-mark::after {
-      content: "";
-      position: absolute;
-      left: 9px;
-      top: 9px;
-      width: 8px;
-      height: 5px;
-      border-left: 2px solid var(--success);
-      border-bottom: 2px solid var(--success);
-      transform: rotate(-45deg);
-    }
-
-    .check-item.bad .check-mark {
-      background: var(--danger-tint);
-      border: 1px solid var(--danger);
-    }
-
-    .check-item.bad .check-mark::before,
-    .check-item.bad .check-mark::after {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 13px;
-      width: 12px;
-      height: 2px;
-      background: var(--danger);
-    }
-
-    .check-item.bad .check-mark::before {
-      transform: rotate(45deg);
-    }
-
-    .check-item.bad .check-mark::after {
-      transform: rotate(-45deg);
-    }
-
-    .check-item-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 0.9rem;
-    }
-
-    .check-item-text strong {
-      font-weight: 700;
-    }
-
-    .check-item.bad .check-item-text strong {
-      color: var(--danger);
-    }
-
-    .check-item-text span {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
-
-    .checklist-note {
-      margin: 10px 0 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
     .package-section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -3419,30 +3308,6 @@
         bundling_hemat: 'Opsi bundling lebih hemat per satuan'
       };
 
-      const BANNED_OVERCLAIM_TERMS = [
-        'menyembuhkan',
-        'mengobati',
-        '100% ampuh',
-        'dijamin putih',
-        'putih instan',
-        'permanen',
-        'tanpa efek samping',
-        'pasti berhasil',
-        'auto glowing',
-        'melangsingkan dalam'
-      ];
-
-      const BANNED_SLOP_TERMS = [
-        'produk viral nih',
-        'wajib punya',
-        'revolusioner',
-        'jangan sampai ketinggalan',
-        'mengubah hidupmu',
-        'next level',
-        'bestie',
-        '\u2014'
-      ];
-
       const DEMO_PACKAGE = {
         id: 'demo-serum-niacinamide',
         isDemo: true,
@@ -3831,24 +3696,6 @@
         const end = parseTimestampSec(matches[1]);
         if (start === null || end === null || end <= start) return 0;
         return end - start;
-      }
-
-      function runSafetyAndSlopCheck(pkg) {
-        const combined = [
-          ...(pkg.hooks || []).map((h) => h.text),
-          ...(pkg.scriptBeats || []).map((b) => b.spoken + ' ' + b.visual),
-          pkg.voiceOver || '',
-          ...(pkg.onScreenText || []).map((o) => o.line),
-          pkg.caption || ''
-        ].join(' ').toLowerCase();
-
-        const foundOverclaims = BANNED_OVERCLAIM_TERMS.filter((term) => combined.includes(term));
-        const foundSlop = BANNED_SLOP_TERMS.filter((term) => combined.includes(term));
-        return {
-          ok: foundOverclaims.length === 0 && foundSlop.length === 0,
-          foundOverclaims,
-          foundSlop
-        };
       }
 
       function formatPackageAsText(pkg, asMarkdown) {
@@ -4831,8 +4678,6 @@
         const voHeading = isCarousel ? 'Teks Carousel Lengkap' : isLive ? 'Naskah LIVE Lengkap (Siap Baca)' : 'Teks Voice-Over (Siap Baca Sekali Take)';
         const ostHeading = isLive ? 'Teks Pin / Komentar Saat Live' : 'Teks di Layar (On-Screen Text)';
         const wordCount = countWords(pkg.voiceOver);
-        const safety = runSafetyAndSlopCheck(pkg);
-
         const hooksHtml = pkg.hooks.map((h, i) => {
           const isSelected = i === (pkg.selectedHookIndex || 0);
           return `
@@ -4964,37 +4809,6 @@
 
         const tagsHtml = (pkg.hashtags || []).map((t) => `<span class="hashtag-chip">${escapeHtml(t)}</span>`).join('');
 
-        const scriptText = [...(pkg.scriptBeats || []).map((b) => b.spoken), pkg.voiceOver || ''].join(' ');
-        const priceDigits = String(pkg.input.price || '').replace(/\D/g, '');
-        const scriptDigits = scriptText.replace(/\D/g, '');
-        const thousandsWord = priceDigits.length > 3 && priceDigits.endsWith('000') ? priceDigits.slice(0, -3) + ' ribu' : '';
-        const priceShown = priceDigits.length >= 4 && (scriptDigits.includes(priceDigits) || (thousandsWord && scriptText.toLowerCase().includes(thousandsWord)));
-        const disclosureShown = /affiliate/i.test((pkg.caption || '') + ' ' + (pkg.hashtags || []).join(' '));
-
-        const safetyHtml = `
-          <section class="checklist-card" aria-labelledby="checklist-title">
-            <h3 id="checklist-title">Checklist Sebelum Upload</h3>
-            <ul class="checklist">
-              <li class="check-item ${safety.foundOverclaims.length === 0 ? 'ok' : 'bad'}">
-                <span class="check-mark" aria-hidden="true"></span>
-                <div class="check-item-text"><strong>Klaim terlarang</strong><span>${safety.foundOverclaims.length === 0 ? 'Tidak ada kata overclaim di naskah.' : 'Ditemukan: ' + escapeHtml(safety.foundOverclaims.join(', ')) + '. Ubah dulu biar aman.'}</span></div>
-              </li>
-              <li class="check-item ${safety.foundSlop.length === 0 ? 'ok' : 'bad'}">
-                <span class="check-mark" aria-hidden="true"></span>
-                <div class="check-item-text"><strong>Frasa klise AI</strong><span>${safety.foundSlop.length === 0 ? 'Tidak ada frasa klise AI di naskah.' : 'Ditemukan: ' + escapeHtml(safety.foundSlop.join(', ')) + '. Ubah ke bahasa sehari-hari.'}</span></div>
-              </li>
-              <li class="check-item ${priceShown ? 'ok' : 'bad'}">
-                <span class="check-mark" aria-hidden="true"></span>
-                <div class="check-item-text"><strong>Harga tercantum</strong><span>${priceShown ? 'Harga sudah ada di naskah.' : 'Harga belum tercantum di naskah. Tambahkan manual sebelum rekam.'}</span></div>
-              </li>
-              <li class="check-item ${disclosureShown ? 'ok' : 'bad'}">
-                <span class="check-mark" aria-hidden="true"></span>
-                <div class="check-item-text"><strong>Disclosure affiliate</strong><span>${disclosureShown ? 'Caption sudah menyebut affiliate.' : 'Caption belum menyebut affiliate. Tambahkan #affiliate sebelum posting.'}</span></div>
-              </li>
-            </ul>
-            <p class="checklist-note">Tetap pastikan pernyataan sesuai kondisi fisik produk.</p>
-          </section>`;
-
         container.innerHTML = `
           <div class="output-header">
             <div class="output-meta-row">
@@ -5016,8 +4830,6 @@
               <button type="button" class="btn btn-secondary btn-sm" id="btn-open-image-gen">Buat Gambar Produk</button>
             </div>
           </div>
-
-          ${safetyHtml}
 
           <section class="package-section" aria-labelledby="sec-hooks">
             <div class="section-head">
