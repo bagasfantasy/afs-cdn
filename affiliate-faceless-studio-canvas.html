@@ -9,71 +9,87 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F8FAFC;
+      --bg: #E9EBF1;
       --surface: #FFFFFF;
-      --surface-alt: #F1F5F9;
-      --text: #0F172A;
-      --text-muted: #64748B;
-      --primary: #0F766E;
-      --primary-hover: #115E59;
-      --primary-ink: #115E59;
-      --primary-tint: #F0FDFA;
-      --accent: #0F766E;
-      --accent-hover: #115E59;
+      --surface-alt: #F1F2F7;
+      --text: #1E2433;
+      --text-muted: #6B7280;
+      --primary: #3B6FD4;
+      --primary-hover: #2F5FC0;
+      --primary-ink: #2F5FC0;
+      --primary-tint: #E3ECFD;
+      --accent: #3B6FD4;
+      --accent-hover: #2F5FC0;
       --accent-ink: #FFFFFF;
-      --brand: #0F766E;
-      --brand-strong: #0F766E;
-      --brand-ink: #115E59;
-      --brand-tint: #F0FDFA;
-      --border: #E2E8F0;
-      --border-strong: #475569;
+      --brand: #3B6FD4;
+      --brand-strong: #3B6FD4;
+      --brand-ink: #2F5FC0;
+      --brand-tint: #E3ECFD;
+      --border: #E3E6EE;
+      --border-strong: #C6CBD9;
       --danger: #B91C1C;
-      --danger-tint: #FEF2F2;
-      --success: #15803D;
-      --success-tint: #F0FDF4;
-      --warning: #854D0E;
-      --warning-tint: #FEFCE8;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.07);
-      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.09);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --danger-tint: #FDE4E4;
+      --success: #1E7A4C;
+      --success-strong: #1E7A4C;
+      --success-tint: #D9F5E4;
+      --warning: #7A5C00;
+      --warning-strong: #D9A400;
+      --warning-tint: #FCF0B8;
+      --purple: #5A4BD1;
+      --purple-strong: #6C5CE7;
+      --purple-tint: #E8E3FC;
+      --select-bg: #E3ECFD;
+      --select-ink: #2F5FC0;
+      --select-border: #3B6FD4;
+      --shadow-sm: 0 2px 10px rgba(35, 40, 56, 0.08);
+      --shadow-md: 0 14px 34px rgba(35, 40, 56, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 24px;
       --font-sans: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-display: 'Outfit', 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --nav-height: 60px;
       --mobile-bar-height: 64px;
-      --focus-ring: 0 0 0 3px rgba(13, 148, 136, 0.35);
+      --focus-ring: 0 0 0 3px rgba(59, 111, 212, 0.35);
     }
 
     html[data-theme="dark"] {
-      --bg: #0F172A;
-      --surface: #1E293B;
-      --surface-alt: #273449;
-      --text: #F8FAFC;
-      --text-muted: #CBD5E1;
-      --primary: #2DD4BF;
-      --primary-hover: #5EEAD4;
-      --primary-ink: #042F2E;
-      --primary-tint: #134E4A;
-      --accent: #2DD4BF;
-      --accent-hover: #5EEAD4;
-      --accent-ink: #042F2E;
-      --brand: #2DD4BF;
-      --brand-strong: #0F766E;
-      --brand-ink: #99F6E4;
-      --brand-tint: #134E4A;
-      --border: #334155;
-      --border-strong: #94A3B8;
-      --danger: #FCA5A5;
-      --danger-tint: #35181B;
-      --success: #86EFAC;
-      --success-tint: #142B1E;
-      --warning: #FDE047;
-      --warning-tint: #2D2611;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-      --focus-ring: 0 0 0 3px rgba(45, 212, 191, 0.4);
+      --bg: #141824;
+      --surface: #1E2436;
+      --surface-alt: #262D44;
+      --text: #F1F3F9;
+      --text-muted: #AEB6CC;
+      --primary: #7AA5F0;
+      --primary-hover: #9DBCF5;
+      --primary-ink: #0A1633;
+      --primary-tint: #1E2C4A;
+      --accent: #7AA5F0;
+      --accent-hover: #9DBCF5;
+      --accent-ink: #0A1633;
+      --brand: #7AA5F0;
+      --brand-strong: #3B6FD4;
+      --brand-ink: #9DBCF5;
+      --brand-tint: #1E2C4A;
+      --border: #2E3650;
+      --border-strong: #4A5578;
+      --danger: #F2A0A0;
+      --danger-tint: #3A1D20;
+      --success: #6ED3A0;
+      --success-strong: #6ED3A0;
+      --success-tint: #14291F;
+      --warning: #F5D76E;
+      --warning-strong: #E9C46A;
+      --warning-tint: #2E2812;
+      --purple: #B7A6F5;
+      --purple-strong: #9D8BF0;
+      --purple-tint: #262040;
+      --select-bg: #1E2C4A;
+      --select-ink: #9DBCF5;
+      --select-border: #7AA5F0;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.5);
+      --focus-ring: 0 0 0 3px rgba(122, 165, 240, 0.4);
     }
 
     *, *::before, *::after {
@@ -253,7 +269,7 @@
       min-height: 44px;
       padding: 8px 14px;
       border: 1px solid transparent;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
@@ -271,13 +287,16 @@
     }
 
     .nav-tab[aria-selected="true"] {
-      background: var(--primary-tint);
-      color: var(--primary-ink);
-      border-color: var(--primary);
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
     html[data-theme="dark"] .nav-tab[aria-selected="true"] {
-      color: var(--primary);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
     }
 
     .tab-count {
@@ -300,7 +319,7 @@
     .btn-key {
       min-height: 44px;
       padding: 8px 12px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
@@ -372,7 +391,7 @@
       min-height: 52px;
       padding: 6px 4px;
       border: none;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
@@ -387,12 +406,14 @@
     }
 
     .mobile-nav-btn[aria-selected="true"] {
-      color: var(--primary-ink);
-      background: var(--primary-tint);
+      color: var(--text);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
     }
 
     html[data-theme="dark"] .mobile-nav-btn[aria-selected="true"] {
-      color: var(--primary);
+      background: var(--surface-alt);
+      color: var(--text);
     }
 
     .mobile-badge {
@@ -556,17 +577,20 @@
     }
 
     .stepper-step[data-state="done"] {
-      color: var(--primary-ink);
+      color: var(--success);
     }
 
-    html[data-theme="dark"] .stepper-step[data-state="active"],
-    html[data-theme="dark"] .stepper-step[data-state="done"] {
+    html[data-theme="dark"] .stepper-step[data-state="active"] {
       color: var(--primary);
     }
 
+    html[data-theme="dark"] .stepper-step[data-state="done"] {
+      color: var(--success);
+    }
+
     .stepper-step[data-state="done"] .stepper-num {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--success-strong);
+      border-color: var(--success-strong);
       color: transparent;
     }
 
@@ -646,7 +670,7 @@
     .btn {
       min-height: 44px;
       padding: 10px 16px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       border: 1px solid transparent;
       font-family: inherit;
       font-size: 0.9rem;
@@ -958,7 +982,7 @@
       min-height: 44px;
       padding: 8px 13px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       background: var(--surface);
       color: var(--text);
       font-size: 0.86rem;
@@ -972,9 +996,9 @@
     }
 
     .choice-option input:checked + label {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+      background: var(--select-bg);
+      border-color: var(--select-border);
+      color: var(--select-ink);
       font-weight: 700;
       box-shadow: var(--shadow-sm);
     }
@@ -983,8 +1007,8 @@
       content: "";
       width: 10px;
       height: 6px;
-      border-left: 2px solid var(--accent-ink);
-      border-bottom: 2px solid var(--accent-ink);
+      border-left: 2px solid var(--select-ink);
+      border-bottom: 2px solid var(--select-ink);
       transform: rotate(-45deg) translateY(-1px);
       margin-right: 7px;
       flex-shrink: 0;
@@ -1313,8 +1337,8 @@
     }
 
     .hook-item.selected {
-      border: 2px solid var(--accent);
-      background: var(--primary-tint);
+      border: 2px solid var(--select-border);
+      background: var(--select-bg);
       box-shadow: var(--shadow-sm);
     }
 
@@ -1663,7 +1687,7 @@
       min-height: 52px;
       padding: 8px 10px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 14px;
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
@@ -1682,9 +1706,9 @@
     }
 
     .preset-btn[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+      background: var(--select-bg);
+      border-color: var(--select-border);
+      color: var(--select-ink);
       box-shadow: var(--shadow-sm);
     }
 
@@ -1701,6 +1725,12 @@
 
     .preset-btn[data-preset-id="custom"] {
       border-style: dashed;
+    }
+
+    .preset-btn[data-preset-id="custom"][aria-pressed="true"] {
+      background: var(--purple-tint);
+      border-color: var(--purple);
+      color: var(--purple);
     }
 
     .image-results-grid {
@@ -1732,6 +1762,7 @@
       justify-content: center;
       max-height: 420px;
       overflow: hidden;
+      cursor: zoom-in;
     }
 
     .image-result-media img {
@@ -1753,6 +1784,86 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    /* Fullscreen image viewer: klik hasil gambar -> lihat besar, zoom, unduh */
+    .img-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      background: rgba(13, 16, 28, 0.94);
+      color: #F1F3F9;
+    }
+
+    .img-viewer-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .img-viewer-stage.dragging {
+      cursor: grabbing;
+    }
+
+    .img-viewer-img {
+      max-width: 94vw;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 120ms ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .img-viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .img-viewer-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #F1F3F9;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .img-viewer-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .img-viewer-zoom-label {
+      min-width: 56px;
+      min-height: 44px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #F1F3F9;
+      background: transparent;
+      border: none;
+      cursor: pointer;
     }
 
     /* Batch Mode */
@@ -2947,6 +3058,20 @@
 
   <div class="toast-region" aria-live="polite" aria-atomic="true" id="toast-region"></div>
 
+
+  <div class="img-viewer" id="img-viewer" hidden role="dialog" aria-modal="true" aria-label="Lihat gambar produk">
+    <div class="img-viewer-stage" id="img-viewer-stage">
+      <img class="img-viewer-img" id="img-viewer-img" src="" alt="Gambar produk diperbesar">
+    </div>
+    <div class="img-viewer-bar">
+      <button type="button" class="img-viewer-btn" id="img-viewer-zoom-out" aria-label="Perkecil gambar">&minus;</button>
+      <button type="button" class="img-viewer-zoom-label" id="img-viewer-zoom-label" aria-label="Reset zoom ke 100 persen">100%</button>
+      <button type="button" class="img-viewer-btn" id="img-viewer-zoom-in" aria-label="Perbesar gambar">+</button>
+      <button type="button" class="img-viewer-btn" id="img-viewer-download">Unduh</button>
+      <button type="button" class="img-viewer-btn" id="img-viewer-close">Tutup</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -3603,7 +3728,15 @@
         btnGenerateImage: document.getElementById('btn-generate-image'),
         btnImgClearAll: document.getElementById('btn-img-clear-all'),
         imgStatusArea: document.getElementById('img-status-area'),
-        imgResultsContainer: document.getElementById('img-results-container')
+        imgResultsContainer: document.getElementById('img-results-container'),
+        imgViewer: document.getElementById('img-viewer'),
+        imgViewerStage: document.getElementById('img-viewer-stage'),
+        imgViewerImg: document.getElementById('img-viewer-img'),
+        imgViewerZoomOut: document.getElementById('img-viewer-zoom-out'),
+        imgViewerZoomIn: document.getElementById('img-viewer-zoom-in'),
+        imgViewerZoomLabel: document.getElementById('img-viewer-zoom-label'),
+        imgViewerDownload: document.getElementById('img-viewer-download'),
+        imgViewerClose: document.getElementById('img-viewer-close')
       };
 
       // Helpers
@@ -5618,6 +5751,58 @@
         });
       }
 
+      function downloadImageResult(target) {
+        const ext = target.mimeType.includes('jpeg') || target.mimeType.includes('jpg')
+          ? 'jpg'
+          : target.mimeType.includes('webp')
+            ? 'webp'
+            : 'png';
+        const a = document.createElement('a');
+        a.href = target.dataUrl;
+        a.download = `produk-${slugifyFilename(target.presetId)}-${Date.now()}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Gambar diunduh');
+      }
+
+      // Fullscreen image viewer: klik hasil gambar -> overlay besar + zoom + unduh.
+      let imageViewer = { id: null, scale: 1, tx: 0, ty: 0 };
+
+      function applyViewerTransform() {
+        if (!els.imgViewerImg) return;
+        els.imgViewerImg.style.transform = `translate(${imageViewer.tx}px, ${imageViewer.ty}px) scale(${imageViewer.scale})`;
+        if (els.imgViewerZoomLabel) els.imgViewerZoomLabel.textContent = `${Math.round(imageViewer.scale * 100)}%`;
+      }
+
+      function openImageViewer(id) {
+        const target = state.imageGen.results.find((r) => r.id === id);
+        if (!target || !els.imgViewer) return;
+        imageViewer = { id, scale: 1, tx: 0, ty: 0 };
+        els.imgViewerImg.src = target.dataUrl;
+        els.imgViewerImg.alt = `Gambar produk gaya ${target.presetLabel}`;
+        els.imgViewer.hidden = false;
+        document.body.style.overflow = 'hidden';
+        applyViewerTransform();
+        if (els.imgViewerClose) els.imgViewerClose.focus();
+      }
+
+      function closeImageViewer() {
+        if (!els.imgViewer) return;
+        els.imgViewer.hidden = true;
+        document.body.style.overflow = '';
+        imageViewer.id = null;
+      }
+
+      function setViewerScale(next) {
+        imageViewer.scale = Math.min(4, Math.max(1, next));
+        if (imageViewer.scale === 1) {
+          imageViewer.tx = 0;
+          imageViewer.ty = 0;
+        }
+        applyViewerTransform();
+      }
+
       function renderImageStudio() {
         const { status, error, results } = state.imageGen;
 
@@ -5666,7 +5851,7 @@
           <div class="image-results-grid">
             ${results.map((item) => `
               <article class="image-result-card">
-                <div class="image-result-media">
+                <div class="image-result-media" data-viewer-id="${escapeHtml(item.id)}" title="Klik untuk memperbesar">
                   <img src="${item.dataUrl}" alt="Variasi gambar produk gaya ${escapeHtml(item.presetLabel)}">
                 </div>
                 <div class="image-result-body">
@@ -5686,6 +5871,10 @@
           </div>
         `;
 
+        els.imgResultsContainer.querySelectorAll('[data-viewer-id]').forEach((media) => {
+          media.addEventListener('click', () => openImageViewer(media.dataset.viewerId));
+        });
+
         els.imgResultsContainer.querySelectorAll('[data-img-action]').forEach((btn) => {
           btn.addEventListener('click', async () => {
             const action = btn.dataset.imgAction;
@@ -5694,18 +5883,7 @@
             if (!target) return;
 
             if (action === 'download') {
-              const ext = target.mimeType.includes('jpeg') || target.mimeType.includes('jpg')
-                ? 'jpg'
-                : target.mimeType.includes('webp')
-                  ? 'webp'
-                  : 'png';
-              const a = document.createElement('a');
-              a.href = target.dataUrl;
-              a.download = `produk-${slugifyFilename(target.presetId)}-${Date.now()}.${ext}`;
-              document.body.appendChild(a);
-              a.click();
-              a.remove();
-              showToast('Gambar diunduh');
+              downloadImageResult(target);
             } else if (action === 'video-prompt') {
               const text = target.videoPrompt || '';
               if (text) {
@@ -6498,6 +6676,48 @@
         if (els.btnGenerateImage) {
           els.btnGenerateImage.addEventListener('click', handleGenerateImage);
         }
+        if (els.imgViewerZoomOut) els.imgViewerZoomOut.addEventListener('click', () => setViewerScale(imageViewer.scale / 1.25));
+        if (els.imgViewerZoomIn) els.imgViewerZoomIn.addEventListener('click', () => setViewerScale(imageViewer.scale * 1.25));
+        if (els.imgViewerZoomLabel) els.imgViewerZoomLabel.addEventListener('click', () => setViewerScale(1));
+        if (els.imgViewerDownload) els.imgViewerDownload.addEventListener('click', () => {
+          const target = state.imageGen.results.find((r) => r.id === imageViewer.id);
+          if (target) downloadImageResult(target);
+        });
+        if (els.imgViewerClose) els.imgViewerClose.addEventListener('click', closeImageViewer);
+        if (els.imgViewerStage) {
+          els.imgViewerStage.addEventListener('click', (e) => {
+            if (e.target === els.imgViewerStage) closeImageViewer();
+          });
+          els.imgViewerStage.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            setViewerScale(imageViewer.scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+          }, { passive: false });
+          els.imgViewerStage.addEventListener('dblclick', (e) => {
+            if (e.target === els.imgViewerImg) setViewerScale(imageViewer.scale === 1 ? 2 : 1);
+          });
+          let panning = null;
+          els.imgViewerStage.addEventListener('pointerdown', (e) => {
+            if (imageViewer.scale <= 1 || e.target !== els.imgViewerImg) return;
+            panning = { x: e.clientX - imageViewer.tx, y: e.clientY - imageViewer.ty };
+            els.imgViewerStage.classList.add('dragging');
+            els.imgViewerStage.setPointerCapture(e.pointerId);
+          });
+          els.imgViewerStage.addEventListener('pointermove', (e) => {
+            if (!panning) return;
+            imageViewer.tx = e.clientX - panning.x;
+            imageViewer.ty = e.clientY - panning.y;
+            applyViewerTransform();
+          });
+          const endPan = () => {
+            panning = null;
+            els.imgViewerStage.classList.remove('dragging');
+          };
+          els.imgViewerStage.addEventListener('pointerup', endPan);
+          els.imgViewerStage.addEventListener('pointercancel', endPan);
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && els.imgViewer && !els.imgViewer.hidden) closeImageViewer();
+        });
         if (els.btnImgClearAll) {
           els.btnImgClearAll.addEventListener('click', () => {
             state.imageGen.results = [];
