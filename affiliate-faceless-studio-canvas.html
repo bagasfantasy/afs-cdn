@@ -784,10 +784,31 @@
       }
     }
 
-    label, .fieldset-legend {
+    label {
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--text);
+    }
+
+    .fieldset-legend {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      vertical-align: -6px;
     }
 
     .label-hint {
@@ -1676,6 +1697,10 @@
       color: var(--text-muted);
     }
 
+    .preset-btn[data-preset-id="custom"] {
+      border-style: dashed;
+    }
+
     .image-results-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -2478,7 +2503,7 @@
 
       <div class="workbench">
         <div class="card form-stack">
-          <h2 class="card-title">1. Foto Referensi &amp; Preset Gaya</h2>
+          <h2 class="card-title">Foto Referensi &amp; Preset Gaya</h2>
 
           <div class="field">
             <span class="fieldset-legend">Mode Gambar</span>
@@ -2495,7 +2520,7 @@
           </div>
 
           <div class="field">
-            <label for="img-upload-input">Unggah Foto Produk <span class="label-hint">(JPG, PNG, WebP)</span></label>
+            <label for="img-upload-input" class="fieldset-legend"><span class="step-num">1</span> Unggah Foto Produk <span class="label-hint">(JPG, PNG, WebP)</span></label>
             <div class="upload-dropzone">
               <input type="file" id="img-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
               <div id="img-upload-preview-card" class="upload-preview-card" hidden>
@@ -2541,8 +2566,18 @@
           </div>
 
           <div class="field">
-            <span class="fieldset-legend">2. Pilih Preset Gaya</span>
+            <span class="fieldset-legend"><span class="step-num">2</span> Pilih Preset Gaya</span>
             <div class="preset-grid" id="img-preset-grid" role="group" aria-label="Preset gaya foto produk"></div>
+          </div>
+
+          <div class="field" id="img-custom-style-field" hidden>
+            <label for="img-custom-style">Deskripsi Gaya Custom <span class="label-hint">(tulis suasana atau gaya fotonya sesukamu)</span></label>
+            <textarea id="img-custom-style" class="textarea" rows="2" placeholder="Contoh: foto produk di atas meja kayu rustic, cahaya senja hangat, tanaman hijau blur di belakang"></textarea>
+            <span class="field-error" id="err-img-custom-style" hidden></span>
+          </div>
+
+          <div class="field">
+            <span class="fieldset-legend"><span class="step-num">3</span> Pengaturan Gambar</span>
           </div>
 
           <div class="field">
@@ -3451,6 +3486,7 @@
           modelFile: null, // foto model untuk mode try-on, bentuk sama seperti refFile
           mode: 'product', // product | tryon
           selectedPresetId: 'studio_putih',
+          customStyle: '',
           status: 'empty', // empty | loading | error | ready
           error: null,
           progress: null, // { done, total } saat loading
@@ -3557,6 +3593,9 @@
         errImgUpload: document.getElementById('err-img-upload'),
         imgProductNote: document.getElementById('img-product-note'),
         imgPresetGrid: document.getElementById('img-preset-grid'),
+        imgCustomStyleField: document.getElementById('img-custom-style-field'),
+        imgCustomStyle: document.getElementById('img-custom-style'),
+        errImgCustomStyle: document.getElementById('err-img-custom-style'),
         imgAspectRatio: document.getElementById('img-aspect-ratio'),
         imgCount: document.getElementById('img-count'),
         btnGenerateImage: document.getElementById('btn-generate-image'),
@@ -5537,8 +5576,17 @@
         if (state.studioStatus === 'ready' && state.currentPackage) renderOutputStudio();
       }
 
+      // Preset "Custom": id semu, bukan bagian dari IMAGE_PRESETS/TRYON_PRESETS.
+      // Deskripsinya dibaca dari textarea saat generate (lihat handleGenerateImage).
+      function resolveImagePreset() {
+        if (state.imageGen.selectedPresetId === 'custom') return { id: 'custom', label: 'Gaya Custom' };
+        const presets = activeImagePresets();
+        return presets.find((p) => p.id === state.imageGen.selectedPresetId) || presets[0];
+      }
+
       function renderImagePresets() {
         if (!els.imgPresetGrid) return;
+        const isCustom = state.imageGen.selectedPresetId === 'custom';
         els.imgPresetGrid.innerHTML = activeImagePresets().map((preset) => {
           const active = preset.id === state.imageGen.selectedPresetId;
           return `
@@ -5547,7 +5595,18 @@
               <span class="preset-btn-sub">${escapeHtml(preset.sub)}</span>
             </button>
           `;
-        }).join('');
+        }).join('') + `
+            <button type="button" class="preset-btn" data-preset-id="custom" aria-pressed="${isCustom}">
+              <span>Gaya Custom</span>
+              <span class="preset-btn-sub">Tulis sendiri maunya gimana</span>
+            </button>
+          `;
+
+        if (els.imgCustomStyleField) els.imgCustomStyleField.hidden = !isCustom;
+        if (!isCustom && els.errImgCustomStyle) {
+          els.errImgCustomStyle.textContent = '';
+          els.errImgCustomStyle.hidden = true;
+        }
 
         els.imgPresetGrid.querySelectorAll('[data-preset-id]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -5561,7 +5620,7 @@
         const { status, error, results } = state.imageGen;
 
         if (status === 'loading') {
-          const activePreset = activeImagePresets().find((p) => p.id === state.imageGen.selectedPresetId);
+          const activePreset = resolveImagePreset();
           const prog = state.imageGen.progress;
           els.imgStatusArea.innerHTML = `
             <div class="state-box">
@@ -5589,7 +5648,7 @@
           els.imgStatusArea.innerHTML = `
             <div class="state-box">
               <h2>Hasil gambar produk akan muncul di sini</h2>
-              <p>Unggah foto produk di sebelah kiri, pilih salah satu preset gaya, lalu klik <strong>Buat Gambar Produk</strong>. Mode Try-On bisa pakai foto model sendiri, atau biar AI yang bikinin modelnya. Hasilnya dapat prompt video Flow.</p>
+              <p>Unggah foto produk di sebelah kiri, pilih salah satu preset gaya atau Gaya Custom, lalu klik <strong>Buat Gambar Produk</strong>. Mode Try-On bisa pakai foto model sendiri, atau biar AI yang bikinin modelnya. Hasilnya dapat prompt video Flow.</p>
             </div>
           `;
         } else {
@@ -5946,8 +6005,42 @@
         const isTryOn = state.imageGen.mode === 'tryon';
         // Foto model OPSIONAL: kalau tidak di-upload, AI bikinin modelnya otomatis (autoModelPrompt).
         const presets = activeImagePresets();
-        const preset = presets.find((p) => p.id === state.imageGen.selectedPresetId) || presets[0];
-        const effectivePreset = isTryOn ? effectiveTryOnPreset(preset, !!state.imageGen.modelFile) : preset;
+        let preset = presets.find((p) => p.id === state.imageGen.selectedPresetId) || presets[0];
+        let effectivePreset = isTryOn ? effectiveTryOnPreset(preset, !!state.imageGen.modelFile) : preset;
+        let customVideoPrompt = '';
+        if (state.imageGen.selectedPresetId === 'custom') {
+          const customText = (els.imgCustomStyle ? els.imgCustomStyle.value.trim() : '') || (state.imageGen.customStyle || '').trim();
+          if (!customText) {
+            setFieldError('err-img-custom-style', 'Tulis dulu deskripsi gaya custom-nya.');
+            if (els.imgCustomStyle) els.imgCustomStyle.focus();
+            showToast('Tulis dulu deskripsi gaya custom-nya');
+            return;
+          }
+          state.imageGen.customStyle = customText;
+          if (isTryOn) {
+            const hasModel = !!state.imageGen.modelFile;
+            const gender = tryOnAutoModelGender();
+            effectivePreset = {
+              id: 'custom',
+              label: 'Gaya Custom',
+              prompt: hasModel
+                ? `Dress the person in the FIRST reference image wearing the exact product from the SECOND reference image, in the following custom style: ${customText}`
+                : `Show a realistic ${gender}model wearing the exact product from the reference image, in the following custom style: ${customText}`,
+              suffix: hasModel
+                ? ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.'
+                : ' Keep the product\'s exact color, shape, fabric, and details faithful to the reference photo. No extra text overlays, no watermarks.'
+            };
+            const productName = (els.imgProductNote ? els.imgProductNote.value.trim() : '') || 'the product';
+            customVideoPrompt = `Use this image as the first frame. The model wearing ${productName} moves naturally to show the outfit, 9:16 vertical video, smooth slow motion, no text, no captions, no watermarks.`;
+          } else {
+            effectivePreset = {
+              id: 'custom',
+              label: 'Gaya Custom',
+              prompt: `Product photography in the following custom style, using the exact product from the reference image: ${customText}`
+            };
+          }
+          preset = effectivePreset;
+        }
         const aspectRatio = els.imgAspectRatio ? els.imgAspectRatio.value : '9:16';
         const productNote = els.imgProductNote ? els.imgProductNote.value.trim() : '';
         // Jumlah gambar: 1 / 2 / 4, maks 4. Tiap gambar = 1 panggilan API, jadi
@@ -5980,7 +6073,7 @@
               dataUrl: generated.dataUrl,
               createdAt: new Date().toISOString(),
               mode: state.imageGen.mode,
-              videoPrompt: isTryOn ? buildTryOnVideoPrompt(preset, productNote) : ''
+              videoPrompt: isTryOn ? (customVideoPrompt || buildTryOnVideoPrompt(preset, productNote)) : ''
             });
             made++;
             state.imageGen.progress = { done: made, total: count };
@@ -6389,6 +6482,15 @@
           els.btnImgRemoveRef.addEventListener('click', () => {
             clearImageUploadRef();
             showToast('Foto referensi dihapus');
+          });
+        }
+        if (els.imgCustomStyle) {
+          els.imgCustomStyle.addEventListener('input', () => {
+            state.imageGen.customStyle = els.imgCustomStyle.value;
+            if (els.errImgCustomStyle) {
+              els.errImgCustomStyle.textContent = '';
+              els.errImgCustomStyle.hidden = true;
+            }
           });
         }
         if (els.btnGenerateImage) {
