@@ -791,6 +791,9 @@
     }
 
     .fieldset-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 1rem;
       font-weight: 700;
       color: var(--text);
@@ -800,15 +803,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex: none;
       width: 24px;
       height: 24px;
-      margin-right: 8px;
       border-radius: 50%;
       background: var(--accent);
       color: var(--accent-ink);
       font-size: 0.82rem;
       font-weight: 700;
-      vertical-align: -6px;
     }
 
     .label-hint {
