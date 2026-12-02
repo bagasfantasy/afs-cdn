@@ -1458,6 +1458,115 @@
       color: var(--text);
     }
 
+    /* Prompt dari Gambar (Tab 3 mandiri) */
+    .sf-pick-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sf-pick {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      width: 118px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .sf-pick:has(input:checked) {
+      border-color: var(--select-border);
+      background: var(--select-bg);
+    }
+
+    .sf-pick img {
+      width: 100%;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: var(--surface-alt);
+    }
+
+    .sf-pick input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .sf-pick-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .sf-pick-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .sf-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      padding: 12px;
+    }
+
+    .sf-item-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sf-item-top img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex: none;
+      background: var(--surface-alt);
+    }
+
+    .sf-item-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .sf-item-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Checkbox pilih klip (hemat kredit: salin/generate yang perlu saja) */
+    .flow-pick {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 8px 0 2px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      flex: none;
+    }
+
+    .flow-pick input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex: none;
+    }
+
     /* Info dropdown (details/summary) */
     .info-details {
       margin-top: 10px;
@@ -2982,20 +3091,28 @@
       <div class="page-head">
         <div>
           <h1>Prompt Video Google Flow</h1>
-          <p class="page-sub">Satu prompt per klip, siap tempel di Flow (Frames to Video). Prompt dibuat dari naskah paket dan ngikutin mode gambar yang dipilih.</p>
+          <p class="page-sub">Satu prompt per klip, siap tempel di Flow (Frames to Video). Dari paket naskah (Tab 1) atau langsung dari gambar — tanpa naskah pun bisa.</p>
         </div>
       </div>
 
       <div id="flow-container" class="studio-panel" aria-live="polite">
 <div class="state-box">
           <h2>Belum ada paket video</h2>
-          <p>Prompt video dibuat otomatis dari naskah paket — satu prompt per adegan, lengkap dengan gerakan kamera.</p>
+          <p>Prompt video dibuat otomatis dari naskah paket — satu prompt per adegan, lengkap dengan gerakan kamera. Atau buat langsung dari gambar di bagian bawah halaman ini, tanpa perlu paket.</p>
           <div class="state-actions">
             <button type="button" class="btn btn-primary" id="btn-flow-pick-pkg">Pilih Paket Tersimpan</button>
             <button type="button" class="btn btn-secondary" id="btn-flow-goto-naskah">Buat Paket di Tab 1</button>
           </div>
         </div>
       </div>
+
+      <section class="package-section" id="standalone-flow-section" aria-labelledby="sec-standalone-flow">
+        <div class="section-head">
+          <h3 id="sec-standalone-flow">Prompt dari Gambar (Tanpa Naskah)</h3>
+        </div>
+        <div class="flow-note">Satu gambar = satu klip. Omni di Flow bisa bikin klip 3–15 detik (11–15 detik butuh paket berbayar) — tetap tidak bisa 30–60 detik sekali generate, jadi video panjang tetap dipecah per klip. Gratis: 50 kredit Flow/hari, Omni sampai 10 detik termasuk. (Veo Fast pensiun 5 Des 2026, jadi estimasi di sini pakai Omni.) Pilih gambar yang mau dijadiin video, tulis gerakan yang dimau per gambar, terus generate promptnya.</div>
+        <div id="standalone-flow-root" aria-live="polite"></div>
+      </section>
     </section>
 
     <!-- TAB 4: TUTORIAL & WORKED EXAMPLE -->
@@ -3671,7 +3788,16 @@
           progress: null, // { done, total } saat loading
           results: [] // { id, presetId, presetLabel, aspectRatio, mimeType, dataUrl, createdAt, mode, videoPrompt? }
         },
-        beatImages: { pkgId: null, items: {}, generatingAll: false, progress: null } // gambar per adegan: items[beatIdx] = { variations: [{id,dataUrl,mimeType,createdAt}], activeId, status, error }
+        beatImages: { pkgId: null, items: {}, generatingAll: false, progress: null }, // gambar per adegan: items[beatIdx] = { variations: [{id,dataUrl,mimeType,createdAt}], activeId, status, error }
+        standaloneFlow: { // Prompt dari Gambar (Tab 3 mandiri): items = { key, source: 'tab2'|'upload', resultId, name, sub, mimeType, base64, dataUrl, motion }
+          productName: '',
+          productNameTouched: false,
+          items: [],
+          status: 'empty', // empty | loading | error | ready
+          error: null,
+          errorField: null,
+          results: [] // { id, key, label, prompt, durationSec, camera, selected }
+        }
       };
 
       // DOM References
@@ -3715,6 +3841,7 @@
         outputStudio: document.getElementById('output-studio'),
         beatContainer: document.getElementById('beat-images-container'),
         flowContainer: document.getElementById('flow-container'),
+        standaloneFlowRoot: document.getElementById('standalone-flow-root'),
         activePkgChip: document.getElementById('active-pkg-chip'),
         activePkgSelect: document.getElementById('active-pkg-select'),
         btnToggleProjects: document.getElementById('btn-toggle-projects'),
@@ -4263,6 +4390,8 @@
         // tombol Back tidak terjebak mengulang tab).
         try { history.replaceState(null, '', `#${tabName}`); } catch (_) {}
         window.scrollTo({ top: 0, behavior: 'auto' });
+        // Masuk Tab 3: segarkan pemilih gambar mandiri (hasil Foto Studio terbaru).
+        if (tabName === 'video') renderStandaloneFlow();
       }
 
       // Generator gambar tinggal permanen di Tab 2 (Foto Studio). Dulu node-nya harus
@@ -4679,6 +4808,423 @@
         }
       }
 
+      // ---- Prompt dari Gambar (Tab 3 mandiri) ----
+      // Satu gambar = satu klip Flow (Omni 3–15 detik per klip; prompt di sini 4–8 detik). Jalan tanpa paket:
+      // gambar diambil dari hasil Foto Studio (Tab 2) dan/atau upload sendiri,
+      // tiap gambar ditulis gerakannya, lalu Gemini menulis satu prompt Inggris
+      // per gambar dengan aturan yang sama seperti prompt paket (aturan 13).
+      function fileToImageRef(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type || !file.type.startsWith('image/')) {
+            reject(new Error('File harus berupa gambar (JPG, PNG, atau WebP).'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const rawDataUrl = String(reader.result || '');
+            const img = new Image();
+            img.onload = () => {
+              const maxDim = 1536;
+              let finalDataUrl = rawDataUrl;
+              let finalMime = ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ? file.type : 'image/jpeg';
+              if (img.naturalWidth > maxDim || img.naturalHeight > maxDim || file.size > 3 * 1024 * 1024 || finalMime !== file.type) {
+                const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                finalMime = file.type === 'image/png' && file.size <= 3 * 1024 * 1024 ? 'image/png' : 'image/jpeg';
+                finalDataUrl = canvas.toDataURL(finalMime, 0.9);
+              }
+              resolve({
+                name: file.name,
+                mimeType: finalMime,
+                base64: finalDataUrl.split(',')[1] || '',
+                dataUrl: finalDataUrl,
+                width: img.naturalWidth,
+                height: img.naturalHeight
+              });
+            };
+            img.onerror = () => reject(new Error('Gagal membaca gambar. Coba file JPG atau PNG lain.'));
+            img.src = rawDataUrl;
+          };
+          reader.onerror = () => reject(new Error('Gagal memuat file dari perangkat.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderStandaloneFlow() {
+        const root = els.standaloneFlowRoot;
+        if (!root) return;
+        const sf = state.standaloneFlow;
+
+        // Prefill nama produk dari paket aktif (sekali saja, sampai user mengubahnya).
+        if (!sf.productNameTouched && !sf.productName && state.currentPackage) {
+          sf.productName = state.currentPackage.input.productName || '';
+        }
+        // Buang item Tab 2 yang gambarnya sudah dihapus di Foto Studio.
+        sf.items = sf.items.filter((it) => it.source !== 'tab2' || state.imageGen.results.some((r) => r.id === it.resultId));
+
+        // Jaga fokus saat render ulang (misal generate Tab 2 selesai di background
+        // selagi user mengetik gerakan di sini).
+        const activeEl = document.activeElement;
+        const focusKey = activeEl && root.contains(activeEl) ? (activeEl.dataset.sfFocus || '') : '';
+        const focusPos = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
+
+        const tab2Results = state.imageGen.results || [];
+        const selectedCount = sf.items.length;
+        const estCredits = selectedCount * 24;
+        const resultsSelected = sf.results.filter((r) => r.selected);
+        const resEstCredits = resultsSelected.length * 24;
+
+        const pickerHtml = tab2Results.length === 0
+          ? `<p class="flow-note" style="margin-top:0;">Belum ada gambar dari Foto Studio di sesi ini. Generate dulu di Tab 2, atau upload gambar sendiri di bawah.</p>`
+          : `<div class="sf-pick-grid" role="group" aria-label="Pilih gambar dari Foto Studio">${tab2Results.map((r) => {
+              const checked = sf.items.some((it) => it.source === 'tab2' && it.resultId === r.id);
+              return `<label class="sf-pick"><input type="checkbox" data-sf-pick="${escapeHtml(r.id)}" ${checked ? 'checked' : ''} aria-label="Pakai gambar ${escapeHtml(r.presetLabel)}"><img src="${r.dataUrl}" alt="Gambar produk gaya ${escapeHtml(r.presetLabel)}"><span class="sf-pick-label">${escapeHtml(r.presetLabel)}</span><span class="sf-pick-sub">${escapeHtml(r.aspectRatio)}</span></label>`;
+            }).join('')}</div>`;
+
+        const itemsHtml = sf.items.length === 0
+          ? `<div class="flow-note">Belum ada gambar dipilih. Centang gambar dari Foto Studio di atas, atau upload gambar sendiri.</div>`
+          : `<div class="flow-list">${sf.items.map((it, idx) => `
+              <div class="sf-item">
+                <div class="sf-item-top">
+                  <img src="${it.dataUrl}" alt="Gambar ${idx + 1}: ${escapeHtml(it.name)}">
+                  <div style="flex:1; min-width:0;">
+                    <div class="sf-item-name">Gambar ${idx + 1} — ${escapeHtml(it.name)}</div>
+                    <div class="sf-item-sub">${it.source === 'tab2' ? 'Dari Foto Studio' : 'Upload sendiri'} • 1 klip (4–8 detik)</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-sf-remove="${escapeHtml(it.key)}" aria-label="Hapus Gambar ${idx + 1}">Hapus</button>
+                </div>
+                <label class="field" for="sf-motion-${escapeHtml(it.key)}">Gerakan yang dimau <span class="label-hint">(boleh dikosongkan — AI pilih gerakan yang paling natural)</span></label>
+                <textarea class="textarea" id="sf-motion-${escapeHtml(it.key)}" data-sf-motion="${escapeHtml(it.key)}" data-sf-focus="motion-${escapeHtml(it.key)}" rows="2" placeholder="Contoh: tangan memutar botol pelan, slow zoom ke label">${escapeHtml(it.motion || '')}</textarea>
+              </div>`).join('')}</div>`;
+
+        const resultsHtml = sf.results.length === 0 ? '' : `
+          <div class="section-head" style="margin-top:16px;">
+            <h3>Hasil Prompt Video</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sf-copy-all">Salin Semua</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sf-copy-selected" ${resultsSelected.length === 0 ? 'disabled' : ''}>Salin yang Dipilih</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-sf-clear-results">Bersihkan Hasil</button>
+            </div>
+          </div>
+          <div class="flow-note" id="sf-results-estimate">Perkiraan kredit Flow: <strong>${resultsSelected.length} klip terpilih × ~24 kredit (Omni 720p, 8 dtk) = ~${resEstCredits} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu.</div>
+          <div class="flow-list" style="margin-top:10px;">${sf.results.map((r) => `
+            <div class="flow-item">
+              <div class="flow-item-top">
+                <label class="flow-pick"><input type="checkbox" class="sf-result-pick" data-sf-result="${escapeHtml(r.id)}" ${r.selected ? 'checked' : ''} aria-label="Pilih ${escapeHtml(r.label)} untuk disalin"><span>Pilih</span></label>
+                <div class="flow-badges">
+                  <span class="meta-tag mono">${escapeHtml(r.label)}</span>
+                  <span class="meta-tag mono">${escapeHtml(String(r.durationSec))} detik</span>
+                  <span class="meta-tag">${escapeHtml(r.camera)}</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-sf-copy="${escapeHtml(r.id)}">Salin</button>
+              </div>
+              <p class="flow-prompt-text">${escapeHtml(r.prompt)}</p>
+            </div>`).join('')}
+          </div>`;
+
+        root.innerHTML = `
+          <div class="field">
+            <label for="sf-product-name">Nama Produk</label>
+            <input type="text" class="input" id="sf-product-name" data-sf-focus="product-name" value="${escapeHtml(sf.productName)}" placeholder="Contoh: Kipas Angin Meja Lipat USB" autocomplete="off">
+            <p class="field-error" id="err-sf-product-name" ${sf.error && sf.errorField === 'productName' ? '' : 'hidden'}>${sf.errorField === 'productName' ? escapeHtml(sf.error || '') : ''}</p>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <span class="fieldset-legend">1. Pilih gambar dari Foto Studio (Tab 2)</span>
+            ${pickerHtml}
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label for="sf-upload">2. Atau upload gambar sendiri <span class="label-hint">(JPG, PNG, WebP — maks 4 gambar total)</span></label>
+            <input type="file" class="input" id="sf-upload" accept="image/*" multiple>
+            <p class="field-error" id="err-sf-upload" hidden></p>
+            <span class="label-hint">Gambar cuma dipakai buat generate ini, tidak disimpan di server mana pun.</span>
+          </div>
+          <div style="margin-top:12px;">
+            <span class="fieldset-legend">3. Tulis gerakan per gambar</span>
+            <div style="margin-top:8px;">${itemsHtml}</div>
+          </div>
+          <div class="flow-note" id="sf-estimate">${selectedCount > 0
+            ? `Perkiraan kredit Flow: <strong>${selectedCount} klip × ~24 kredit (Omni 720p, 8 dtk) = ~${estCredits} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu. Klip Omni bisa 3–15 detik (11–15 detik butuh paket berbayar).`
+            : 'Perkiraan kredit Flow muncul setelah gambar dipilih: 1 gambar = 1 klip × ~24 kredit (Omni 720p, 8 dtk). Klip Omni bisa 3–15 detik.'}</div>
+          ${sf.error && sf.errorField !== 'productName' ? `<p class="field-error" role="alert">${escapeHtml(sf.error)}</p>` : ''}
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-primary" id="btn-generate-standalone-flow" ${selectedCount === 0 || sf.status === 'loading' ? 'disabled' : ''}>${sf.status === 'loading' ? 'Menulis prompt video…' : 'Buat Prompt Video'}</button>
+          </div>
+          ${resultsHtml}
+        `;
+
+        // Kembalikan fokus yang tadi hilang karena render ulang.
+        if (focusKey) {
+          const el = root.querySelector(`[data-sf-focus="${CSS.escape(focusKey)}"]`);
+          if (el) {
+            el.focus();
+            if (focusPos !== null && typeof el.setSelectionRange === 'function') {
+              try { el.setSelectionRange(focusPos, focusPos); } catch (_) {}
+            }
+          }
+        }
+
+        // Wire: nama produk
+        const nameInput = root.querySelector('#sf-product-name');
+        if (nameInput) nameInput.addEventListener('input', () => {
+          sf.productName = nameInput.value;
+          sf.productNameTouched = true;
+          sf.errorField = null;
+          const errEl = document.getElementById('err-sf-product-name');
+          if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+        });
+
+        // Wire: centang gambar Tab 2
+        root.querySelectorAll('[data-sf-pick]').forEach((box) => {
+          box.addEventListener('change', () => {
+            const resultId = box.dataset.sfPick;
+            if (box.checked) {
+              if (sf.items.length >= 4) {
+                box.checked = false;
+                showToast('Maksimal 4 gambar. Hapus salah satu dulu kalau mau ganti.');
+                return;
+              }
+              const r = state.imageGen.results.find((x) => x.id === resultId);
+              if (!r) { box.checked = false; return; }
+              sf.items.push({ key: `tab2-${r.id}`, source: 'tab2', resultId: r.id, name: r.presetLabel, sub: r.aspectRatio, mimeType: r.mimeType, base64: (r.dataUrl.split(',')[1] || ''), dataUrl: r.dataUrl, motion: '' });
+            } else {
+              sf.items = sf.items.filter((it) => !(it.source === 'tab2' && it.resultId === resultId));
+            }
+            renderStandaloneFlow();
+          });
+        });
+
+        // Wire: upload sendiri
+        const uploadInput = root.querySelector('#sf-upload');
+        if (uploadInput) uploadInput.addEventListener('change', async () => {
+          const files = Array.from(uploadInput.files || []);
+          uploadInput.value = '';
+          if (!files.length) return;
+          const room = Math.max(0, 4 - sf.items.length);
+          const take = files.slice(0, room);
+          if (files.length > room) showToast(`Maksimal 4 gambar — ${files.length - room} file dilewati.`);
+          for (const file of take) {
+            try {
+              const ref = await fileToImageRef(file);
+              sf.items.push({ key: `up-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, source: 'upload', resultId: null, name: ref.name, sub: `${ref.width} x ${ref.height} px`, mimeType: ref.mimeType, base64: ref.base64, dataUrl: ref.dataUrl, motion: '' });
+            } catch (err) {
+              setFieldError('err-sf-upload', err.message || 'Gagal membaca gambar.');
+            }
+          }
+          renderStandaloneFlow();
+        });
+
+        // Wire: gerakan per gambar + hapus
+        root.querySelectorAll('[data-sf-motion]').forEach((ta) => {
+          ta.addEventListener('input', () => {
+            const it = sf.items.find((x) => x.key === ta.dataset.sfMotion);
+            if (it) it.motion = ta.value;
+          });
+        });
+        root.querySelectorAll('[data-sf-remove]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            sf.items = sf.items.filter((it) => it.key !== btn.dataset.sfRemove);
+            renderStandaloneFlow();
+          });
+        });
+
+        // Wire: generate
+        const genBtn = root.querySelector('#btn-generate-standalone-flow');
+        if (genBtn) genBtn.addEventListener('click', () => generateStandaloneFlowPrompts());
+
+        // Wire: hasil — centang, salin, bersihkan
+        root.querySelectorAll('.sf-result-pick').forEach((box) => {
+          box.addEventListener('change', () => {
+            const r = sf.results.find((x) => x.id === box.dataset.sfResult);
+            if (r) r.selected = box.checked;
+            updateSfResultsEstimate();
+          });
+        });
+        root.querySelectorAll('[data-sf-copy]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const r = sf.results.find((x) => x.id === btn.dataset.sfCopy);
+            if (r) copyText(r.prompt, `Prompt Flow ${r.label}`);
+          });
+        });
+        const btnCopyAll = root.querySelector('#btn-sf-copy-all');
+        if (btnCopyAll) btnCopyAll.addEventListener('click', () => {
+          copyText(sf.results.map((r) => `[${r.label} | ${r.durationSec}s | ${r.camera}]\n${r.prompt}`).join('\n\n'), 'Semua prompt video dari gambar');
+        });
+        const btnCopySel = root.querySelector('#btn-sf-copy-selected');
+        if (btnCopySel) btnCopySel.addEventListener('click', () => {
+          const sel = sf.results.filter((r) => r.selected);
+          if (!sel.length) { showToast('Pilih minimal 1 prompt dulu.'); return; }
+          copyText(sel.map((r) => `[${r.label} | ${r.durationSec}s | ${r.camera}]\n${r.prompt}`).join('\n\n'), 'Prompt video terpilih');
+        });
+        const btnClear = root.querySelector('#btn-sf-clear-results');
+        if (btnClear) btnClear.addEventListener('click', () => {
+          sf.results = [];
+          sf.status = 'empty';
+          renderStandaloneFlow();
+        });
+      }
+
+      function updateSfResultsEstimate() {
+        const sf = state.standaloneFlow;
+        const sel = sf.results.filter((r) => r.selected);
+        const est = document.getElementById('sf-results-estimate');
+        if (est) est.innerHTML = `Perkiraan kredit Flow: <strong>${sel.length} klip terpilih × ~24 kredit (Omni 720p, 8 dtk) = ~${sel.length * 24} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu.`;
+        const btnSel = document.getElementById('btn-sf-copy-selected');
+        if (btnSel) btnSel.disabled = sel.length === 0;
+      }
+
+      async function callGeminiStandaloneFlowPrompts(items, productName, signal) {
+        const isTryOn = state.imageGen.mode === 'tryon';
+        const tryOnPreset = isTryOn
+          ? (TRYON_PRESETS.find((p) => p.id === state.imageGen.selectedPresetId) || TRYON_PRESETS[0])
+          : null;
+        const systemInstruction = [
+          'Kamu menulis prompt video Google Flow (Veo) dari gambar produk (image-to-video). Setiap gambar yang dikirim = frame awal SATU klip video.',
+          'Tugasmu HANYA menulis prompt video, satu prompt per gambar, dalam BAHASA INGGRIS.',
+          isTryOn
+            ? `Mode TRY-ON. Setiap prompt WAJIB menampilkan model yang memakai produk, framing leher ke bawah tanpa wajah di kamera, BUKAN tangan saja. Gerakan kamera mengikuti preset try-on (${tryOnPreset.label}): ${tryOnPreset.videoPrompt.replaceAll('{product}', productName)}.`
+            : 'Setiap prompt WAJIB 100% faceless, hanya menampilkan tangan/lengan tanpa wajah sama sekali ("100% faceless, only hands visible, no face in frame").',
+          'Setiap prompt WAJIB memenuhi semua syarat ini: (a) format vertikal 9:16 ("9:16 vertical video"); (b) deskripsi produk ditulis IDENTIK kata demi kata di setiap prompt — pakai nama produk lengkap + 2 sampai 3 ciri fisik utama yang terlihat di gambar, kalimat yang sama persis di semua prompt; (c) sebutkan gerakan kamera secara eksplisit (misal: static close-up, slow pan left, top-down, handheld follow); (d) gerakan yang diminta user dipakai apa adanya; kalau gerakan kosong, pilih gerakan paling natural untuk produk itu; (e) awali prompt dengan "Use this image as the first frame."; (f) DILARANG meminta teks, subtitle, atau tulisan di dalam video (tulis "no text, no captions, no watermarks"); (g) DILARANG memakai karakter em dash.',
+          'Balas HANYA JSON: {"prompts": [{"key": "...", "prompt": "...", "durationSec": 4 sampai 8, "camera": "..."}]} — satu item per gambar, key SAMA PERSIS dengan key yang dikirim, urutan sama dengan urutan gambar.'
+        ].join('\n');
+        const parts = [{ text: [
+          `Produk: ${productName}`,
+          `Mode: ${isTryOn ? `Try-On (${tryOnPreset.label})` : 'Foto Produk'}`,
+          'Gerakan yang diminta per gambar (kalau kosong, pilih gerakan paling natural):',
+          ...items.map((it, i) => `Gambar ${i + 1} (key: ${it.key}): ${it.motion || '(gerakan natural)'}`)
+        ].join('\n') }];
+        items.forEach((it, i) => {
+          parts.push({ text: `Gambar ${i + 1} (key: ${it.key}) — jadikan frame awal klip ini:` });
+          parts.push({ inlineData: { mimeType: it.mimeType, data: it.base64 } });
+        });
+        const payload = {
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            temperature: 0.5,
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                prompts: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      key: { type: 'STRING' },
+                      prompt: { type: 'STRING' },
+                      durationSec: { type: 'INTEGER' },
+                      camera: { type: 'STRING' }
+                    },
+                    required: ['key', 'prompt', 'durationSec', 'camera']
+                  }
+                }
+              },
+              required: ['prompts']
+            }
+          }
+        };
+        const key = effectiveApiKey().trim();
+        let response = null;
+        let lastModelError = null;
+        for (const model of TEXT_MODEL_FALLBACKS) {
+          response = await fetch(geminiModelUrl(model, key), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal
+          });
+          if (response.ok) break;
+          let apiMsg = '';
+          try {
+            const errBody = await response.clone().json();
+            apiMsg = errBody?.error?.message || '';
+          } catch (_) {}
+          if (response.status === 404 || (response.status === 400 && /not found|unsupported|model/i.test(apiMsg))) {
+            lastModelError = new Error(`Model ${model} tidak tersedia di sini (HTTP ${response.status}). ${apiMsg}`.trim());
+            response = null;
+            continue;
+          }
+          if (response.status === 400 || response.status === 401 || response.status === 403) {
+            throw new Error(`Kunci Gemini API ditolak atau tidak valid (HTTP ${response.status}). ${apiMsg}`.trim());
+          }
+          if (response.status === 429) {
+            throw new Error('Kuota permintaan Gemini sementara penuh (HTTP 429). Tunggu 30 sampai 60 detik lalu coba lagi.');
+          }
+          throw new Error(`Permintaan ke Gemini gagal (HTTP ${response.status}). ${apiMsg}`.trim());
+        }
+        if (!response) throw lastModelError || new Error('Semua model teks gagal dicoba.');
+        const data = await response.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Gemini tidak mengembalikan teks. Coba lagi.');
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+        let parsed;
+        try {
+          parsed = JSON.parse(cleaned);
+        } catch (_) {
+          throw new Error('Format respons AI tidak terbaca sebagai JSON. Coba lagi.');
+        }
+        const byKey = new Map((Array.isArray(parsed.prompts) ? parsed.prompts : []).map((p) => [String(p.key || ''), p]));
+        const fresh = items.map((it, idx) => {
+          const p = byKey.get(it.key) || (Array.isArray(parsed.prompts) ? parsed.prompts[idx] : null) || {};
+          const parsedDur = Math.round(Number(p.durationSec));
+          const durationSec = Number.isFinite(parsedDur) && parsedDur >= 4 && parsedDur <= 8
+            ? parsedDur
+            : Math.min(8, Math.max(4, parsedDur || 5));
+          return {
+            id: `sf-${it.key}`,
+            key: it.key,
+            label: `Gambar ${idx + 1} — ${it.name}`,
+            prompt: stripEmDash(p.prompt || ''),
+            durationSec,
+            camera: stripEmDash(p.camera || 'static close-up'),
+            selected: true
+          };
+        }).filter((r) => r.prompt);
+        if (!fresh.length) throw new Error('Gemini tidak mengembalikan prompt video. Coba lagi.');
+        return fresh;
+      }
+
+      async function generateStandaloneFlowPrompts() {
+        const sf = state.standaloneFlow;
+        sf.error = null;
+        sf.errorField = null;
+        if (!sf.items.length) {
+          showToast('Pilih gambar dulu.');
+          return;
+        }
+        const productName = (sf.productName || '').trim();
+        if (!productName) {
+          sf.error = 'Isi nama produk dulu.';
+          sf.errorField = 'productName';
+          renderStandaloneFlow();
+          const nameInput = document.getElementById('sf-product-name');
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        sf.status = 'loading';
+        renderStandaloneFlow();
+        try {
+          const fresh = await callGeminiStandaloneFlowPrompts(sf.items, productName);
+          sf.results = fresh;
+          sf.status = 'ready';
+          sf.error = null;
+          renderStandaloneFlow();
+          showToast('Prompt video selesai dibuat');
+        } catch (err) {
+          sf.status = 'error';
+          sf.error = err.message || 'Gagal membuat prompt video';
+          renderStandaloneFlow();
+          showToast(sf.error);
+          if (!effectiveApiKey() && /ditolak atau tidak valid/i.test(err.message || '')) {
+            showToast('Pasang kunci Gemini API dulu untuk membuat prompt video.');
+            openKeyModal();
+          }
+        }
+      }
+
       // Single Form Helpers
       function updateCategoryHint() {
         const selected = document.querySelector('input[name="category"]:checked')?.value || 'skincare';
@@ -4994,6 +5540,7 @@
               return `
                 <div class="flow-item">
                   <div class="flow-item-top">
+                    <label class="flow-pick"><input type="checkbox" class="flow-pick-box" data-idx="${idx}" checked aria-label="Pilih Klip ${beatNum} untuk disalin"><span>Pilih</span></label>
                     <div class="flow-badges">
                       <span class="meta-tag mono">Klip ${escapeHtml(String(beatNum))} &bull; ${escapeHtml(fp.time)}</span>
                       <span class="meta-tag mono">${escapeHtml(String(fp.durationSec))} detik</span>
@@ -5107,10 +5654,12 @@
 
           <section class="package-section" aria-labelledby="sec-flow">
             <div class="section-head">
-              <h3 id="sec-flow">Prompt Video Google Flow</h3>
+              <h3 id="sec-flow">Prompt dari Paket Naskah</h3>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-all-flow" ${flowPrompts.length === 0 ? 'disabled' : ''}>Salin Semua Prompt Flow</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-selected-flow" ${flowPrompts.length === 0 ? 'disabled' : ''}>Salin yang Dipilih</button>
             </div>
             ${flowResyncHtml}
+            ${flowPrompts.length > 0 ? `<div class="flow-note" id="flow-estimate">Perkiraan kredit Flow: <strong>${flowPrompts.length} klip terpilih × ~24 kredit (Omni 720p, 8 dtk) = ~${flowPrompts.length * 24} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu. Klip Omni bisa 3–15 detik (11–15 detik butuh paket berbayar).</div>` : ''}
             <div class="flow-list">${flowHtml}</div>
             ${(!isLive && !isCarousel) ? `<details class="info-details">
               <summary>Cara Pakai Google Flow (klik buat lihat panduan + settingan)</summary>
@@ -5195,6 +5744,15 @@
         document.getElementById('btn-copy-all-flow').addEventListener('click', () => {
           const text = flowPrompts.map((fp, i) => `[Klip ${fp.beatIndex || i + 1} | ${fp.time} | ${fp.durationSec}s | ${fp.camera}]\n${fp.prompt}`).join('\n\n');
           copyText(text, 'Semua prompt Google Flow');
+        });
+        document.getElementById('btn-copy-selected-flow')?.addEventListener('click', () => {
+          const selectedIdx = Array.from(els.flowContainer.querySelectorAll('.flow-pick-box')).map((box, i) => (box.checked ? i : -1)).filter((i) => i >= 0);
+          if (!selectedIdx.length) { showToast('Pilih minimal 1 klip dulu.'); return; }
+          const text = selectedIdx.map((i) => {
+            const fp = flowPrompts[i];
+            return `[Klip ${fp.beatIndex || i + 1} | ${fp.time} | ${fp.durationSec}s | ${fp.camera}]\n${fp.prompt}`;
+          }).join('\n\n');
+          copyText(text, 'Prompt Flow terpilih');
         });
         const btnResyncFlow = document.getElementById('btn-resync-flow');
         if (btnResyncFlow) btnResyncFlow.addEventListener('click', () => resyncFlowPrompts(pkg, btnResyncFlow));
@@ -5974,6 +6532,10 @@
             }
           });
         });
+
+        // Hasil Foto Studio berubah (generate/hapus) — segarkan pemilih gambar
+        // di Prompt dari Gambar (Tab 3) supaya selalu sinkron.
+        renderStandaloneFlow();
       }
 
       function clearImageUploadRef() {
@@ -6511,6 +7073,17 @@
           if (t.id === 'btn-flow-pick-pkg') toggleProjectsDrawer(true);
           else if (t.id === 'btn-flow-goto-naskah') { switchTab('naskah'); els.prodInput.focus(); }
         });
+        // Centang klip paket: estimasi kredit ikut jumlah yang terpilih.
+        els.flowContainer.addEventListener('change', (e) => {
+          const box = e.target.closest('.flow-pick-box');
+          if (!box) return;
+          const boxes = Array.from(els.flowContainer.querySelectorAll('.flow-pick-box'));
+          const checked = boxes.filter((b) => b.checked).length;
+          const est = document.getElementById('flow-estimate');
+          if (est) est.innerHTML = `Perkiraan kredit Flow: <strong>${checked} klip terpilih × ~24 kredit (Omni 720p, 8 dtk) = ~${checked * 24} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu. Klip Omni bisa 3–15 detik (11–15 detik butuh paket berbayar).`;
+          const btnSel = document.getElementById('btn-copy-selected-flow');
+          if (btnSel) btnSel.disabled = checked === 0;
+        });
         document.getElementById('btn-goto-video').addEventListener('click', () => switchTab('video'));
         document.querySelector('.desktop-nav').addEventListener('keydown', onTabListKeydown);
         document.querySelector('.mobile-nav').addEventListener('keydown', onTabListKeydown);
@@ -6835,6 +7408,7 @@
         renderOutputStudio();
         renderImagePresets();
         renderImageStudio();
+        renderStandaloneFlow();
         renderBatch();
         renderProjects();
         // Deep link: #foto / #video / #guide langsung buka tab itu.
