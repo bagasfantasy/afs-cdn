@@ -287,16 +287,16 @@
     }
 
     .nav-tab[aria-selected="true"] {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-      box-shadow: var(--shadow-sm);
+      background: var(--primary-tint);
+      color: var(--primary-ink);
+      border-color: var(--primary);
+      font-weight: 700;
     }
 
     html[data-theme="dark"] .nav-tab[aria-selected="true"] {
-      background: var(--surface-alt);
-      color: var(--text);
-      border-color: var(--border);
+      background: var(--primary-tint);
+      color: var(--primary-ink);
+      border-color: var(--primary);
     }
 
     .tab-count {
@@ -377,7 +377,7 @@
       border-top: 1px solid var(--border);
       padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
 
@@ -406,14 +406,14 @@
     }
 
     .mobile-nav-btn[aria-selected="true"] {
-      color: var(--text);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
+      color: var(--primary-ink);
+      background: var(--primary-tint);
+      font-weight: 700;
     }
 
     html[data-theme="dark"] .mobile-nav-btn[aria-selected="true"] {
-      background: var(--surface-alt);
-      color: var(--text);
+      background: var(--primary-tint);
+      color: var(--primary-ink);
     }
 
     .mobile-badge {
@@ -2123,6 +2123,127 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* === 3-tab: strip paket aktif, drawer proyek, toggle Satuan/Batch, next-step === */
+    .pkg-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .pkg-strip-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pkg-chip {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-ink);
+      background: var(--primary-tint);
+      border-radius: 999px;
+      padding: 4px 10px;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pkg-chip.empty {
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+
+    .pkg-select {
+      min-height: 44px;
+      flex: 1 1 180px;
+      max-width: 320px;
+    }
+
+    .projects-drawer {
+      margin-bottom: 16px;
+    }
+
+    .projects-drawer[hidden] {
+      display: none;
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 20px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .mode-toggle-btn {
+      min-height: 44px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .mode-toggle-btn[aria-pressed="true"] {
+      background: var(--primary-tint);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+
+    .next-step-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+    }
+
+    .workbench[hidden],
+    #batch-section[hidden] {
+      display: none;
+    }
+
+    /* Dark: --primary-ink (#0A1633) itu tinta gelap untuk permukaan biru terang,
+       jadi di atas tint gelap (#1E2C4A) teks aktif harus pakai --primary (#7AA5F0)
+       supaya kontras tetap AA. Token tidak diubah, cuma pasangan warnanya. */
+    html[data-theme="dark"] .nav-tab[aria-selected="true"],
+    html[data-theme="dark"] .mobile-nav-btn[aria-selected="true"],
+    html[data-theme="dark"] .mode-toggle-btn[aria-pressed="true"],
+    html[data-theme="dark"] .pkg-chip:not(.empty) {
+      color: var(--primary);
+    }
+
+    .nav-tab svg,
+    .mobile-nav-btn svg {
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -2141,22 +2262,23 @@
       </div>
 
       <nav class="desktop-nav" aria-label="Menu utama" role="tablist">
-        <button type="button" class="nav-tab" role="tab" id="tab-single" aria-selected="true" aria-controls="panel-single" data-tab="single">
-          Buat Satuan
+        <button type="button" class="nav-tab" role="tab" id="tab-naskah" aria-selected="true" aria-controls="panel-naskah" data-tab="naskah">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Naskah Siap Syuting
         </button>
-        <button type="button" class="nav-tab" role="tab" id="tab-image" aria-selected="false" aria-controls="panel-image" data-tab="image">
-          Gambar Produk
+        <button type="button" class="nav-tab" role="tab" id="tab-foto" aria-selected="false" aria-controls="panel-foto" data-tab="foto">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Foto Studio
         </button>
-        <button type="button" class="nav-tab" role="tab" id="tab-batch" aria-selected="false" aria-controls="panel-batch" data-tab="batch">
-          Mode Batch <span class="tab-count" id="desktop-batch-count">0</span>
-        </button>
-        <button type="button" class="nav-tab" role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" data-tab="projects">
-          Proyek Tersimpan <span class="tab-count" id="desktop-project-count">0</span>
+        <button type="button" class="nav-tab" role="tab" id="tab-video" aria-selected="false" aria-controls="panel-video" data-tab="video">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+          Prompt Video
         </button>
         <button type="button" class="nav-tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" data-tab="guide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           Panduan &amp; Contoh
         </button>
-      </nav>
+      </nav></nav>
 
       <div class="header-actions">
         <button type="button" class="btn-key" id="open-key-modal">
@@ -2184,31 +2306,23 @@
   </header>
 
   <nav class="mobile-nav" aria-label="Navigasi seluler" role="tablist">
-    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="true" aria-controls="panel-single" data-tab="single">
+    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="true" aria-controls="panel-naskah" data-tab="naskah">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
       </svg>
-      <span>Satuan</span>
+      <span>Naskah</span>
     </button>
-    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-image" data-tab="image">
+    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-foto" data-tab="foto">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
       </svg>
-      <span>Gambar</span>
+      <span>Foto</span>
     </button>
-    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-batch" data-tab="batch">
+    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-video" data-tab="video">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/>
       </svg>
-      <span>Batch</span>
-      <span class="mobile-badge" id="mobile-batch-count" hidden>0</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-projects" data-tab="projects">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-      </svg>
-      <span>Proyek</span>
-      <span class="mobile-badge" id="mobile-project-count" hidden>0</span>
+      <span>Video</span>
     </button>
     <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2216,11 +2330,75 @@
       </svg>
       <span>Panduan</span>
     </button>
-  </nav>
+  </nav></nav>
 
   <main id="main-content" class="main-container">
-    <!-- TAB 1: SINGLE PRODUCT MODE -->
-    <section id="panel-single" class="panel" role="tabpanel" aria-labelledby="tab-single">
+
+    <!-- STRIP: paket aktif (dipakai semua tab) -->
+    <div id="active-pkg-strip" class="pkg-strip" aria-label="Paket aktif">
+      <span class="pkg-strip-label">Paket aktif:</span>
+      <span id="active-pkg-chip" class="pkg-chip empty">Belum ada paket</span>
+      <label class="sr-only" for="active-pkg-select">Pilih paket tersimpan</label>
+      <select id="active-pkg-select" class="select pkg-select">
+        <option value="">Pilih paket tersimpan…</option>
+      </select>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-projects" aria-expanded="false" aria-controls="projects-drawer">Proyek Tersimpan <span class="tab-count" id="desktop-project-count">0</span></button>
+    </div>
+
+    <div id="projects-drawer" class="projects-drawer" hidden>
+      <div class="page-head">
+        <div>
+          <h2>Proyek Tersimpan</h2>
+          <p class="page-sub">Paket tersimpan di browser ini.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="field">
+          <label for="proj-search" class="sr-only">Cari nama produk</label>
+          <input type="search" id="proj-search" class="input" placeholder="Cari nama produk tersimpan...">
+        </div>
+        <div class="field">
+          <label for="proj-filter-cat" class="sr-only">Filter kategori</label>
+          <select id="proj-filter-cat" class="select">
+            <option value="all">Semua kategori</option>
+            <option value="skincare">Skincare</option>
+            <option value="makanan">Makanan</option>
+            <option value="fashion_muslim">Fashion Muslim</option>
+            <option value="perabot">Perabot</option>
+            <option value="suplemen">Suplemen</option>
+            <option value="fashion_pria">Fashion Pria</option>
+            <option value="fashion_wanita">Fashion Wanita</option>
+            <option value="elektronik">Elektronik &amp; Gadget</option>
+            <option value="ibu_bayi">Ibu &amp; Bayi</option>
+            <option value="olahraga">Olahraga &amp; Outdoor</option>
+            <option value="kecantikan">Makeup &amp; Kecantikan</option>
+            <option value="sepatu_sandal">Sepatu &amp; Sandal</option>
+            <option value="tas_aksesoris">Tas &amp; Aksesoris</option>
+            <option value="batik">Batik &amp; Busana Tradisional</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="proj-filter-status" class="sr-only">Filter status syuting</label>
+          <select id="proj-filter-status" class="select">
+            <option value="all">Semua status</option>
+            <option value="draft">Belum Syuting</option>
+            <option value="posted">Sudah Posting</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="projects-container"></div>
+    </div>
+
+    <ol class="stepper" aria-label="Alur kerja">
+      <li><button type="button" class="stepper-step" data-state="active" data-step-target="single-form" data-step-tab="naskah"><span class="stepper-num" aria-hidden="true">1</span><span class="stepper-label">Isi produk</span></button></li>
+      <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="output-studio" data-step-tab="naskah"><span class="stepper-num" aria-hidden="true">2</span><span class="stepper-label">Naskah</span></button></li>
+      <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="beat-images-container" data-step-tab="foto"><span class="stepper-num" aria-hidden="true">3</span><span class="stepper-label">Gambar</span></button></li>
+      <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="flow-container" data-step-tab="video"><span class="stepper-num" aria-hidden="true">4</span><span class="stepper-label">Video</span></button></li>
+    </ol>
+    <!-- TAB 1: NASKAH SIAP SYUTING -->
+    <section id="panel-naskah" class="panel" role="tabpanel" aria-labelledby="tab-naskah">
       <div class="page-head">
         <div>
           <h1>Ubah link atau nama produk jadi paket video siap syuting</h1>
@@ -2232,14 +2410,14 @@
         </div>
       </div>
 
-      <ol class="stepper" aria-label="Alur kerja">
-        <li><button type="button" class="stepper-step" data-state="active" data-step-target="single-form"><span class="stepper-num" aria-hidden="true">1</span><span class="stepper-label">Isi produk</span></button></li>
-        <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="output-studio"><span class="stepper-num" aria-hidden="true">2</span><span class="stepper-label">Naskah</span></button></li>
-        <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="studio-image-gen"><span class="stepper-num" aria-hidden="true">3</span><span class="stepper-label">Gambar</span></button></li>
-        <li><button type="button" class="stepper-step" data-state="upcoming" data-step-target="sec-flow"><span class="stepper-num" aria-hidden="true">4</span><span class="stepper-label">Video</span></button></li>
-      </ol>
 
-      <div class="workbench">
+
+      <div class="mode-toggle" role="group" aria-label="Mode paket">
+        <button type="button" class="mode-toggle-btn" id="btn-mode-single" aria-pressed="true">Satuan</button>
+        <button type="button" class="mode-toggle-btn" id="btn-mode-batch" aria-pressed="false">Batch <span class="tab-count" id="desktop-batch-count">0</span></button>
+      </div>
+
+      <div class="workbench" id="single-workbench">
         <form id="single-form" class="card form-stack" novalidate>
           <h2 class="card-title">1. Data Produk &amp; Pengaturan Video</h2>
 
@@ -2492,154 +2670,12 @@
         <div id="output-studio" class="studio-panel" aria-live="polite">
           <!-- Output states rendered dynamically: empty | loading | error | ready -->
         </div>
-      <div id="studio-image-gen">
+      </div>
+
+      <div id="batch-section" hidden>
       <div class="page-head">
         <div>
-          <h2 class="card-title">Generator Gambar Produk</h2>
-          <p class="page-sub">Unggah foto produk, pilih suasana, lalu buat foto variasi buat B-roll. Try-On: unggah juga foto model, produknya dipakaikan ke model.</p>
-        </div>
-        <div class="head-actions">
-          <button type="button" class="btn btn-secondary" id="btn-img-clear-all">Bersihkan Hasil</button>
-        </div>
-      </div>
-
-      <div class="workbench">
-        <div class="card form-stack">
-          <h2 class="card-title">Foto Referensi &amp; Preset Gaya</h2>
-
-          <div class="field">
-            <span class="fieldset-legend">Mode Gambar</span>
-            <div class="choice-grid">
-              <div class="choice-option">
-                <input type="radio" name="img-mode" id="img-mode-product" value="product" checked>
-                <label for="img-mode-product">Foto Produk</label>
-              </div>
-              <div class="choice-option">
-                <input type="radio" name="img-mode" id="img-mode-tryon" value="tryon">
-                <label for="img-mode-tryon">Try-On (Model Pakai Produk)</label>
-              </div>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="img-upload-input" class="fieldset-legend"><span class="step-num">1</span> Unggah Foto Produk <span class="label-hint">(JPG, PNG, WebP)</span></label>
-            <div class="upload-dropzone">
-              <input type="file" id="img-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
-              <div id="img-upload-preview-card" class="upload-preview-card" hidden>
-                <img id="img-upload-preview-img" class="upload-preview-thumb" src="" alt="Pratinjau foto produk yang diunggah">
-                <div class="upload-meta">
-                  <div id="img-upload-filename" class="upload-filename"></div>
-                  <div id="img-upload-dims" class="label-hint"></div>
-                  <div>
-                    <button type="button" class="btn btn-ghost btn-sm" id="btn-img-remove-ref" style="min-height: 44px; padding: 4px 10px;">Ganti / Hapus Foto</button>
-                  </div>
-                </div>
-              </div>
-              <span class="field-error" id="err-img-upload" hidden></span>
-            </div>
-          </div>
-
-          <div class="field" id="img-model-upload-field" hidden>
-            <label for="img-model-upload-input">Unggah Foto Model / Orang <span class="label-hint">(opsional, JPG/PNG/WebP — kalau kosong, model dibikinin AI otomatis)</span></label>
-            <div class="upload-dropzone">
-              <input type="file" id="img-model-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
-              <div id="img-model-upload-preview-card" class="upload-preview-card" hidden>
-                <img id="img-model-upload-preview-img" class="upload-preview-thumb" src="" alt="Pratinjau foto model yang diunggah">
-                <div class="upload-meta">
-                  <div id="img-model-upload-filename" class="upload-filename"></div>
-                  <div id="img-model-upload-dims" class="label-hint"></div>
-                  <div>
-                    <button type="button" class="btn btn-ghost btn-sm" id="btn-img-remove-model" style="min-height: 44px; padding: 4px 10px;">Ganti / Hapus Foto</button>
-                  </div>
-                </div>
-              </div>
-              <span class="field-error" id="err-img-model-upload" hidden></span>
-            </div>
-            <span class="label-hint">Kalau nggak upload foto model, AI bikinin modelnya otomatis (cowok/cewek ngikutin kategori di form Buat Satuan). Model hasil AI itu orang sintetis, bukan orang nyata.</span>
-          </div>
-
-          <div class="category-hint">
-            Foto hanya dipakai untuk generate ini, tidak disimpan di server mana pun.
-          </div>
-
-          <div class="field">
-            <label for="img-product-note">Nama / Catatan Produk <span class="label-hint">(opsional, membantu AI menjaga detail)</span></label>
-            <input type="text" id="img-product-note" class="input" placeholder="Contoh: Botol serum kaca 20ml label biru putih">
-          </div>
-
-          <div class="field">
-            <span class="fieldset-legend"><span class="step-num">2</span> Pilih Preset Gaya</span>
-            <div class="preset-grid" id="img-preset-grid" role="group" aria-label="Preset gaya foto produk"></div>
-          </div>
-
-          <div class="field" id="img-custom-style-field" hidden>
-            <label for="img-custom-style">Deskripsi Gaya Custom <span class="label-hint">(tulis suasana atau gaya fotonya sesukamu)</span></label>
-            <textarea id="img-custom-style" class="textarea" rows="2" placeholder="Contoh: foto produk di atas meja kayu rustic, cahaya senja hangat, tanaman hijau blur di belakang"></textarea>
-            <span class="field-error" id="err-img-custom-style" hidden></span>
-          </div>
-
-          <div class="field">
-            <span class="fieldset-legend"><span class="step-num">3</span> Pengaturan Gambar</span>
-          </div>
-
-          <div class="field">
-            <label for="img-aspect-ratio">Rasio Gambar</label>
-            <select id="img-aspect-ratio" class="select">
-              <option value="9:16" selected>9:16 Vertikal (TikTok / Reels / Shorts)</option>
-              <option value="1:1">1:1 Persegi (Feed / Katalog)</option>
-              <option value="4:5">4:5 Portrait (Feed IG / Shopee)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="img-count">Jumlah Gambar <span class="label-hint">(maks 4 per klik)</span></label>
-            <select id="img-count" class="select">
-              <option value="1" selected>1 gambar</option>
-              <option value="2">2 gambar</option>
-              <option value="4">4 gambar</option>
-            </select>
-          </div>
-
-          <div class="safety-banner warn">
-            <div>
-              Cek hasil gambar sebelum dipakai. AI kadang mengubah detail produk, jadi foto asli tetap yang paling aman buat hero shot.
-            </div>
-          </div>
-
-          <div class="submit-stack">
-            <button type="button" class="btn btn-accent" id="btn-generate-image">
-              Buat Gambar Produk
-            </button>
-          </div>
-        </div>
-
-        <div class="studio-panel" aria-live="polite">
-          <div id="img-status-area"></div>
-          <div id="img-results-container"></div>
-        </div>
-      </div>
-      </div>
-      </div>
-    </section>
-
-    <!-- TAB 1B: PRODUCT IMAGE GENERATOR (FEATURE B) -->
-    <section id="panel-image" class="panel" role="tabpanel" aria-labelledby="tab-image" hidden>
-      <div class="page-head">
-        <div>
-          <h1>Generator Gambar Produk</h1>
-          <p class="page-sub">Generator gambar sudah pindah ke tab Buat Satuan, langkah 3, jadi satu halaman dengan naskah dan video.</p>
-        </div>
-        <div class="head-actions">
-          <button type="button" class="btn btn-accent" id="btn-goto-image-gen">Buka Generator Gambar</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: BATCH MODE -->
-    <section id="panel-batch" class="panel" role="tabpanel" aria-labelledby="tab-batch" hidden>
-      <div class="page-head">
-        <div>
-          <h1>Mode Batch: Antre hingga 10 produk sekaligus</h1>
+          <h2>Mode Batch: Antre hingga 10 produk sekaligus</h2>
           <p class="page-sub">Tambah sampai 10 produk, generate sekali jalan, lalu ekspor semuanya.</p>
         </div>
         <div class="head-actions">
@@ -2781,53 +2817,185 @@
           <div id="batch-queue-container" class="batch-list"></div>
         </div>
       </div>
+      </div>
     </section>
 
-    <!-- TAB 3: SAVED PROJECTS -->
-    <section id="panel-projects" class="panel" role="tabpanel" aria-labelledby="tab-projects" hidden>
+
+    <!-- TAB 2: FOTO STUDIO -->
+    <section id="panel-foto" class="panel" role="tabpanel" aria-labelledby="tab-foto" hidden>
       <div class="page-head">
         <div>
-          <h1>Proyek Tersimpan</h1>
-          <p class="page-sub">Paket tersimpan di browser ini.</p>
+          <h1>Foto Studio</h1>
+          <p class="page-sub">Generate gambar produk &amp; try-on — bisa langsung dipakai tanpa paket naskah. Gambar per Adegan di bawah butuh paket dari Tab 1.</p>
         </div>
       </div>
 
-      <div class="filter-bar">
-        <div class="field">
-          <label for="proj-search" class="sr-only">Cari nama produk</label>
-          <input type="search" id="proj-search" class="input" placeholder="Cari nama produk tersimpan...">
+      <div id="foto-gen-home">
+      <div id="studio-image-gen">
+      <div class="page-head">
+        <div>
+          <h2 class="card-title">Generator Gambar Produk</h2>
+          <p class="page-sub">Unggah foto produk, pilih suasana, lalu buat foto variasi buat B-roll. Try-On: unggah juga foto model, produknya dipakaikan ke model.</p>
         </div>
-        <div class="field">
-          <label for="proj-filter-cat" class="sr-only">Filter kategori</label>
-          <select id="proj-filter-cat" class="select">
-            <option value="all">Semua kategori</option>
-            <option value="skincare">Skincare</option>
-            <option value="makanan">Makanan</option>
-            <option value="fashion_muslim">Fashion Muslim</option>
-            <option value="perabot">Perabot</option>
-            <option value="suplemen">Suplemen</option>
-            <option value="fashion_pria">Fashion Pria</option>
-            <option value="fashion_wanita">Fashion Wanita</option>
-            <option value="elektronik">Elektronik &amp; Gadget</option>
-            <option value="ibu_bayi">Ibu &amp; Bayi</option>
-            <option value="olahraga">Olahraga &amp; Outdoor</option>
-            <option value="kecantikan">Makeup &amp; Kecantikan</option>
-            <option value="sepatu_sandal">Sepatu &amp; Sandal</option>
-            <option value="tas_aksesoris">Tas &amp; Aksesoris</option>
-            <option value="batik">Batik &amp; Busana Tradisional</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="proj-filter-status" class="sr-only">Filter status syuting</label>
-          <select id="proj-filter-status" class="select">
-            <option value="all">Semua status</option>
-            <option value="draft">Belum Syuting</option>
-            <option value="posted">Sudah Posting</option>
-          </select>
+        <div class="head-actions">
+          <button type="button" class="btn btn-secondary" id="btn-img-clear-all">Bersihkan Hasil</button>
         </div>
       </div>
 
-      <div id="projects-container"></div>
+      <div class="workbench">
+        <div class="card form-stack">
+          <h2 class="card-title">Foto Referensi &amp; Preset Gaya</h2>
+
+          <div class="field">
+            <span class="fieldset-legend">Mode Gambar</span>
+            <div class="choice-grid">
+              <div class="choice-option">
+                <input type="radio" name="img-mode" id="img-mode-product" value="product" checked>
+                <label for="img-mode-product">Foto Produk</label>
+              </div>
+              <div class="choice-option">
+                <input type="radio" name="img-mode" id="img-mode-tryon" value="tryon">
+                <label for="img-mode-tryon">Try-On (Model Pakai Produk)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="img-upload-input" class="fieldset-legend"><span class="step-num">1</span> Unggah Foto Produk <span class="label-hint">(JPG, PNG, WebP)</span></label>
+            <div class="upload-dropzone">
+              <input type="file" id="img-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
+              <div id="img-upload-preview-card" class="upload-preview-card" hidden>
+                <img id="img-upload-preview-img" class="upload-preview-thumb" src="" alt="Pratinjau foto produk yang diunggah">
+                <div class="upload-meta">
+                  <div id="img-upload-filename" class="upload-filename"></div>
+                  <div id="img-upload-dims" class="label-hint"></div>
+                  <div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-img-remove-ref" style="min-height: 44px; padding: 4px 10px;">Ganti / Hapus Foto</button>
+                  </div>
+                </div>
+              </div>
+              <span class="field-error" id="err-img-upload" hidden></span>
+            </div>
+          </div>
+
+          <div class="field" id="img-model-upload-field" hidden>
+            <label for="img-model-upload-input">Unggah Foto Model / Orang <span class="label-hint">(opsional, JPG/PNG/WebP — kalau kosong, model dibikinin AI otomatis)</span></label>
+            <div class="upload-dropzone">
+              <input type="file" id="img-model-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
+              <div id="img-model-upload-preview-card" class="upload-preview-card" hidden>
+                <img id="img-model-upload-preview-img" class="upload-preview-thumb" src="" alt="Pratinjau foto model yang diunggah">
+                <div class="upload-meta">
+                  <div id="img-model-upload-filename" class="upload-filename"></div>
+                  <div id="img-model-upload-dims" class="label-hint"></div>
+                  <div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-img-remove-model" style="min-height: 44px; padding: 4px 10px;">Ganti / Hapus Foto</button>
+                  </div>
+                </div>
+              </div>
+              <span class="field-error" id="err-img-model-upload" hidden></span>
+            </div>
+            <span class="label-hint">Kalau nggak upload foto model, AI bikinin modelnya otomatis (cowok/cewek ngikutin kategori di form Tab 1). Model hasil AI itu orang sintetis, bukan orang nyata.</span>
+          </div>
+
+          <div class="category-hint">
+            Foto hanya dipakai untuk generate ini, tidak disimpan di server mana pun.
+          </div>
+
+          <div class="field">
+            <label for="img-product-note">Nama / Catatan Produk <span class="label-hint">(opsional, membantu AI menjaga detail)</span></label>
+            <input type="text" id="img-product-note" class="input" placeholder="Contoh: Botol serum kaca 20ml label biru putih">
+          </div>
+
+          <div class="field">
+            <span class="fieldset-legend"><span class="step-num">2</span> Pilih Preset Gaya</span>
+            <div class="preset-grid" id="img-preset-grid" role="group" aria-label="Preset gaya foto produk"></div>
+          </div>
+
+          <div class="field" id="img-custom-style-field" hidden>
+            <label for="img-custom-style">Deskripsi Gaya Custom <span class="label-hint">(tulis suasana atau gaya fotonya sesukamu)</span></label>
+            <textarea id="img-custom-style" class="textarea" rows="2" placeholder="Contoh: foto produk di atas meja kayu rustic, cahaya senja hangat, tanaman hijau blur di belakang"></textarea>
+            <span class="field-error" id="err-img-custom-style" hidden></span>
+          </div>
+
+          <div class="field">
+            <span class="fieldset-legend"><span class="step-num">3</span> Pengaturan Gambar</span>
+          </div>
+
+          <div class="field">
+            <label for="img-aspect-ratio">Rasio Gambar</label>
+            <select id="img-aspect-ratio" class="select">
+              <option value="9:16" selected>9:16 Vertikal (TikTok / Reels / Shorts)</option>
+              <option value="1:1">1:1 Persegi (Feed / Katalog)</option>
+              <option value="4:5">4:5 Portrait (Feed IG / Shopee)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="img-count">Jumlah Gambar <span class="label-hint">(maks 4 per klik)</span></label>
+            <select id="img-count" class="select">
+              <option value="1" selected>1 gambar</option>
+              <option value="2">2 gambar</option>
+              <option value="4">4 gambar</option>
+            </select>
+          </div>
+
+          <div class="safety-banner warn">
+            <div>
+              Cek hasil gambar sebelum dipakai. AI kadang mengubah detail produk, jadi foto asli tetap yang paling aman buat hero shot.
+            </div>
+          </div>
+
+          <div class="submit-stack">
+            <button type="button" class="btn btn-accent" id="btn-generate-image">
+              Buat Gambar Produk
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-panel" aria-live="polite">
+          <div id="img-status-area"></div>
+          <div id="img-results-container"></div>
+        </div>
+      </div>
+      </div>
+      </div>
+
+      <div id="beat-images-container" class="studio-panel" aria-live="polite">
+<div class="state-box">
+          <h2>Belum ada paket video</h2>
+          <p>Gambar per Adegan dibuat dari naskah paket — satu gambar per adegan, jadi frame awal video di Flow.</p>
+          <div class="state-actions">
+            <button type="button" class="btn btn-primary" id="btn-beat-pick-pkg">Pilih Paket Tersimpan</button>
+            <button type="button" class="btn btn-secondary" id="btn-beat-goto-naskah">Buat Paket di Tab 1</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-step-bar">
+        <span>Lanjut: salin prompt videonya di Tab 3, terus generate klip di Flow.</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-goto-video">Buka Tab Prompt Video</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROMPT VIDEO -->
+    <section id="panel-video" class="panel" role="tabpanel" aria-labelledby="tab-video" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Prompt Video Google Flow</h1>
+          <p class="page-sub">Satu prompt per klip, siap tempel di Flow (Frames to Video). Prompt dibuat dari naskah paket dan ngikutin mode gambar yang dipilih.</p>
+        </div>
+      </div>
+
+      <div id="flow-container" class="studio-panel" aria-live="polite">
+<div class="state-box">
+          <h2>Belum ada paket video</h2>
+          <p>Prompt video dibuat otomatis dari naskah paket — satu prompt per adegan, lengkap dengan gerakan kamera.</p>
+          <div class="state-actions">
+            <button type="button" class="btn btn-primary" id="btn-flow-pick-pkg">Pilih Paket Tersimpan</button>
+            <button type="button" class="btn btn-secondary" id="btn-flow-goto-naskah">Buat Paket di Tab 1</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 4: TUTORIAL & WORKED EXAMPLE -->
@@ -2854,7 +3022,7 @@
 
         <article class="guide-block">
           <h2>1 Contoh Lengkap: Input hingga Paket Siap Syuting</h2>
-          <p>Contoh nyata dari input sampai naskah siap rekam. Buat coba versi interaktifnya, klik "Lihat Contoh Demo" di tab Buat Satuan.</p>
+          <p>Contoh nyata dari input sampai naskah siap rekam. Buat coba versi interaktifnya, klik "Lihat Contoh Demo" di Tab 1 (Naskah Siap Syuting).</p>
           <div class="worked-example-grid">
             <div class="example-box">
               <h3>Data Input (Produk Perabot)</h3>
@@ -3459,7 +3627,8 @@
 
       // App State
       const state = {
-        activeTab: 'single',
+        activeTab: 'naskah',
+        singleMode: 'single', // single | batch (toggle di Tab 1)
         apiKey: '',
         theme: 'light',
         studioStatus: 'empty', // empty | loading | error | ready
@@ -3526,6 +3695,16 @@
         photoPreviewStatus: document.getElementById('photo-preview-status'),
         categoryHint: document.getElementById('category-hint'),
         outputStudio: document.getElementById('output-studio'),
+        beatContainer: document.getElementById('beat-images-container'),
+        flowContainer: document.getElementById('flow-container'),
+        activePkgChip: document.getElementById('active-pkg-chip'),
+        activePkgSelect: document.getElementById('active-pkg-select'),
+        btnToggleProjects: document.getElementById('btn-toggle-projects'),
+        projectsDrawer: document.getElementById('projects-drawer'),
+        btnModeSingle: document.getElementById('btn-mode-single'),
+        btnModeBatch: document.getElementById('btn-mode-batch'),
+        batchSection: document.getElementById('batch-section'),
+        singleWorkbench: document.getElementById('single-workbench'),
         btnLoadDemo: document.getElementById('btn-load-demo'),
         btnResetSingle: document.getElementById('btn-reset-single'),
         btnGenerateSingle: document.getElementById('btn-generate-single'),
@@ -3557,7 +3736,6 @@
         btnBatchExportMd: document.getElementById('btn-batch-export-md'),
         batchQueueContainer: document.getElementById('batch-queue-container'),
         desktopBatchCount: document.getElementById('desktop-batch-count'),
-        mobileBatchCount: document.getElementById('mobile-batch-count'),
 
         // Projects mode
         projSearch: document.getElementById('proj-search'),
@@ -3565,7 +3743,6 @@
         projFilterStatus: document.getElementById('proj-filter-status'),
         projectsContainer: document.getElementById('projects-container'),
         desktopProjectCount: document.getElementById('desktop-project-count'),
-        mobileProjectCount: document.getElementById('mobile-project-count'),
 
         // Product Image Generator (Feature B)
         imgUploadInput: document.getElementById('img-upload-input'),
@@ -3984,7 +4161,74 @@
         }
       }
 
-      // Tab Navigation
+      // HTML empty-state Tab 2/3 (ditangkap dari markup statis — sumber tunggal).
+      const EMPTY_BEAT_HTML = document.getElementById('beat-images-container').innerHTML;
+      const EMPTY_FLOW_HTML = document.getElementById('flow-container').innerHTML;
+
+      // Strip paket aktif: chip nama + pemilih dari proyek tersimpan.
+      function updateActivePkgStrip() {
+        if (!els.activePkgSelect) return;
+        const currentId = state.currentPackage ? state.currentPackage.id : '';
+        els.activePkgSelect.innerHTML = '<option value="">Pilih paket tersimpan…</option>' + state.savedProjects.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.input.productName)}</option>`).join('');
+        els.activePkgSelect.value = state.savedProjects.some((p) => p.id === currentId) ? currentId : '';
+        if (els.activePkgChip) {
+          const pkg = state.currentPackage;
+          els.activePkgChip.textContent = pkg ? pkg.input.productName : 'Belum ada paket';
+          els.activePkgChip.classList.toggle('empty', !pkg);
+        }
+      }
+
+      // Buka satu proyek tersimpan sebagai paket aktif (dipakai strip + daftar proyek).
+      function openSavedProject(id, opts) {
+        const proj = state.savedProjects.find((x) => x.id === id);
+        if (!proj) return;
+        fillSingleFormFromInput(proj.input);
+        state.currentPackage = JSON.parse(JSON.stringify(proj));
+        state.studioStatus = 'ready';
+        renderOutputStudio();
+        setSingleMode('single');
+        if (!opts || opts.goToTab !== false) switchTab('naskah');
+        else showToast(`Paket aktif: ${proj.input.productName}`);
+      }
+
+      // Toggle Satuan/Batch di Tab 1 (Batch bukan tab sendiri lagi).
+      function setSingleMode(mode) {
+        state.singleMode = mode;
+        const isBatch = mode === 'batch';
+        els.singleWorkbench.hidden = isBatch;
+        els.batchSection.hidden = !isBatch;
+        els.btnModeSingle.setAttribute('aria-pressed', String(!isBatch));
+        els.btnModeBatch.setAttribute('aria-pressed', String(isBatch));
+        if (isBatch) renderBatch();
+      }
+
+      function toggleProjectsDrawer(open) {
+        const willOpen = typeof open === 'boolean' ? open : els.projectsDrawer.hidden;
+        els.projectsDrawer.hidden = !willOpen;
+        els.btnToggleProjects.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen) {
+          renderProjects();
+          els.projectsDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      // Navigasi tab lewat keyboard (pola tab WAI-ARIA: panah pindah + aktif).
+      function onTabListKeydown(e) {
+        const tabs = Array.from(e.currentTarget.querySelectorAll('[role="tab"]'));
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        let next = null;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        tabs[next].focus();
+        switchTab(tabs[next].dataset.tab);
+      }
+
+      // Tab Navigation (3 tab utama + Panduan; Batch + Proyek bukan tab lagi)
       function switchTab(tabName) {
         state.activeTab = tabName;
         els.desktopTabs.forEach((btn) => {
@@ -3997,32 +4241,27 @@
           const isMatch = panel.id === `panel-${tabName}`;
           panel.hidden = !isMatch;
         });
-        if (tabName === 'projects') renderProjects();
-        if (tabName === 'batch') renderBatch();
+        // Deep link: hash ikut tab aktif (replaceState, bukan pushState — supaya
+        // tombol Back tidak terjebak mengulang tab).
+        try { history.replaceState(null, '', `#${tabName}`); } catch (_) {}
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
-      // Opsi A (satu halaman): generator gambar tinggal di dalam output studio (langkah 3),
-      // tepat sebelum Gambar per Adegan. Node-nya DIPINDAH (bukan di-render ulang) supaya
-      // file input, preset, dan hasil generate tidak hilang tiap output studio di-render ulang.
+      // Generator gambar tinggal permanen di Tab 2 (Foto Studio). Dulu node-nya harus
+      // dipindah tiap render karena output-studio di-render ulang; sekarang output-studio
+      // tidak lagi menampungnya, jadi kedua fungsi ini tinggal memastikan posisinya.
       function detachImageGenerator() {
         const gen = document.getElementById('studio-image-gen');
-        const home = document.getElementById('panel-single');
+        const home = document.getElementById('foto-gen-home');
         if (gen && home && gen.parentNode !== home) home.appendChild(gen);
       }
 
       function placeImageGenerator() {
-        const gen = document.getElementById('studio-image-gen');
-        const container = els.outputStudio;
-        if (!gen || !container) return;
-        const anchor = container.querySelector('#sec-beat-images');
-        const anchorSection = anchor ? anchor.closest('section') : null;
-        if (anchorSection) container.insertBefore(gen, anchorSection);
-        else container.appendChild(gen);
+        detachImageGenerator();
       }
 
       function scrollToImageGen() {
-        if (state.activeTab !== 'single') switchTab('single');
+        if (state.activeTab !== 'foto') switchTab('foto');
         const gen = document.getElementById('studio-image-gen');
         if (gen) gen.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -4040,10 +4279,7 @@
         const projLen = state.savedProjects.length;
         els.desktopBatchCount.textContent = String(batchLen);
         els.desktopProjectCount.textContent = String(projLen);
-        els.mobileBatchCount.textContent = String(batchLen);
-        els.mobileBatchCount.hidden = batchLen === 0;
-        els.mobileProjectCount.textContent = String(projLen);
-        els.mobileProjectCount.hidden = projLen === 0;
+        updateActivePkgStrip();
       }
 
       // Gemini API Request
@@ -4617,6 +4853,8 @@
           `;
           document.getElementById('empty-demo-btn').addEventListener('click', loadDemoPackage);
           document.getElementById('empty-key-btn').addEventListener('click', openKeyModal);
+          els.beatContainer.innerHTML = EMPTY_BEAT_HTML;
+          els.flowContainer.innerHTML = EMPTY_FLOW_HTML;
           placeImageGenerator();
           updateStepper();
           return;
@@ -4909,6 +5147,16 @@
           </section>
         `;
 
+        // Tab 2/3: pindahkan bagian Gambar per Adegan + Prompt Flow ke container-nya
+        // sendiri (template paket tidak diubah — node dipindah, bukan di-render ulang).
+        const beatSection = container.querySelector('#sec-beat-images')?.closest('section');
+        els.beatContainer.innerHTML = '';
+        if (beatSection) els.beatContainer.appendChild(beatSection);
+        else els.beatContainer.innerHTML = `<div class="state-box"><h2>Gambar per Adegan tidak dipakai di format ini</h2><p>Format ${isLive ? 'LIVE' : 'Carousel'} tidak memakai gambar adegan.${isCarousel ? ' Slide carousel memakai foto dari Foto Studio (Tab 2).' : ''}</p></div>`;
+        const flowSection = container.querySelector('#sec-flow')?.closest('section');
+        els.flowContainer.innerHTML = '';
+        if (flowSection) els.flowContainer.appendChild(flowSection);
+
         // Wire output actions
         document.getElementById('btn-save-project').addEventListener('click', () => savePackageToProjects(pkg));
         document.getElementById('btn-copy-all').addEventListener('click', () => copyText(formatPackageAsText(pkg, false), 'Seluruh paket'));
@@ -4936,7 +5184,7 @@
         if (btnGenerateAllBeats) btnGenerateAllBeats.addEventListener('click', () => generateAllBeatImages(pkg));
         const btnBeatUploadPhoto = document.getElementById('btn-beat-upload-photo');
         if (btnBeatUploadPhoto) btnBeatUploadPhoto.addEventListener('click', () => scrollToImageGen());
-        container.querySelectorAll('[data-beat-action]').forEach((btn) => {
+        els.beatContainer.querySelectorAll('[data-beat-action]').forEach((btn) => {
           btn.addEventListener('click', async () => {
             const action = btn.dataset.beatAction;
             const idx = Number(btn.dataset.idx);
@@ -4966,7 +5214,7 @@
             }
           });
         });
-        container.querySelectorAll('[data-action="copy-flow"]').forEach((btn) => {
+        els.flowContainer.querySelectorAll('[data-action="copy-flow"]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.dataset.idx);
             const fp = flowPrompts[idx];
@@ -5007,6 +5255,7 @@
         });
         placeImageGenerator();
         updateStepper();
+        updateActivePkgStrip();
       }
 
       function switchSelectedHook(pkg, idx) {
@@ -5384,7 +5633,8 @@
               state.currentPackage = JSON.parse(JSON.stringify(item.pkg));
               state.studioStatus = 'ready';
               renderOutputStudio();
-              switchTab('single');
+              setSingleMode('single');
+              switchTab('naskah');
             } else if (action === 'retry-one') {
               item.status = 'pending';
               item.error = '';
@@ -5423,13 +5673,13 @@
           els.projectsContainer.innerHTML = `
             <div class="state-box">
               <h2>Belum ada proyek tersimpan</h2>
-              <p>Buat paket video di tab Buat Satuan (atau simpan hasil Mode Batch), lalu klik <strong>Simpan ke Proyek</strong>. Semua data tetap tersimpan di perangkat ini.</p>
+              <p>Buat paket video di Tab 1 (Naskah Siap Syuting), atau simpan hasil Mode Batch, lalu klik <strong>Simpan ke Proyek</strong>. Semua data tetap tersimpan di perangkat ini.</p>
               <div class="state-actions">
-                <button type="button" class="btn btn-primary" id="proj-go-single">Buka Buat Satuan</button>
+                <button type="button" class="btn btn-primary" id="proj-go-single">Buka Tab 1 Naskah</button>
               </div>
             </div>
           `;
-          document.getElementById('proj-go-single').addEventListener('click', () => switchTab('single'));
+          document.getElementById('proj-go-single').addEventListener('click', () => switchTab('naskah'));
           return;
         }
 
@@ -5485,11 +5735,7 @@
             if (!proj) return;
 
             if (action === 'load') {
-              fillSingleFormFromInput(proj.input);
-              state.currentPackage = JSON.parse(JSON.stringify(proj));
-              state.studioStatus = 'ready';
-              renderOutputStudio();
-              switchTab('single');
+              openSavedProject(id);
             } else if (action === 'toggle-status') {
               proj.status = proj.status === 'posted' ? 'draft' : 'posted';
               saveProjectsToStorage();
@@ -5967,7 +6213,7 @@
       }
 
       // Try-On auto-model: kalau user tidak upload foto model, AI yang bikinin modelnya.
-      // Gender model ngikutin kategori di form Buat Satuan (fashion_pria = cowok, fashion_wanita = cewek).
+      // Gender model ngikutin kategori di form Tab 1 (fashion_pria = cowok, fashion_wanita = cewek).
       function tryOnAutoModelGender() {
         const cat = document.querySelector('input[name="category"]:checked')?.value || '';
         if (cat === 'fashion_pria') return 'male adult ';
@@ -6209,15 +6455,8 @@
 
       // Event Bindings
       function bindEvents() {
-        els.desktopTabs.forEach((btn) => btn.addEventListener('click', () => {
-          if (btn.dataset.tab === 'image') { scrollToImageGen(); return; }
-          switchTab(btn.dataset.tab);
-        }));
-        els.mobileTabs.forEach((btn) => btn.addEventListener('click', () => {
-          if (btn.dataset.tab === 'image') { scrollToImageGen(); return; }
-          switchTab(btn.dataset.tab);
-        }));
-        document.getElementById('btn-goto-image-gen').addEventListener('click', scrollToImageGen);
+        els.desktopTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+        els.mobileTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
         // Haptic tiap tap di tombol/pilihan (delegasi satu listener).
         document.addEventListener('click', (e) => {
@@ -6228,9 +6467,35 @@
         document.querySelectorAll('.example-chip').forEach((btn) => btn.addEventListener('click', () => applyExampleProduct(btn.dataset.example)));
 
         document.querySelectorAll('.stepper-step').forEach((btn) => btn.addEventListener('click', () => {
+          const tab = btn.dataset.stepTab || 'naskah';
+          if (state.activeTab !== tab) switchTab(tab);
           const target = document.getElementById(btn.dataset.stepTarget) || els.outputStudio;
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
         }));
+
+        // Toggle Satuan/Batch (Tab 1), strip paket aktif, empty-state Tab 2/3,
+        // dan navigasi tab lewat keyboard.
+        els.btnModeSingle.addEventListener('click', () => setSingleMode('single'));
+        els.btnModeBatch.addEventListener('click', () => setSingleMode('batch'));
+        els.btnToggleProjects.addEventListener('click', () => toggleProjectsDrawer());
+        els.activePkgSelect.addEventListener('change', () => {
+          if (els.activePkgSelect.value) openSavedProject(els.activePkgSelect.value, { goToTab: false });
+        });
+        els.beatContainer.addEventListener('click', (e) => {
+          const t = e.target.closest('button');
+          if (!t) return;
+          if (t.id === 'btn-beat-pick-pkg') toggleProjectsDrawer(true);
+          else if (t.id === 'btn-beat-goto-naskah') { switchTab('naskah'); els.prodInput.focus(); }
+        });
+        els.flowContainer.addEventListener('click', (e) => {
+          const t = e.target.closest('button');
+          if (!t) return;
+          if (t.id === 'btn-flow-pick-pkg') toggleProjectsDrawer(true);
+          else if (t.id === 'btn-flow-goto-naskah') { switchTab('naskah'); els.prodInput.focus(); }
+        });
+        document.getElementById('btn-goto-video').addEventListener('click', () => switchTab('video'));
+        document.querySelector('.desktop-nav').addEventListener('keydown', onTabListKeydown);
+        document.querySelector('.mobile-nav').addEventListener('keydown', onTabListKeydown);
 
         els.themeToggle.addEventListener('click', () => {
           applyTheme(state.theme === 'light' ? 'dark' : 'light');
@@ -6554,6 +6819,9 @@
         renderImageStudio();
         renderBatch();
         renderProjects();
+        // Deep link: #foto / #video / #guide langsung buka tab itu.
+        const initialTab = (location.hash || '').replace('#', '');
+        if (['naskah', 'foto', 'video', 'guide'].includes(initialTab)) switchTab(initialTab);
       }
 
       init();
