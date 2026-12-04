@@ -1669,6 +1669,108 @@
       text-overflow: ellipsis;
     }
 
+    .img-ref-thumbs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 440px) {
+      .img-ref-thumbs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .img-ref-thumb-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .img-ref-thumb-item.is-active {
+      border: 2px solid var(--select-border);
+      background: var(--select-bg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .img-ref-thumb-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 5px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      font-family: inherit;
+    }
+
+    .img-ref-thumb-select img {
+      width: 100%;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: var(--surface-alt);
+    }
+
+    .img-ref-thumb-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+
+    .img-ref-thumb-item.is-active .img-ref-thumb-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .img-ref-thumb-remove {
+      width: 100%;
+      min-height: 44px;
+      padding: 4px 6px;
+      border: 0;
+      border-top: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .img-ref-thumb-remove:hover {
+      color: var(--danger);
+      background: var(--danger-tint);
+    }
+
+    .meta-tag.ai-model {
+      background: var(--purple-tint);
+      color: var(--purple);
+      border-color: var(--purple);
+    }
+
+    .img-viewer-bar .meta-tag.ai-model {
+      background: rgba(183, 166, 245, 0.22);
+      color: #E8E3FC;
+      border-color: rgba(183, 166, 245, 0.6);
+    }
+
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2970,9 +3072,10 @@
           </div>
 
           <div class="field">
-            <label for="img-upload-input" class="fieldset-legend"><span class="step-num">1</span> Unggah Foto Produk <span class="label-hint">(JPG, PNG, WebP)</span></label>
+            <label for="img-upload-input" class="fieldset-legend"><span class="step-num">1</span> Unggah Foto Produk <span class="label-hint">(JPG, PNG, WebP — maks 4 foto, klik thumbnail untuk pilih yang aktif)</span></label>
             <div class="upload-dropzone">
-              <input type="file" id="img-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
+              <input type="file" id="img-upload-input" accept="image/*" multiple class="input" style="padding: 8px 10px;">
+              <div id="img-ref-thumbs" class="img-ref-thumbs" role="group" aria-label="Daftar foto referensi produk" hidden></div>
               <div id="img-upload-preview-card" class="upload-preview-card" hidden>
                 <img id="img-upload-preview-img" class="upload-preview-thumb" src="" alt="Pratinjau foto produk yang diunggah">
                 <div class="upload-meta">
@@ -2988,22 +3091,77 @@
           </div>
 
           <div class="field" id="img-model-upload-field" hidden>
-            <label for="img-model-upload-input">Unggah Foto Model / Orang <span class="label-hint">(opsional, JPG/PNG/WebP — kalau kosong, model dibikinin AI otomatis)</span></label>
-            <div class="upload-dropzone">
-              <input type="file" id="img-model-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
-              <div id="img-model-upload-preview-card" class="upload-preview-card" hidden>
-                <img id="img-model-upload-preview-img" class="upload-preview-thumb" src="" alt="Pratinjau foto model yang diunggah">
-                <div class="upload-meta">
-                  <div id="img-model-upload-filename" class="upload-filename"></div>
-                  <div id="img-model-upload-dims" class="label-hint"></div>
-                  <div>
-                    <button type="button" class="btn btn-ghost btn-sm" id="btn-img-remove-model" style="min-height: 44px; padding: 4px 10px;">Ganti / Hapus Foto</button>
+            <div class="field">
+              <span class="fieldset-legend">Sumber Model Try-On</span>
+              <div class="choice-grid two-col">
+                <div class="choice-option">
+                  <input type="radio" name="tryon-source" id="tryon-source-upload" value="upload" checked>
+                  <label for="tryon-source-upload">Upload Foto Model</label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="tryon-source" id="tryon-source-ai" value="ai">
+                  <label for="tryon-source-ai">Buat Model AI</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" id="img-tryon-upload-panel">
+              <label for="img-model-upload-input">Unggah Foto Model / Orang <span class="label-hint">(JPG, PNG, WebP)</span></label>
+              <div class="upload-dropzone">
+                <input type="file" id="img-model-upload-input" accept="image/*" class="input" style="padding: 8px 10px;">
+                <div id="img-model-upload-preview-card" class="upload-preview-card" hidden>
+                  <img id="img-model-upload-preview-img" class="upload-preview-thumb" src="" alt="Pratinjau foto model yang diunggah">
+                  <div class="upload-meta">
+                    <div id="img-model-upload-filename" class="upload-filename"></div>
+                    <div id="img-model-upload-dims" class="label-hint"></div>
+                    <div>
+                      <button type="button" class="btn btn-ghost btn-sm" id="btn-img-remove-model" style="min-height: 44px; padding: 4px 10px;">Ganti / Hapus Foto</button>
+                    </div>
+                  </div>
+                </div>
+                <span class="field-error" id="err-img-model-upload" hidden></span>
+              </div>
+            </div>
+
+            <div class="field" id="img-tryon-ai-panel" hidden>
+              <div class="field">
+                <span class="fieldset-legend">Gender Model</span>
+                <div class="choice-grid two-col">
+                  <div class="choice-option">
+                    <input type="radio" name="tryon-ai-gender" id="tryon-gender-male" value="male">
+                    <label for="tryon-gender-male">Pria</label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" name="tryon-ai-gender" id="tryon-gender-female" value="female" checked>
+                    <label for="tryon-gender-female">Wanita</label>
                   </div>
                 </div>
               </div>
-              <span class="field-error" id="err-img-model-upload" hidden></span>
+
+              <div class="field">
+                <span class="fieldset-legend">Gaya Model</span>
+                <div class="choice-grid">
+                  <div class="choice-option">
+                    <input type="radio" name="tryon-ai-style" id="tryon-style-casual" value="casual" checked>
+                    <label for="tryon-style-casual">Kasual</label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" name="tryon-ai-style" id="tryon-style-formal" value="formal">
+                    <label for="tryon-style-formal">Formal</label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" name="tryon-ai-style" id="tryon-style-sporty" value="sporty">
+                    <label for="tryon-style-sporty">Sporty</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="safety-banner warn">
+                <div>
+                  Model ini orang sintetis buatan AI, bukan orang nyata. Produk bisa sedikit berubah waktu digambar ulang AI — foto asli tetap yang paling aman buat hero shot.
+                </div>
+              </div>
             </div>
-            <span class="label-hint">Kalau nggak upload foto model, AI bikinin modelnya otomatis (cowok/cewek ngikutin kategori di form Tab 1). Model hasil AI itu orang sintetis, bukan orang nyata.</span>
           </div>
 
           <div class="category-hint">
@@ -3238,6 +3396,7 @@
       <img class="img-viewer-img" id="img-viewer-img" src="" alt="Gambar produk diperbesar">
     </div>
     <div class="img-viewer-bar">
+      <span class="meta-tag ai-model" id="img-viewer-ai-badge" hidden>Model AI</span>
       <button type="button" class="img-viewer-btn" id="img-viewer-zoom-out" aria-label="Perkecil gambar">&minus;</button>
       <button type="button" class="img-viewer-zoom-label" id="img-viewer-zoom-label" aria-label="Reset zoom ke 100 persen">100%</button>
       <button type="button" class="img-viewer-btn" id="img-viewer-zoom-in" aria-label="Perbesar gambar">+</button>
@@ -3361,6 +3520,15 @@
           autoModelPrompt: 'Close-up shot of a realistic {gender}model wearing the exact product from the reference image, framing from chest to waist to show the fit, drape of the fabric, and stitching details. The reference image shows ONLY the product; generate the model entirely with AI. Soft natural lighting, shallow depth of field, realistic fashion detail photography.',
           suffix: ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.',
           videoPrompt: 'The camera slowly pans down across the model wearing {product}, showing the fit and fabric texture in close-up, gentle handheld movement, 9:16 vertical video, no text, no captions, no watermarks.'
+        },
+        {
+          id: 'headless_torso',
+          label: 'Setengah Badan Tanpa Kepala',
+          sub: 'Leher ke bawah, kepala di luar frame',
+          prompt: 'Dress the person in the FIRST reference image wearing the exact product from the SECOND reference image, neck-down framing, head cropped out of frame, focus on the torso and outfit. Keep the person\'s body shape and skin tone the same, only the outfit becomes the product, matching its true color, shape, fabric, and details. Clean neutral background, soft natural lighting, realistic e-commerce fashion photography.',
+          autoModelPrompt: 'Show a realistic {gender}model wearing the exact product from the reference image, neck-down framing, head cropped out of frame, focus on the outfit/torso. Clean neutral background, soft natural lighting, realistic e-commerce fashion photography. The reference image shows ONLY the product; generate the model entirely with AI.',
+          suffix: ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.',
+          videoPrompt: 'The camera slowly tilts down across the torso and outfit wearing {product} from neck to waist, head out of frame, showing the fit and fabric drape, 9:16 vertical video, smooth slow motion, no text, no captions, no watermarks.'
         }
       ];
 
@@ -3778,15 +3946,21 @@
         savedProjects: [],
         lastFocusedBeforeDialog: null,
         imageGen: {
-          refFile: null, // { name, mimeType, base64, dataUrl, width, height }
+          refFiles: [], // [{ id, name, mimeType, base64, dataUrl, width, height, size }]
+          activeRefId: null,
+          refFile: null, // referensi aktif (sinkron dengan refFiles)
           modelFile: null, // foto model untuk mode try-on, bentuk sama seperti refFile
           mode: 'product', // product | tryon
+          tryOnSource: 'upload', // upload | ai
+          tryOnAiGender: 'female', // male | female
+          tryOnAiGenderTouched: false,
+          tryOnAiStyle: 'casual', // casual | formal | sporty
           selectedPresetId: 'studio_putih',
           customStyle: '',
           status: 'empty', // empty | loading | error | ready
           error: null,
           progress: null, // { done, total } saat loading
-          results: [] // { id, presetId, presetLabel, aspectRatio, mimeType, dataUrl, createdAt, mode, videoPrompt? }
+          results: [] // { id, presetId, presetLabel, aspectRatio, mimeType, dataUrl, createdAt, mode, isAiModel?, videoPrompt? }
         },
         beatImages: { pkgId: null, items: {}, generatingAll: false, progress: null }, // gambar per adegan: items[beatIdx] = { variations: [{id,dataUrl,mimeType,createdAt}], activeId, status, error }
         standaloneFlow: { // Prompt dari Gambar (Tab 3 mandiri): items = { key, source: 'tab2'|'upload', resultId, name, sub, mimeType, base64, dataUrl, motion }
@@ -3891,12 +4065,15 @@
 
         // Product Image Generator (Feature B)
         imgUploadInput: document.getElementById('img-upload-input'),
+        imgRefThumbs: document.getElementById('img-ref-thumbs'),
         imgUploadPreviewCard: document.getElementById('img-upload-preview-card'),
         imgUploadPreviewImg: document.getElementById('img-upload-preview-img'),
         imgUploadFilename: document.getElementById('img-upload-filename'),
         imgUploadDims: document.getElementById('img-upload-dims'),
         btnImgRemoveRef: document.getElementById('btn-img-remove-ref'),
         imgModelUploadField: document.getElementById('img-model-upload-field'),
+        imgTryonUploadPanel: document.getElementById('img-tryon-upload-panel'),
+        imgTryonAiPanel: document.getElementById('img-tryon-ai-panel'),
         imgModelUploadInput: document.getElementById('img-model-upload-input'),
         imgModelUploadPreviewCard: document.getElementById('img-model-upload-preview-card'),
         imgModelUploadPreviewImg: document.getElementById('img-model-upload-preview-img'),
@@ -3919,6 +4096,7 @@
         imgViewer: document.getElementById('img-viewer'),
         imgViewerStage: document.getElementById('img-viewer-stage'),
         imgViewerImg: document.getElementById('img-viewer-img'),
+        imgViewerAiBadge: document.getElementById('img-viewer-ai-badge'),
         imgViewerZoomOut: document.getElementById('img-viewer-zoom-out'),
         imgViewerZoomIn: document.getElementById('img-viewer-zoom-in'),
         imgViewerZoomLabel: document.getElementById('img-viewer-zoom-label'),
@@ -4842,7 +5020,8 @@
                 base64: finalDataUrl.split(',')[1] || '',
                 dataUrl: finalDataUrl,
                 width: img.naturalWidth,
-                height: img.naturalHeight
+                height: img.naturalHeight,
+                size: file.size
               });
             };
             img.onerror = () => reject(new Error('Gagal membaca gambar. Coba file JPG atau PNG lain.'));
@@ -4881,7 +5060,7 @@
           ? `<p class="flow-note" style="margin-top:0;">Belum ada gambar dari Foto Studio di sesi ini. Generate dulu di Tab 2, atau upload gambar sendiri di bawah.</p>`
           : `<div class="sf-pick-grid" role="group" aria-label="Pilih gambar dari Foto Studio">${tab2Results.map((r) => {
               const checked = sf.items.some((it) => it.source === 'tab2' && it.resultId === r.id);
-              return `<label class="sf-pick"><input type="checkbox" data-sf-pick="${escapeHtml(r.id)}" ${checked ? 'checked' : ''} aria-label="Pakai gambar ${escapeHtml(r.presetLabel)}"><img src="${r.dataUrl}" alt="Gambar produk gaya ${escapeHtml(r.presetLabel)}"><span class="sf-pick-label">${escapeHtml(r.presetLabel)}</span><span class="sf-pick-sub">${escapeHtml(r.aspectRatio)}</span></label>`;
+              return `<label class="sf-pick"><input type="checkbox" data-sf-pick="${escapeHtml(r.id)}" ${checked ? 'checked' : ''} aria-label="Pakai gambar ${escapeHtml(r.presetLabel)}"><img src="${r.dataUrl}" alt="Gambar produk gaya ${escapeHtml(r.presetLabel)}"><span class="sf-pick-label">${escapeHtml(r.presetLabel)}</span>${r.isAiModel ? '<span class="meta-tag ai-model">Model AI</span>' : ''}<span class="sf-pick-sub">${escapeHtml(r.aspectRatio)}</span></label>`;
             }).join('')}</div>`;
 
         const itemsHtml = sf.items.length === 0
@@ -4892,7 +5071,7 @@
                   <img src="${it.dataUrl}" alt="Gambar ${idx + 1}: ${escapeHtml(it.name)}">
                   <div style="flex:1; min-width:0;">
                     <div class="sf-item-name">Gambar ${idx + 1} — ${escapeHtml(it.name)}</div>
-                    <div class="sf-item-sub">${it.source === 'tab2' ? 'Dari Foto Studio' : 'Upload sendiri'} • 1 klip (4–8 detik)</div>
+                    <div class="sf-item-sub">${it.source === 'tab2' ? 'Dari Foto Studio' : 'Upload sendiri'}${it.isAiModel ? ' • Model AI' : ''} • 1 klip (4–8 detik)</div>
                   </div>
                   <button type="button" class="btn btn-ghost btn-sm" data-sf-remove="${escapeHtml(it.key)}" aria-label="Hapus Gambar ${idx + 1}">Hapus</button>
                 </div>
@@ -4988,7 +5167,7 @@
               }
               const r = state.imageGen.results.find((x) => x.id === resultId);
               if (!r) { box.checked = false; return; }
-              sf.items.push({ key: `tab2-${r.id}`, source: 'tab2', resultId: r.id, name: r.presetLabel, sub: r.aspectRatio, mimeType: r.mimeType, base64: (r.dataUrl.split(',')[1] || ''), dataUrl: r.dataUrl, motion: '' });
+              sf.items.push({ key: `tab2-${r.id}`, source: 'tab2', resultId: r.id, name: r.presetLabel, sub: r.aspectRatio, isAiModel: !!r.isAiModel, mimeType: r.mimeType, base64: (r.dataUrl.split(',')[1] || ''), dataUrl: r.dataUrl, motion: '' });
             } else {
               sf.items = sf.items.filter((it) => !(it.source === 'tab2' && it.resultId === resultId));
             }
@@ -5231,6 +5410,7 @@
         const meta = CATEGORY_META[selected];
         if (!meta) return;
         els.categoryHint.innerHTML = `<strong>Pola ${escapeHtml(meta.label)}:</strong> ${escapeHtml(meta.hint)}`;
+        if (typeof syncTryOnAiGenderFromCategory === 'function') syncTryOnAiGenderFromCategory();
       }
 
       function clearSingleErrors() {
@@ -6415,6 +6595,7 @@
         imageViewer = { id, scale: 1, tx: 0, ty: 0 };
         els.imgViewerImg.src = target.dataUrl;
         els.imgViewerImg.alt = `Gambar produk gaya ${target.presetLabel}`;
+        if (els.imgViewerAiBadge) els.imgViewerAiBadge.hidden = !target.isAiModel;
         els.imgViewer.hidden = false;
         document.body.style.overflow = 'hidden';
         applyViewerTransform();
@@ -6491,6 +6672,7 @@
                 <div class="image-result-body">
                   <div class="output-meta-row">
                     <span class="meta-tag">${escapeHtml(item.presetLabel)}</span>
+                    ${item.isAiModel ? '<span class="meta-tag ai-model">Model AI</span>' : ''}
                     <span class="meta-tag mono">${escapeHtml(item.aspectRatio)}</span>
                     <span class="meta-tag mono">${escapeHtml(item.mimeType.replace('image/', '').toUpperCase())}</span>
                   </div>
@@ -6538,80 +6720,141 @@
         renderStandaloneFlow();
       }
 
-      function clearImageUploadRef() {
-        state.imageGen.refFile = null;
-        if (els.imgUploadInput) els.imgUploadInput.value = '';
-        if (els.imgUploadPreviewCard) els.imgUploadPreviewCard.hidden = true;
-        if (els.imgUploadPreviewImg) els.imgUploadPreviewImg.src = '';
-        if (els.errImgUpload) {
-          els.errImgUpload.textContent = '';
-          els.errImgUpload.hidden = true;
+      function syncActiveImageRef() {
+        const list = state.imageGen.refFiles;
+        if (!list.length) {
+          state.imageGen.activeRefId = null;
+          state.imageGen.refFile = null;
+          return;
+        }
+        let active = list.find((f) => f.id === state.imageGen.activeRefId);
+        if (!active) {
+          active = list[0];
+          state.imageGen.activeRefId = active.id;
+        }
+        state.imageGen.refFile = active;
+      }
+
+      function renderImageRefUpload() {
+        syncActiveImageRef();
+        const { refFiles, activeRefId, refFile } = state.imageGen;
+        if (els.imgRefThumbs) {
+          if (refFiles.length === 0) {
+            els.imgRefThumbs.innerHTML = '';
+            els.imgRefThumbs.hidden = true;
+          } else {
+            els.imgRefThumbs.hidden = false;
+            els.imgRefThumbs.innerHTML = refFiles.map((item, idx) => {
+              const isActive = item.id === activeRefId;
+              return `
+                <div class="img-ref-thumb-item${isActive ? ' is-active' : ''}">
+                  <button type="button" class="img-ref-thumb-select" data-ref-select="${escapeHtml(item.id)}" aria-pressed="${isActive}" title="${escapeHtml(item.name)}">
+                    <img src="${item.dataUrl}" alt="Foto produk ${idx + 1}: ${escapeHtml(item.name)}">
+                    <span class="img-ref-thumb-badge">${isActive ? '&#10003; Aktif' : `Foto ${idx + 1}`}</span>
+                  </button>
+                  <button type="button" class="img-ref-thumb-remove" data-ref-remove="${escapeHtml(item.id)}" aria-label="Hapus foto ${escapeHtml(item.name)}">Hapus</button>
+                </div>
+              `;
+            }).join('');
+            els.imgRefThumbs.querySelectorAll('[data-ref-select]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                state.imageGen.activeRefId = btn.dataset.refSelect;
+                renderImageRefUpload();
+              });
+            });
+            els.imgRefThumbs.querySelectorAll('[data-ref-remove]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                removeImageUploadRef(btn.dataset.refRemove);
+                showToast('Foto referensi dihapus');
+              });
+            });
+          }
+        }
+        if (!refFile) {
+          if (els.imgUploadPreviewCard) els.imgUploadPreviewCard.hidden = true;
+          if (els.imgUploadPreviewImg) els.imgUploadPreviewImg.src = '';
+          if (els.imgUploadFilename) els.imgUploadFilename.textContent = '';
+          if (els.imgUploadDims) els.imgUploadDims.textContent = '';
+        } else {
+          if (els.imgUploadPreviewImg) els.imgUploadPreviewImg.src = refFile.dataUrl;
+          if (els.imgUploadFilename) els.imgUploadFilename.textContent = refFile.name;
+          if (els.imgUploadDims) {
+            const kbText = refFile.size ? ` (${Math.max(1, Math.round(refFile.size / 1024))} KB)` : '';
+            els.imgUploadDims.textContent = `${refFile.width} x ${refFile.height} px${kbText}`;
+          }
+          if (els.imgUploadPreviewCard) els.imgUploadPreviewCard.hidden = false;
         }
       }
 
-      function handleImageFileChange(file) {
+      function removeImageUploadRef(id) {
+        const list = state.imageGen.refFiles;
+        const targetId = id || state.imageGen.activeRefId;
+        const idx = list.findIndex((f) => f.id === targetId);
+        if (idx === -1) {
+          clearImageUploadRef();
+          return;
+        }
+        const wasActive = list[idx].id === state.imageGen.activeRefId;
+        list.splice(idx, 1);
+        if (list.length === 0) {
+          clearImageUploadRef();
+          return;
+        }
+        if (wasActive) {
+          const nextIdx = Math.min(idx, list.length - 1);
+          state.imageGen.activeRefId = list[nextIdx].id;
+        }
+        renderImageRefUpload();
+      }
+
+      function clearImageUploadRef() {
+        state.imageGen.refFiles = [];
+        state.imageGen.activeRefId = null;
+        state.imageGen.refFile = null;
+        if (els.imgUploadInput) els.imgUploadInput.value = '';
         if (els.errImgUpload) {
           els.errImgUpload.textContent = '';
           els.errImgUpload.hidden = true;
         }
+        renderImageRefUpload();
+      }
+
+      async function handleImageFilesChange(fileList) {
+        if (els.errImgUpload) {
+          els.errImgUpload.textContent = '';
+          els.errImgUpload.hidden = true;
+        }
+        const files = Array.from(fileList || []);
+        if (els.imgUploadInput) els.imgUploadInput.value = '';
+        if (!files.length) return;
+        const room = Math.max(0, 4 - state.imageGen.refFiles.length);
+        const take = files.slice(0, room);
+        if (files.length > room) {
+          showToast(`Maksimal 4 foto — ${files.length - room} file dilewati.`);
+        }
+        let firstAddedId = null;
+        for (const file of take) {
+          try {
+            const ref = await fileToImageRef(file);
+            const id = 'ref-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+            state.imageGen.refFiles.push({ id, ...ref });
+            if (!firstAddedId) firstAddedId = id;
+          } catch (err) {
+            setFieldError('err-img-upload', err.message || 'Gagal membaca gambar.');
+          }
+        }
+        if (firstAddedId && !state.imageGen.activeRefId) {
+          state.imageGen.activeRefId = firstAddedId;
+        }
+        renderImageRefUpload();
+      }
+
+      function handleImageFileChange(file) {
         if (!file) {
           clearImageUploadRef();
           return;
         }
-        if (!file.type || !file.type.startsWith('image/')) {
-          setFieldError('err-img-upload', 'File harus berupa gambar (JPG, PNG, atau WebP).');
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = () => {
-          const rawDataUrl = String(reader.result || '');
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 1536;
-            let finalDataUrl = rawDataUrl;
-            let finalMime = file.type;
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(finalMime)) {
-              finalMime = 'image/jpeg';
-            }
-
-            if (img.naturalWidth > maxDim || img.naturalHeight > maxDim || file.size > 3 * 1024 * 1024 || finalMime !== file.type) {
-              const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-              const w = Math.max(1, Math.round(img.naturalWidth * scale));
-              const h = Math.max(1, Math.round(img.naturalHeight * scale));
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              finalMime = file.type === 'image/png' && file.size <= 3 * 1024 * 1024 ? 'image/png' : 'image/jpeg';
-              finalDataUrl = canvas.toDataURL(finalMime, 0.9);
-            }
-
-            const base64 = finalDataUrl.split(',')[1] || '';
-            state.imageGen.refFile = {
-              name: file.name,
-              mimeType: finalMime,
-              base64,
-              dataUrl: finalDataUrl,
-              width: img.naturalWidth,
-              height: img.naturalHeight
-            };
-
-            els.imgUploadPreviewImg.src = finalDataUrl;
-            els.imgUploadFilename.textContent = file.name;
-            els.imgUploadDims.textContent = `${img.naturalWidth} x ${img.naturalHeight} px (${Math.max(1, Math.round(file.size / 1024))} KB)`;
-            els.imgUploadPreviewCard.hidden = false;
-          };
-          img.onerror = () => {
-            setFieldError('err-img-upload', 'Gagal membaca gambar. Coba file JPG atau PNG lain.');
-          };
-          img.src = rawDataUrl;
-        };
-        reader.onerror = () => {
-          setFieldError('err-img-upload', 'Gagal memuat file dari perangkat.');
-        };
-        reader.readAsDataURL(file);
+        return handleImageFilesChange([file]);
       }
 
       function clearModelUpload() {
@@ -6625,7 +6868,7 @@
         }
       }
 
-      function handleModelFileChange(file) {
+      async function handleModelFileChange(file) {
         if (els.errImgModelUpload) {
           els.errImgModelUpload.textContent = '';
           els.errImgModelUpload.hidden = true;
@@ -6634,60 +6877,16 @@
           clearModelUpload();
           return;
         }
-        if (!file.type || !file.type.startsWith('image/')) {
-          setFieldError('err-img-model-upload', 'File harus berupa gambar (JPG, PNG, atau WebP).');
-          return;
+        try {
+          const ref = await fileToImageRef(file);
+          state.imageGen.modelFile = ref;
+          els.imgModelUploadPreviewImg.src = ref.dataUrl;
+          els.imgModelUploadFilename.textContent = ref.name;
+          els.imgModelUploadDims.textContent = `${ref.width} x ${ref.height} px (${Math.max(1, Math.round((ref.size || 0) / 1024))} KB)`;
+          els.imgModelUploadPreviewCard.hidden = false;
+        } catch (err) {
+          setFieldError('err-img-model-upload', err.message || 'Gagal membaca gambar.');
         }
-
-        const reader = new FileReader();
-        reader.onload = () => {
-          const rawDataUrl = String(reader.result || '');
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 1536;
-            let finalDataUrl = rawDataUrl;
-            let finalMime = file.type;
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(finalMime)) {
-              finalMime = 'image/jpeg';
-            }
-
-            if (img.naturalWidth > maxDim || img.naturalHeight > maxDim || file.size > 3 * 1024 * 1024 || finalMime !== file.type) {
-              const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-              const w = Math.max(1, Math.round(img.naturalWidth * scale));
-              const h = Math.max(1, Math.round(img.naturalHeight * scale));
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              finalMime = file.type === 'image/png' && file.size <= 3 * 1024 * 1024 ? 'image/png' : 'image/jpeg';
-              finalDataUrl = canvas.toDataURL(finalMime, 0.9);
-            }
-
-            const base64 = finalDataUrl.split(',')[1] || '';
-            state.imageGen.modelFile = {
-              name: file.name,
-              mimeType: finalMime,
-              base64,
-              dataUrl: finalDataUrl,
-              width: img.naturalWidth,
-              height: img.naturalHeight
-            };
-
-            els.imgModelUploadPreviewImg.src = finalDataUrl;
-            els.imgModelUploadFilename.textContent = file.name;
-            els.imgModelUploadDims.textContent = `${img.naturalWidth} x ${img.naturalHeight} px (${Math.max(1, Math.round(file.size / 1024))} KB)`;
-            els.imgModelUploadPreviewCard.hidden = false;
-          };
-          img.onerror = () => {
-            setFieldError('err-img-model-upload', 'Gagal membaca gambar. Coba file JPG atau PNG lain.');
-          };
-          img.src = rawDataUrl;
-        };
-        reader.onerror = () => {
-          setFieldError('err-img-model-upload', 'Gagal memuat file dari perangkat.');
-        };
-        reader.readAsDataURL(file);
       }
 
       async function callGeminiImageForPreset(refFiles, preset, aspectRatio, productNote, apiKey) {
@@ -6792,20 +6991,60 @@
         return (preset.videoPrompt || '').replaceAll('{product}', product);
       }
 
-      // Try-On auto-model: kalau user tidak upload foto model, AI yang bikinin modelnya.
-      // Gender model ngikutin kategori di form Tab 1 (fashion_pria = cowok, fashion_wanita = cewek).
+      const TRYON_AI_STYLE_PROMPTS = {
+        casual: 'casual everyday style',
+        formal: 'formal elegant style',
+        sporty: 'sporty athletic style'
+      };
+
+      function setTryOnSource(source) {
+        state.imageGen.tryOnSource = source === 'ai' ? 'ai' : 'upload';
+        if (els.imgTryonUploadPanel) els.imgTryonUploadPanel.hidden = state.imageGen.tryOnSource !== 'upload';
+        if (els.imgTryonAiPanel) els.imgTryonAiPanel.hidden = state.imageGen.tryOnSource !== 'ai';
+        if (state.imageGen.tryOnSource === 'ai' && els.errImgModelUpload) {
+          els.errImgModelUpload.textContent = '';
+          els.errImgModelUpload.hidden = true;
+        }
+      }
+
+      // Try-On auto-model: kalau user pilih mode Buat Model AI, default gender ngikutin kategori Tab 1
+      // (fashion_pria = Pria, fashion_wanita/lainnya = Wanita), tapi pilihan eksplisit user selalu menang.
       function tryOnAutoModelGender() {
         const cat = document.querySelector('input[name="category"]:checked')?.value || '';
         if (cat === 'fashion_pria') return 'male adult ';
         if (cat === 'fashion_wanita') return 'female adult ';
-        return 'adult ';
+        return 'female adult ';
+      }
+
+      function syncTryOnAiGenderFromCategory() {
+        if (state.imageGen.tryOnAiGenderTouched) return;
+        const cat = document.querySelector('input[name="category"]:checked')?.value || '';
+        const gender = cat === 'fashion_pria' ? 'male' : 'female';
+        state.imageGen.tryOnAiGender = gender;
+        const radio = document.querySelector(`input[name="tryon-ai-gender"][value="${gender}"]`);
+        if (radio) radio.checked = true;
+      }
+
+      function resolvedTryOnAiGenderText() {
+        const g = state.imageGen.tryOnAiGender;
+        if (g === 'male') return 'male adult ';
+        if (g === 'female') return 'female adult ';
+        return tryOnAutoModelGender();
+      }
+
+      function resolvedTryOnAiStyleText() {
+        return TRYON_AI_STYLE_PROMPTS[state.imageGen.tryOnAiStyle] || TRYON_AI_STYLE_PROMPTS.casual;
       }
 
       function effectiveTryOnPreset(preset, hasModelFile) {
         if (hasModelFile || !preset.autoModelPrompt) return preset;
+        const genderText = resolvedTryOnAiGenderText();
+        const styleText = resolvedTryOnAiStyleText();
         return {
           ...preset,
-          prompt: preset.autoModelPrompt.replaceAll('{gender}', tryOnAutoModelGender()),
+          prompt: preset.autoModelPrompt
+            .replaceAll('{gender}model', `${genderText}model in ${styleText}`)
+            .replaceAll('{gender}', genderText),
           suffix: (preset.suffix || '').replace('second reference photo', 'reference photo')
         };
       }
@@ -6821,10 +7060,17 @@
         // jalan tanpa kunci tempelan. Kalau API menolak, catch di bawah yang
         // akan membuka modal kunci.
         const isTryOn = state.imageGen.mode === 'tryon';
-        // Foto model OPSIONAL: kalau tidak di-upload, AI bikinin modelnya otomatis (autoModelPrompt).
+        const isUploadModel = isTryOn && state.imageGen.tryOnSource !== 'ai';
+        const isAiModel = isTryOn && state.imageGen.tryOnSource === 'ai';
+        if (isUploadModel && !state.imageGen.modelFile) {
+          const msg = 'Unggah foto model dulu untuk mode ini, atau pilih Buat Model AI.';
+          setFieldError('err-img-model-upload', msg);
+          showToast(msg);
+          return;
+        }
         const presets = activeImagePresets();
         let preset = presets.find((p) => p.id === state.imageGen.selectedPresetId) || presets[0];
-        let effectivePreset = isTryOn ? effectiveTryOnPreset(preset, !!state.imageGen.modelFile) : preset;
+        let effectivePreset = isTryOn ? effectiveTryOnPreset(preset, isUploadModel) : preset;
         let customVideoPrompt = '';
         if (state.imageGen.selectedPresetId === 'custom') {
           const customText = (els.imgCustomStyle ? els.imgCustomStyle.value.trim() : '') || (state.imageGen.customStyle || '').trim();
@@ -6836,15 +7082,15 @@
           }
           state.imageGen.customStyle = customText;
           if (isTryOn) {
-            const hasModel = !!state.imageGen.modelFile;
-            const gender = tryOnAutoModelGender();
+            const gender = resolvedTryOnAiGenderText();
+            const styleText = resolvedTryOnAiStyleText();
             effectivePreset = {
               id: 'custom',
               label: 'Gaya Custom',
-              prompt: hasModel
+              prompt: isUploadModel
                 ? `Dress the person in the FIRST reference image wearing the exact product from the SECOND reference image, in the following custom style: ${customText}`
-                : `Show a realistic ${gender}model wearing the exact product from the reference image, in the following custom style: ${customText}`,
-              suffix: hasModel
+                : `Show a realistic ${gender}model in ${styleText} wearing the exact product from the reference image, in the following custom style: ${customText}`,
+              suffix: isUploadModel
                 ? ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.'
                 : ' Keep the product\'s exact color, shape, fabric, and details faithful to the reference photo. No extra text overlays, no watermarks.'
             };
@@ -6876,7 +7122,7 @@
         try {
           for (let i = 0; i < count; i++) {
             const generated = await callGeminiImageForPreset(
-              isTryOn ? (state.imageGen.modelFile ? [state.imageGen.modelFile, state.imageGen.refFile] : [state.imageGen.refFile]) : [state.imageGen.refFile],
+              isUploadModel ? [state.imageGen.modelFile, state.imageGen.refFile] : [state.imageGen.refFile],
               effectivePreset,
               aspectRatio,
               productNote,
@@ -6891,6 +7137,7 @@
               dataUrl: generated.dataUrl,
               createdAt: new Date().toISOString(),
               mode: state.imageGen.mode,
+              isAiModel,
               videoPrompt: isTryOn ? (customVideoPrompt || buildTryOnVideoPrompt(preset, productNote)) : ''
             });
             made++;
@@ -6921,14 +7168,14 @@
       // Flow adegan itu, jadi gambarnya align dengan naskah. Tiap adegan bisa punya sampai
       // 4 variasi; yang aktif dipakai buat prompt video + unduhan.
       function beatImageRefFiles() {
-        const isTryOn = state.imageGen.mode === 'tryon' && state.imageGen.modelFile;
+        const isTryOn = state.imageGen.mode === 'tryon' && state.imageGen.tryOnSource !== 'ai' && state.imageGen.modelFile;
         return isTryOn ? [state.imageGen.modelFile, state.imageGen.refFile] : [state.imageGen.refFile];
       }
 
       function buildBeatImagePreset(pkg, beatIdx) {
         const beat = pkg.scriptBeats[beatIdx] || {};
         const flow = (pkg.flowPrompts || [])[beatIdx];
-        const isTryOn = state.imageGen.mode === 'tryon' && state.imageGen.modelFile;
+        const isTryOn = state.imageGen.mode === 'tryon' && state.imageGen.tryOnSource !== 'ai' && state.imageGen.modelFile;
         // Mode try-on (dengan atau tanpa foto model): prompt videonya juga tentang model yang memakai produk.
         const modeIsTryOn = state.imageGen.mode === 'tryon';
         const tryOnPreset = modeIsTryOn ? (TRYON_PRESETS.find((p) => p.id === state.imageGen.selectedPresetId) || TRYON_PRESETS[0]) : null;
@@ -7309,11 +7556,25 @@
         // Product Image Generator (Feature B)
         if (els.imgUploadInput) {
           els.imgUploadInput.addEventListener('change', (e) => {
-            handleImageFileChange(e.target.files?.[0] || null);
+            handleImageFilesChange(e.target.files);
           });
         }
         document.querySelectorAll('input[name="img-mode"]').forEach((radio) => {
           radio.addEventListener('change', () => setImageMode(radio.value));
+        });
+        document.querySelectorAll('input[name="tryon-source"]').forEach((radio) => {
+          radio.addEventListener('change', () => setTryOnSource(radio.value));
+        });
+        document.querySelectorAll('input[name="tryon-ai-gender"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            state.imageGen.tryOnAiGender = radio.value;
+            state.imageGen.tryOnAiGenderTouched = true;
+          });
+        });
+        document.querySelectorAll('input[name="tryon-ai-style"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            state.imageGen.tryOnAiStyle = radio.value;
+          });
         });
         if (els.imgModelUploadInput) {
           els.imgModelUploadInput.addEventListener('change', (e) => {
@@ -7328,7 +7589,7 @@
         }
         if (els.btnImgRemoveRef) {
           els.btnImgRemoveRef.addEventListener('click', () => {
-            clearImageUploadRef();
+            removeImageUploadRef(state.imageGen.activeRefId);
             showToast('Foto referensi dihapus');
           });
         }
