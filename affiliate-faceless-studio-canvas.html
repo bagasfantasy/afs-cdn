@@ -1696,6 +1696,38 @@
       transition: border-color 150ms ease, background-color 150ms ease;
     }
 
+    .sf-pick-select {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .sf-pick-dl {
+      margin-top: auto;
+      width: 100%;
+      min-height: 30px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      line-height: 1.2;
+    }
+
+    .sf-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sf-item-dl {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      line-height: 1.2;
+    }
+
     .sf-pick:has(input:checked) {
       border-color: var(--select-border);
       background: var(--select-bg);
@@ -2452,6 +2484,69 @@
       background: var(--bg);
       border: 1px solid var(--border);
       font-size: 0.9rem;
+    }
+
+    .guide-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .guide-feature-item {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .guide-feature-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .guide-feature-item p {
+      margin: 0 0 8px;
+    }
+
+    .guide-feature-item p:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-feature-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 769px) {
+      .guide-feature-row {
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+      }
+    }
+
+    .guide-thumb-wrap {
+      margin: 0;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .guide-thumb-img {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .guide-thumb-cap {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
     /* Dialog / Modal */
@@ -3593,6 +3688,12 @@
             <label class="cover-check-row"><input type="checkbox" id="cover-show-price" checked> Tampilkan harga di cover</label>
           </div>
 
+          <div class="field" id="cover-original-price-field">
+            <label for="cover-original-price">Harga asli (sebelum diskon) <span class="label-hint">(opsional &mdash; wajib untuk gaya Harga Coret Diskon)</span></label>
+            <input type="text" id="cover-original-price" class="input" maxlength="30" placeholder="Contoh: Rp129.000" autocomplete="off">
+            <span class="field-error" id="err-cover-original-price" hidden></span>
+          </div>
+
           <div class="field">
             <span class="fieldset-legend"><span class="step-num">1</span> Pilih Gaya Cover</span>
             <div class="preset-grid" id="cover-style-grid" role="group" aria-label="Gaya cover"></div>
@@ -3656,50 +3757,107 @@
     <section id="panel-guide" class="panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
       <div class="page-head">
         <div>
-          <h1>Panduan Singkat (Baca di Bawah 5 Menit) &amp; Contoh Lengkap</h1>
-          <p class="page-sub">Cara pakai dari nol, plus satu contoh lengkap dari link produk sampai naskah siap rekam.</p>
+          <h1>Panduan &amp; Contoh</h1>
+          <p class="page-sub">Cara pakai tiap fitur dari nol sampai siap posting, plus satu contoh lengkap.</p>
         </div>
       </div>
 
       <div class="guide-layout">
         <article class="guide-block">
-          <h2>Alur Kerja 5 Menit untuk 3 sampai 5 Video per Hari</h2>
+          <h2>Alur Kerja 5 Menit</h2>
           <ol class="step-list">
-            <li>Isi link atau nama produk dan harga. Deskripsi boleh dikosongkan, AI yang mikirin keunggulannya.</li>
-            <li>Pilih kategori, gaya video, format, dan gaya bahasa.</li>
-            <li>Generate, pilih hook yang paling kena, lalu salin naskah dan VO.</li>
-            <li>Rekam pakai HP mengikuti kolom Visual, lalu upload dengan caption yang sudah dibuat.</li>
-            <li>Stok menipis? Pakai Mode Batch, sampai 10 produk sekaligus.</li>
+            <li>Isi link atau nama produk dan harga di Tab 1, lalu pilih kategori, gaya video, format, dan gaya bahasa.</li>
+            <li>Klik Buat Paket Video, pilih hook yang paling kena, lalu salin naskah atau buat suaranya di Narator AI.</li>
+            <li>Buka Tab 2 Foto Studio kalau butuh foto produk baru atau foto model Try-On.</li>
+            <li>Buat prompt klip video di Tab 3 Prompt Video (atau tiru gerakan video referensi di Tab 4 Motion Control), lalu rangkai di CapCut.</li>
+            <li>Buat cover dan cek jadwal di Tab 5 Cover, atau pakai Mode Batch untuk mengolah sampai 10 produk sekaligus.</li>
           </ol>
-          <p style="margin:10px 0 0;">Naskah, VO, gambar, sampai prompt videonya sudah disiapin. Kamu tinggal rekam, generate klipnya, lalu rangkai di CapCut.</p>
+        </article>
+
+        <article class="guide-block">
+          <h2>Panduan Lengkap Tiap Fitur</h2>
+          <div class="guide-feature-list">
+
+            <div class="guide-feature-item guide-feature-row">
+              <div>
+                <h3>1. Tab 1 — Naskah/Copywriting &amp; Narator AI</h3>
+                <p>Tempel link Shopee/TikTok Shop atau ketik nama produk dan harga, lalu pilih kategori, gaya video, format (15 detik, 30–60 detik, LIVE, atau Carousel), dan gaya bahasa. Deskripsi boleh dikosongkan agar AI merangkum sendiri, lalu klik <strong>Buat Paket Video</strong> untuk dapat 3 hook, naskah, teks layar, dan caption.</p>
+                <p><strong>Narator AI:</strong> Di bawah hasil naskah, pilih suara lalu klik <strong>Buat Suara</strong> untuk bikin audio VO tanpa rekam sendiri. Kalau durasi audio lewat target, klik <strong>Baca lebih cepat</strong> atau <strong>Perpendek teks VO</strong>, lalu unduh audionya.</p>
+              </div>
+              <figure class="guide-thumb-wrap">
+                <img class="guide-thumb-img" src="data:image/jpeg;base64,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" width="320" height="198" alt="Tampilan Tab 1 Naskah/Copywriting saat mengisi produk dan hasil paket demo">
+                <figcaption class="guide-thumb-cap">Isi produk di kiri, hasil hook &amp; naskah langsung muncul di kanan.</figcaption>
+              </figure>
+            </div>
+
+            <div class="guide-feature-item guide-feature-row">
+              <div>
+                <h3>2. Tab 2 — Foto Studio &amp; Try-On (Buat Model AI)</h3>
+                <p>Unggah 1–4 foto produk, pilih preset suasana (seperti studio putih atau meja kayu) atau tulis gaya sendiri, lalu atur rasio dan jumlah gambar untuk bahan B-roll.</p>
+                <p><strong>Try-On (Model Pakai Produk):</strong> Pindahkan mode gambar ke Try-On untuk menampilkan produk dipakai model. Kamu bisa unggah foto model sendiri atau pilih <strong>Buat Model AI</strong> lalu atur gender, wajah, dan gaya pakaiannya.</p>
+              </div>
+              <figure class="guide-thumb-wrap">
+                <img class="guide-thumb-img" src="data:image/jpeg;base64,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" width="320" height="198" alt="Tampilan Tab 2 Foto Studio dengan foto referensi dan hasil gambar produk">
+                <figcaption class="guide-thumb-cap">Unggah foto produk, pilih mode Foto Produk atau Try-On, lalu generate variasi gambar.</figcaption>
+              </figure>
+            </div>
+
+            <div class="guide-feature-item guide-feature-row">
+              <div>
+                <h3>3. Tab 3 — Prompt Video</h3>
+                <p>Pilih gambar hasil Foto Studio atau unggah gambar sendiri, tulis gerakan singkat per gambar (atau kosongkan agar AI pilih gerakan paling natural), lalu klik <strong>Buat Prompt Video</strong> untuk disalin ke Google Flow. Kalau sudah punya paket aktif dari Tab 1, prompt tiap adegan naskah juga langsung tersedia di sini.</p>
+              </div>
+              <figure class="guide-thumb-wrap">
+                <img class="guide-thumb-img" src="data:image/jpeg;base64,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" width="320" height="198" alt="Tampilan Tab 3 Prompt Video untuk memilih gambar dan menulis gerakan klip">
+                <figcaption class="guide-thumb-cap">Pilih gambar adegan, isi gerakan yang diinginkan, lalu salin prompt ke Google Flow.</figcaption>
+              </figure>
+            </div>
+
+            <div class="guide-feature-item">
+              <h3>4. Tab 4 — Motion Control</h3>
+              <p>Gunakan tab ini kalau mau meniru gerakan dari video referensi ke foto karakter atau produk di Google Flow. Unggah 1 foto subjek dan 1 video referensi milik sendiri atau berizin, lalu buat prompt kontrol gerakan siap pakai.</p>
+            </div>
+
+            <div class="guide-feature-item">
+              <h3>5. Tab 5 — Cover &amp; Kalender Konten 30 Hari</h3>
+              <p>Bikin cover TikTok 9:16 otomatis dari nama produk, hook, dan harga paket aktif (bisa tambah harga coret diskon). Di bawahnya ada <strong>Kalender Konten 30 Hari</strong> yang merotasi hook dan format harian lengkap dengan kotak centang posting dan kata kunci template CapCut.</p>
+            </div>
+
+            <div class="guide-feature-item">
+              <h3>6. Mode Batch (Sampai 10 Produk)</h3>
+              <p>Klik tombol <strong>Batch</strong> di bagian atas Tab 1 untuk memasukkan sampai 10 produk ke antrean dan membuat naskahnya sekaligus. Setelah selesai, simpan semua ke proyek atau unduh gabungannya dalam satu file <code>.txt</code> atau <code>.md</code>.</p>
+            </div>
+
+            <div class="guide-feature-item">
+              <h3>7. Proyek Tersimpan</h3>
+              <p>Klik tombol <strong>Proyek Tersimpan</strong> di bilah Paket Aktif untuk mencari, memfilter status syuting, atau membuka lagi paket yang tersimpan di browser ini. Pilih paket dari daftar atau dropdown Paket Aktif agar datanya langsung terbawa ke Foto Studio, Prompt Video, dan Cover.</p>
+            </div>
+
+          </div>
         </article>
 
         <article class="guide-block">
           <h2>1 Contoh Lengkap: Input hingga Paket Siap Syuting</h2>
-          <p>Contoh nyata dari input sampai naskah siap rekam.</p>
           <div class="worked-example-grid">
             <div class="example-box">
-              <h3>Data Input (Produk Perabot)</h3>
+              <h3>Data Input</h3>
               <p><strong>Produk:</strong> Kipas Angin Meja Lipat USB 4000mAh</p>
-              <p><strong>Harga:</strong> Rp79.000 (Angle: Voucher &amp; Gratis Ongkir)</p>
-              <p><strong>Deskripsi:</strong> Bisa dilipat rata setebal 9 cm, muat masuk tas kerja. Baterai 4000mAh isi ulang USB-C, klaim toko tahan sampai 6 jam di kecepatan 1. Penutup baling depan bisa dilepas putar untuk dibersihkan.</p>
-              <p><strong>Pengaturan:</strong> Kategori Perabot, Gaya Unboxing Tangan, Mode Review Jujur</p>
+              <p><strong>Harga &amp; Angle:</strong> Rp79.000 — Voucher &amp; Gratis Ongkir</p>
+              <p><strong>Deskripsi:</strong> Dilipat rata 9 cm, baterai 4000mAh USB-C tahan hingga 6 jam, penutup baling depan bisa dilepas putar untuk dicuci.</p>
+              <p><strong>Pengaturan:</strong> Perabot · Unboxing Tangan · Review Jujur · Video 30–60 dtk</p>
             </div>
             <div class="example-box">
-              <h3>Output Siap Syuting (Ringkasan)</h3>
-              <p><strong>Hook Terpilih:</strong> "Kipas meja lipat Rp79 ribuan ini bisa dilepas penutup depannya buat dicuci, jadi debunya nggak numpuk."</p>
-              <p><strong>Alur Naskah 45 detik:</strong><br>
-              00:00-00:05 (Hook): Tangan buka lipatan kipas dari posisi gepeng menjadi berdiri.<br>
-              00:05-00:14 (Masalah): Kerja di kosan atau meja sempit sering gerah, tapi kipas duduk biasa makan tempat dan susah dibersihkan.<br>
-              00:14-00:36 (Demo): Tunjukkan ketebalan saat dilipat, colok kabel USB-C, nyalakan angin ke kertas tisu, lalu putar penutup depan untuk tunjukkan cara bersihkannya.<br>
-              00:36-00:45 (CTA): "Harga Rp79 ribuan dan bisa pakai voucher gratis ongkir, langsung cek keranjang kuning buat pilih warna."</p>
-              <p><strong>Kenapa lolos anti-slop:</strong> Hook langsung menyebut harga dan fitur spesifik (bisa dilepas cuci), tidak memakai frasa umum seperti "barang viral wajib punya".</p>
+              <h3>Output Paket (Ringkasan)</h3>
+              <p><strong>Hook:</strong> &ldquo;Kipas meja lipat Rp79 ribuan ini penutup depannya bisa dilepas buat dicuci, jadi debu nggak numpuk.&rdquo;</p>
+              <p><strong>Alur 45 dtk:</strong><br>
+              00:00–00:05: Buka lipatan kipas dari gepeng jadi berdiri.<br>
+              00:05–00:14: Masalah kamar sempit gerah &amp; kipas biasa susah dibersihkan.<br>
+              00:14–00:36: Tunjukkan tebal 9 cm, colok USB-C, tiup tisu, lepas putar penutup depan.<br>
+              00:36–00:45: CTA harga Rp79 ribuan, voucher gratis ongkir, cek keranjang kuning.</p>
+              <p><strong>Lanjut:</strong> Buat suara di Narator AI, ambil prompt klip di Prompt Video, pasang cover Tab 5 saat edit di CapCut.</p>
             </div>
           </div>
         </article>
-
-
-
       </div>
     </section>
   </main>
@@ -3857,6 +4015,7 @@
       const STORAGE_KEY_TTS_GUIDE_SEEN = 'afs_tts_key_guide_seen_v1';
       const STORAGE_KEY_GUIDE_TAB3_SEEN = 'afs_guide_tab3_seen_v1';
       const STORAGE_KEY_GUIDE_TAB4_SEEN = 'afs_guide_tab4_seen_v1';
+      const STORAGE_KEY_TAB3_PICKS = 'afs_tab3_picks_v1';
       const TAB_GUIDE_CONTENT = {
         video: {
           storageKey: STORAGE_KEY_GUIDE_TAB3_SEEN,
@@ -3873,7 +4032,7 @@
           lines: [
             'Di sini cuma bikin prompt-nya. Siapkan 1 foto dan 1 video referensi gerakan, lalu tempel keduanya di Google Flow sebagai Ingredients.',
             'Generate videonya di Flow (sekitar 20 poin per klip).',
-            'Foto dan video tidak dikirim ke mana-mana — cuma metadata file yang dibaca di browser.'
+            'Foto dan video tidak dikirim ke mana-mana.'
           ]
         }
       };
@@ -4413,7 +4572,7 @@
           results: [] // { id, presetId, presetLabel, aspectRatio, mimeType, dataUrl, createdAt, mode, isAiModel?, videoPrompt? }
         },
         beatImages: { pkgId: null, items: {}, generatingAll: false, progress: null }, // gambar per adegan: items[beatIdx] = { variations: [{id,dataUrl,mimeType,createdAt}], activeId, status, error }
-        standaloneFlow: { // Prompt dari Gambar (Tab 3 mandiri): items = { key, source: 'tab2'|'upload', resultId, name, sub, mimeType, base64, dataUrl, motion }
+        standaloneFlow: { // Prompt dari Gambar (Tab 3 mandiri): items = { key, source: 'tab2'|'beat'|'upload', ... } (source 'beat' hanya simpan beatIdx + variationId + motion)
           productName: '',
           productNameTouched: false,
           items: [],
@@ -4422,15 +4581,13 @@
           errorField: null,
           results: [] // { id, key, label, prompt, durationSec, camera, selected }
         },
-        motionTransfer: { // Motion Control (Tab 4): 1 gambar aktif + metadata video referensi + jenis gerakan
+        motionTransfer: { // Motion Control (Tab 4): 1 gambar aktif + metadata video referensi
           image: null, // { key, source: 'tab2'|'upload', resultId, name, sub, isAiModel, mimeType, dataUrl }
           video: null, // { name, durationSec, size }
-          motionType: 'dance',
-          motionDetail: '',
           error: null,
           videoError: null,
           imageError: null,
-          result: null // { prompt, imageName, videoLabel, motionLabel, motionDetail, camera, createdAt }
+          result: null // { prompt, imageName, videoLabel, camera, createdAt }
         },
         narator: {
           pkgId: null,
@@ -4449,6 +4606,7 @@
           coverText: '',
           coverTextTouched: false,
           showPrice: true,
+          originalPrice: '',
           status: 'empty', // empty | loading | error | ready
           error: null,
           progress: null, // { done, total }
@@ -4456,39 +4614,6 @@
           calChecks: {} // { dayIdx: true } — centang posting kalender (sesi ini saja)
         }
       };
-
-      const MOTION_TRANSFER_TYPES = [
-        {
-          id: 'dance',
-          label: 'Joget/Dance',
-          promptText: 'Perform a rhythmic dance movement matching the choreography, body rhythm, and timing of the reference video'
-        },
-        {
-          id: 'walk',
-          label: 'Jalan',
-          promptText: 'Walk naturally with the same stride, pace, posture, and directional movement as the reference video'
-        },
-        {
-          id: 'wave',
-          label: 'Lambaian tangan',
-          promptText: 'Wave toward the camera with natural arm and hand motion matching the gesture timing in the reference video'
-        },
-        {
-          id: 'spin',
-          label: 'Putar badan/Spin',
-          promptText: 'Turn around in a smooth spin matching the rotation speed, angle, and framing of the reference video'
-        },
-        {
-          id: 'hand_demo',
-          label: 'Demo tangan produk',
-          promptText: 'Demonstrate and showcase the product with natural hand movements matching the gesture flow in the reference video'
-        },
-        {
-          id: 'other',
-          label: 'Lainnya',
-          promptText: 'Replicate the specific body and hand movement shown in the reference video'
-        }
-      ];
 
       // DOM References
       const els = {
@@ -4815,7 +4940,6 @@
             lines.push('## Prompt Motion Control (Google Flow Ingredients / Omni Flash)');
             lines.push(`- **Gambar:** ${mtResMd.imageName}`);
             lines.push(`- **Video Referensi:** ${mtResMd.videoLabel}`);
-            lines.push(`- **Jenis Gerakan:** ${mtResMd.motionLabel}${mtResMd.motionDetail ? ` (${mtResMd.motionDetail})` : ''}`);
             lines.push(`- **Kamera:** ${mtResMd.camera}`);
             lines.push('');
             lines.push(mtResMd.prompt);
@@ -4857,7 +4981,7 @@
           const mtResTxt = pkg === state.currentPackage ? state.motionTransfer?.result : null;
           if (mtResTxt && mtResTxt.prompt) {
             lines.push('--- PROMPT MOTION TRANSFER (GOOGLE FLOW INGREDIENTS / OMNI FLASH) ---');
-            lines.push(`[Gambar: ${mtResTxt.imageName} | Video: ${mtResTxt.videoLabel} | Gerakan: ${mtResTxt.motionLabel} | Kamera: ${mtResTxt.camera}]`);
+            lines.push(`[Gambar: ${mtResTxt.imageName} | Video: ${mtResTxt.videoLabel} | Kamera: ${mtResTxt.camera}]`);
             lines.push(mtResTxt.prompt);
             lines.push('');
           }
@@ -5267,6 +5391,97 @@
         return compareRecordsAsc(b, a);
       }
 
+      function loadTab3PicksMap() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_TAB3_PICKS);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveTab3PicksForPkg(pkgId) {
+        const keyId = pkgId || currentImagePkgId();
+        if (!keyId) return;
+        try {
+          const map = loadTab3PicksMap();
+          const compact = (state.standaloneFlow?.items || [])
+            .filter((it) => it.source === 'beat' || it.source === 'tab2')
+            .map((it) => (it.source === 'beat'
+              ? { key: it.key, source: 'beat', beatIdx: Number(it.beatIdx), variationId: it.variationId || null, motion: it.motion || '' }
+              : { key: it.key, source: 'tab2', resultId: it.resultId, motion: it.motion || '' }));
+          if (compact.length) map[keyId] = compact;
+          else delete map[keyId];
+          localStorage.setItem(STORAGE_KEY_TAB3_PICKS, JSON.stringify(map));
+        } catch (_) {}
+      }
+
+      function deleteTab3PicksForPkg(pkgId) {
+        if (!pkgId) return;
+        try {
+          const map = loadTab3PicksMap();
+          if (Object.prototype.hasOwnProperty.call(map, pkgId)) {
+            delete map[pkgId];
+            localStorage.setItem(STORAGE_KEY_TAB3_PICKS, JSON.stringify(map));
+          }
+        } catch (_) {}
+      }
+
+      function restoreTab3PicksForPkg(pkgId) {
+        const sf = state.standaloneFlow;
+        if (!sf || !pkgId) return;
+        const map = loadTab3PicksMap();
+        const saved = Array.isArray(map[pkgId]) ? map[pkgId] : [];
+        if (!saved.length) return;
+        let changed = false;
+        for (const pick of saved) {
+          if (sf.items.length >= 4) break;
+          if (!pick || sf.items.some((x) => x.key === pick.key)) continue;
+          if (pick.source === 'beat') {
+            const beatIdx = Number(pick.beatIdx);
+            const bi = (state.beatImages.pkgId === pkgId && state.beatImages.items) ? state.beatImages.items[beatIdx] : null;
+            if (!bi || !Array.isArray(bi.variations) || !bi.variations.length) {
+              changed = true;
+              continue;
+            }
+            const matched = bi.variations.find((v) => v.id === pick.variationId)
+              || bi.variations.find((v) => v.id === bi.activeId)
+              || bi.variations[bi.variations.length - 1];
+            if (!matched) {
+              changed = true;
+              continue;
+            }
+            sf.items.push({
+              key: `beat-${beatIdx}`,
+              source: 'beat',
+              beatIdx,
+              variationId: matched.id,
+              motion: pick.motion || ''
+            });
+          } else if (pick.source === 'tab2') {
+            const r = state.imageGen.results.find((x) => x.id === pick.resultId);
+            if (!r) {
+              changed = true;
+              continue;
+            }
+            sf.items.push({
+              key: `tab2-${r.id}`,
+              source: 'tab2',
+              resultId: r.id,
+              name: r.presetLabel,
+              sub: r.aspectRatio,
+              isAiModel: !!r.isAiModel,
+              mimeType: r.mimeType,
+              base64: (r.dataUrl.split(',')[1] || ''),
+              dataUrl: r.dataUrl,
+              motion: pick.motion || ''
+            });
+          }
+        }
+        if (changed) saveTab3PicksForPkg(pkgId);
+      }
+
       function resetInMemoryImageState(nextPkgId) {
         state.imageGen.refFiles = [];
         state.imageGen.activeRefId = null;
@@ -5291,9 +5506,12 @@
         state.coverGen.progress = null;
         state.coverGen.coverTextTouched = false;
         state.coverGen.coverText = '';
+        state.coverGen.originalPrice = '';
+        const origPriceEl = document.getElementById('cover-original-price');
+        if (origPriceEl) origPriceEl.value = '';
 
         if (state.standaloneFlow) {
-          state.standaloneFlow.items = state.standaloneFlow.items.filter((it) => it.source !== 'tab2');
+          state.standaloneFlow.items = state.standaloneFlow.items.filter((it) => it.source !== 'tab2' && it.source !== 'beat');
           if (!state.standaloneFlow.productNameTouched) {
             state.standaloneFlow.productName = state.currentPackage ? (state.currentPackage.input.productName || '') : '';
           }
@@ -5422,6 +5640,7 @@
           }
         }
 
+        restoreTab3PicksForPkg(target);
         renderImageRefUpload();
         renderImageStudio();
         renderStandaloneFlow();
@@ -6013,6 +6232,105 @@
         });
       }
 
+      function resolveStandaloneFlowItem(it) {
+        if (!it) return null;
+        if (it.source !== 'beat') return it;
+        const beatIdx = Number(it.beatIdx);
+        if (!Number.isFinite(beatIdx)) return null;
+        const pkg = state.currentPackage;
+        const beatItem = (state.beatImages && state.beatImages.pkgId === currentImagePkgId() && state.beatImages.items)
+          ? state.beatImages.items[beatIdx]
+          : null;
+        if (!beatItem || !Array.isArray(beatItem.variations) || beatItem.variations.length === 0) return null;
+        let resolvedVar = beatItem.variations.find((v) => v.id === it.variationId);
+        if (!resolvedVar) {
+          resolvedVar = beatItem.variations.find((v) => v.id === beatItem.activeId) || beatItem.variations[beatItem.variations.length - 1];
+          if (resolvedVar) it.variationId = resolvedVar.id;
+        }
+        if (!resolvedVar || !resolvedVar.dataUrl) return null;
+        const beatMeta = (pkg && Array.isArray(pkg.scriptBeats)) ? pkg.scriptBeats[beatIdx] : null;
+        const name = beatMeta
+          ? ([beatMeta.section, beatMeta.time].filter(Boolean).join(' ') || `Adegan ${beatIdx + 1}`)
+          : `Adegan ${beatIdx + 1}`;
+        return {
+          key: it.key || `beat-${beatIdx}`,
+          source: 'beat',
+          beatIdx,
+          variationId: resolvedVar.id,
+          name,
+          sub: (beatMeta && beatMeta.time) ? beatMeta.time : '',
+          isAiModel: false,
+          mimeType: resolvedVar.mimeType || 'image/png',
+          dataUrl: resolvedVar.dataUrl,
+          base64: (resolvedVar.dataUrl.split(',')[1] || ''),
+          motion: it.motion || ''
+        };
+      }
+
+      function downloadStandaloneFlowImage(source, opts = {}) {
+        let resolved = null;
+        let prefix = 'gambar';
+        let label = 'gambar';
+        if (source === 'beat') {
+          const it = opts.key
+            ? state.standaloneFlow.items.find((x) => x.key === opts.key)
+            : { source: 'beat', beatIdx: Number(opts.beatIdx) };
+          resolved = resolveStandaloneFlowItem(it);
+          if (!resolved) {
+            showToast('Gambar adegan belum tersedia.');
+            return;
+          }
+          prefix = `adegan-${Number(resolved.beatIdx) + 1}`;
+          label = state.currentPackage?.input?.productName || resolved.name || 'adegan';
+        } else if (source === 'tab2') {
+          const it = opts.key
+            ? state.standaloneFlow.items.find((x) => x.key === opts.key)
+            : null;
+          const resultId = opts.resultId || it?.resultId;
+          const r = (state.imageGen.results || []).find((x) => x.id === resultId);
+          resolved = r || it;
+          if (!resolved) {
+            showToast('Gambar Foto Studio belum tersedia.');
+            return;
+          }
+          prefix = 'produk';
+          label = r?.presetId || r?.presetLabel || resolved.name || 'foto-studio';
+        } else if (source === 'upload') {
+          const it = opts.key
+            ? state.standaloneFlow.items.find((x) => x.key === opts.key)
+            : null;
+          const ref = (!it && opts.resultId)
+            ? (state.imageGen.refFiles || []).find((x) => x.id === opts.resultId)
+            : null;
+          resolved = it || ref;
+          if (!resolved) {
+            showToast('Gambar upload belum tersedia.');
+            return;
+          }
+          prefix = 'upload';
+          label = String(resolved.name || 'gambar').replace(/\.[^.]+$/, '');
+        }
+        if (!resolved) return;
+        const mimeType = resolved.mimeType || 'image/png';
+        const dataUrl = resolved.dataUrl || (resolved.base64 ? `data:${mimeType};base64,${resolved.base64}` : '');
+        if (!dataUrl) {
+          showToast('Data gambar tidak ditemukan.');
+          return;
+        }
+        const ext = mimeType.includes('jpeg') || mimeType.includes('jpg')
+          ? 'jpg'
+          : mimeType.includes('webp')
+            ? 'webp'
+            : 'png';
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `${prefix}-${slugifyFilename(label)}-${Date.now()}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast(source === 'beat' ? 'Gambar adegan diunduh' : 'Gambar diunduh');
+      }
+
       function renderStandaloneFlow() {
         const root = els.standaloneFlowRoot;
         if (!root) return;
@@ -6022,8 +6340,14 @@
         if (!sf.productNameTouched && !sf.productName && state.currentPackage) {
           sf.productName = state.currentPackage.input.productName || '';
         }
-        // Buang item Tab 2 yang gambarnya sudah dihapus di Foto Studio.
-        sf.items = sf.items.filter((it) => it.source !== 'tab2' || state.imageGen.results.some((r) => r.id === it.resultId));
+        // Buang item Tab 2 atau adegan yang gambarnya sudah tidak tersedia.
+        const beforeCount = sf.items.length;
+        sf.items = sf.items.filter((it) => {
+          if (it.source === 'tab2') return state.imageGen.results.some((r) => r.id === it.resultId);
+          if (it.source === 'beat') return !!resolveStandaloneFlowItem(it);
+          return true;
+        });
+        if (sf.items.length !== beforeCount) saveTab3PicksForPkg(currentImagePkgId());
 
         // Jaga fokus saat render ulang (misal generate Tab 2 selesai di background
         // selagi user mengetik gerakan di sini).
@@ -6031,30 +6355,55 @@
         const focusKey = activeEl && root.contains(activeEl) ? (activeEl.dataset.sfFocus || '') : '';
         const focusPos = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
 
+        const pkgBeats = (state.currentPackage && Array.isArray(state.currentPackage.scriptBeats)) ? state.currentPackage.scriptBeats : [];
+        const beatItems = (state.beatImages && state.beatImages.pkgId === currentImagePkgId() && state.beatImages.items)
+          ? state.beatImages.items
+          : {};
+        const beatChoices = [];
+        pkgBeats.forEach((b, idx) => {
+          const bi = beatItems[idx];
+          if (!bi || !Array.isArray(bi.variations) || !bi.variations.length) return;
+          const active = bi.variations.find((v) => v.id === bi.activeId) || bi.variations[bi.variations.length - 1];
+          if (!active || !active.dataUrl) return;
+          const beatLabel = [b.section, b.time].filter(Boolean).join(' ') || `Adegan ${idx + 1}`;
+          beatChoices.push({ idx, beat: b, active, beatLabel });
+        });
+
         const tab2Results = state.imageGen.results || [];
-        const selectedCount = sf.items.length;
+        const resolvedItems = sf.items.map((it) => resolveStandaloneFlowItem(it)).filter(Boolean);
+        const selectedCount = resolvedItems.length;
         const estCredits = selectedCount * 24;
         const resultsSelected = sf.results.filter((r) => r.selected);
         const resEstCredits = resultsSelected.length * 24;
 
-        const pickerHtml = tab2Results.length === 0
-          ? `<p class="flow-note" style="margin-top:0;">Belum ada gambar dari Foto Studio di sesi ini. Generate dulu di Tab 2, atau upload gambar sendiri di bawah.</p>`
-          : `<div class="sf-pick-grid" role="group" aria-label="Pilih gambar dari Foto Studio">${tab2Results.map((r) => {
-              const checked = sf.items.some((it) => it.source === 'tab2' && it.resultId === r.id);
-              return `<label class="sf-pick"><input type="checkbox" data-sf-pick="${escapeHtml(r.id)}" ${checked ? 'checked' : ''} aria-label="Pakai gambar ${escapeHtml(r.presetLabel)}"><img src="${r.dataUrl}" alt="Gambar produk gaya ${escapeHtml(r.presetLabel)}"><span class="sf-pick-label">${escapeHtml(r.presetLabel)}</span>${r.isAiModel ? '<span class="meta-tag ai-model">Model AI</span>' : ''}<span class="sf-pick-sub">${escapeHtml(r.aspectRatio)}</span></label>`;
+        const beatPickerHtml = beatChoices.length === 0
+          ? `<div class="flow-note" style="margin-top:4px;">Belum ada gambar adegan untuk paket ini. Buat dulu di <strong>Tab 2 (Foto Studio)</strong> bagian Gambar per Adegan. <button type="button" class="btn btn-secondary btn-sm" id="btn-sf-goto-foto" style="margin-left:6px;">Buka Tab 2</button></div>`
+          : `<div class="sf-pick-grid" role="group" aria-label="Pilih gambar adegan dari Tab 2">${beatChoices.map(({ idx, beat, active, beatLabel }) => {
+              const checked = sf.items.some((it) => it.source === 'beat' && Number(it.beatIdx) === idx);
+              return `<div class="sf-pick"><label class="sf-pick-select"><input type="checkbox" data-sf-beat-pick="${idx}" ${checked ? 'checked' : ''} aria-label="Pakai gambar adegan ${escapeHtml(beatLabel)}"><img src="${active.dataUrl}" alt="Gambar adegan ${escapeHtml(beatLabel)}"><span class="sf-pick-label">${escapeHtml(beat.section || (`Adegan ${idx + 1}`))}</span>${beat.time ? `<span class="sf-pick-sub">${escapeHtml(beat.time)}</span>` : ''}</label><button type="button" class="btn btn-secondary sf-pick-dl" data-sf-dl-source="beat" data-sf-dl-idx="${idx}" aria-label="Unduh gambar adegan ${escapeHtml(beatLabel)}">Unduh</button></div>`;
             }).join('')}</div>`;
 
-        const itemsHtml = sf.items.length === 0
-          ? `<div class="flow-note">Belum ada gambar dipilih. Centang gambar dari Foto Studio di atas, atau upload gambar sendiri.</div>`
-          : `<div class="flow-list">${sf.items.map((it, idx) => `
+        const pickerHtml = tab2Results.length === 0
+          ? `<p class="flow-note" style="margin-top:4px;">Belum ada gambar dari Foto Studio di sesi ini. Generate dulu di Tab 2, atau pilih gambar adegan / upload sendiri di bawah.</p>`
+          : `<div class="sf-pick-grid" role="group" aria-label="Pilih gambar dari Foto Studio">${tab2Results.map((r) => {
+              const checked = sf.items.some((it) => it.source === 'tab2' && it.resultId === r.id);
+              return `<div class="sf-pick"><label class="sf-pick-select"><input type="checkbox" data-sf-pick="${escapeHtml(r.id)}" ${checked ? 'checked' : ''} aria-label="Pakai gambar ${escapeHtml(r.presetLabel)}"><img src="${r.dataUrl}" alt="Gambar produk gaya ${escapeHtml(r.presetLabel)}"><span class="sf-pick-label">${escapeHtml(r.presetLabel)}</span>${r.isAiModel ? '<span class="meta-tag ai-model">Model AI</span>' : ''}<span class="sf-pick-sub">${escapeHtml(r.aspectRatio)}</span></label><button type="button" class="btn btn-secondary sf-pick-dl" data-sf-dl-source="tab2" data-sf-dl-id="${escapeHtml(r.id)}" aria-label="Unduh gambar ${escapeHtml(r.presetLabel)}">Unduh</button></div>`;
+            }).join('')}</div>`;
+
+        const itemsHtml = resolvedItems.length === 0
+          ? `<div class="flow-note">Belum ada gambar dipilih. Centang gambar adegan / Foto Studio di atas, atau upload gambar sendiri.</div>`
+          : `<div class="flow-list">${resolvedItems.map((it, idx) => `
               <div class="sf-item">
                 <div class="sf-item-top">
                   <img src="${it.dataUrl}" alt="Gambar ${idx + 1}: ${escapeHtml(it.name)}">
                   <div style="flex:1; min-width:0;">
                     <div class="sf-item-name">Gambar ${idx + 1} — ${escapeHtml(it.name)}</div>
-                    <div class="sf-item-sub">${it.source === 'tab2' ? 'Dari Foto Studio' : 'Upload sendiri'}${it.isAiModel ? ' • Model AI' : ''} • 1 klip (4–8 detik)</div>
+                    <div class="sf-item-sub">${it.source === 'beat' ? 'Dari Gambar Adegan' : (it.source === 'tab2' ? 'Dari Foto Studio' : 'Upload sendiri')}${it.isAiModel ? ' • Model AI' : ''} • 1 klip (4–8 detik)</div>
                   </div>
-                  <button type="button" class="btn btn-ghost btn-sm" data-sf-remove="${escapeHtml(it.key)}" aria-label="Hapus Gambar ${idx + 1}">Hapus</button>
+                  <div class="sf-item-actions">
+                    <button type="button" class="btn btn-secondary sf-item-dl" data-sf-dl-source="${escapeHtml(it.source)}" data-sf-dl-key="${escapeHtml(it.key)}" aria-label="Unduh Gambar ${idx + 1}: ${escapeHtml(it.name)}">Unduh</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-sf-remove="${escapeHtml(it.key)}" aria-label="Hapus Gambar ${idx + 1}">Hapus</button>
+                  </div>
                 </div>
                 <label class="field" for="sf-motion-${escapeHtml(it.key)}">Gerakan yang dimau <span class="label-hint">(boleh dikosongkan — AI pilih gerakan yang paling natural)</span></label>
                 <textarea class="textarea" id="sf-motion-${escapeHtml(it.key)}" data-sf-motion="${escapeHtml(it.key)}" data-sf-focus="motion-${escapeHtml(it.key)}" rows="2" placeholder="Contoh: tangan memutar botol pelan, slow zoom ke label">${escapeHtml(it.motion || '')}</textarea>
@@ -6092,8 +6441,15 @@
             <p class="field-error" id="err-sf-product-name" ${sf.error && sf.errorField === 'productName' ? '' : 'hidden'}>${sf.errorField === 'productName' ? escapeHtml(sf.error || '') : ''}</p>
           </div>
           <div class="field" style="margin-top:12px;">
-            <span class="fieldset-legend">1. Pilih gambar dari Foto Studio (Tab 2)</span>
-            ${pickerHtml}
+            <span class="fieldset-legend">1. Pilih gambar dari Tab 2 (Gambar Adegan / Foto Studio)</span>
+            <div style="margin-top:6px;">
+              <span class="label-hint" style="display:block; margin-bottom:6px; font-weight:600;">Gambar per Adegan</span>
+              ${beatPickerHtml}
+            </div>
+            <div style="margin-top:12px;">
+              <span class="label-hint" style="display:block; margin-bottom:6px; font-weight:600;">Foto Studio</span>
+              ${pickerHtml}
+            </div>
           </div>
           <div class="field" style="margin-top:12px;">
             <label for="sf-upload">2. Atau upload gambar sendiri <span class="label-hint">(JPG, PNG, WebP — maks 4 gambar total)</span></label>
@@ -6136,6 +6492,40 @@
           if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
         });
 
+        // Wire: shortcut ke Tab 2 saat gambar adegan masih kosong
+        const gotoFotoBtn = root.querySelector('#btn-sf-goto-foto');
+        if (gotoFotoBtn) gotoFotoBtn.addEventListener('click', () => {
+          switchTab('foto');
+          const beatTarget = document.getElementById('beat-images-container');
+          if (beatTarget) beatTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Wire: centang gambar adegan (source 'beat' — hanya simpan referensi beatIdx + variationId)
+        root.querySelectorAll('[data-sf-beat-pick]').forEach((box) => {
+          box.addEventListener('change', () => {
+            const beatIdx = Number(box.dataset.sfBeatPick);
+            if (box.checked) {
+              if (sf.items.length >= 4) {
+                box.checked = false;
+                showToast('Maksimal 4 gambar. Hapus salah satu dulu kalau mau ganti.');
+                return;
+              }
+              const bi = beatItems[beatIdx];
+              const active = bi && Array.isArray(bi.variations)
+                ? (bi.variations.find((v) => v.id === bi.activeId) || bi.variations[bi.variations.length - 1])
+                : null;
+              if (!active) { box.checked = false; return; }
+              if (!sf.items.some((it) => it.source === 'beat' && Number(it.beatIdx) === beatIdx)) {
+                sf.items.push({ key: `beat-${beatIdx}`, source: 'beat', beatIdx, variationId: active.id, motion: '' });
+              }
+            } else {
+              sf.items = sf.items.filter((it) => !(it.source === 'beat' && Number(it.beatIdx) === beatIdx));
+            }
+            saveTab3PicksForPkg(currentImagePkgId());
+            renderStandaloneFlow();
+          });
+        });
+
         // Wire: centang gambar Tab 2
         root.querySelectorAll('[data-sf-pick]').forEach((box) => {
           box.addEventListener('change', () => {
@@ -6152,6 +6542,7 @@
             } else {
               sf.items = sf.items.filter((it) => !(it.source === 'tab2' && it.resultId === resultId));
             }
+            saveTab3PicksForPkg(currentImagePkgId());
             renderStandaloneFlow();
           });
         });
@@ -6176,16 +6567,33 @@
           renderStandaloneFlow();
         });
 
+        // Wire: unduh gambar asli per kartu (beat, tab2, upload) tanpa trigger pilih gambar
+        root.querySelectorAll('[data-sf-dl-source]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            downloadStandaloneFlowImage(btn.dataset.sfDlSource, {
+              beatIdx: btn.dataset.sfDlIdx,
+              resultId: btn.dataset.sfDlId,
+              key: btn.dataset.sfDlKey
+            });
+          });
+        });
+
         // Wire: gerakan per gambar + hapus
         root.querySelectorAll('[data-sf-motion]').forEach((ta) => {
           ta.addEventListener('input', () => {
             const it = sf.items.find((x) => x.key === ta.dataset.sfMotion);
-            if (it) it.motion = ta.value;
+            if (it) {
+              it.motion = ta.value;
+              if (it.source === 'beat' || it.source === 'tab2') saveTab3PicksForPkg(currentImagePkgId());
+            }
           });
         });
         root.querySelectorAll('[data-sf-remove]').forEach((btn) => {
           btn.addEventListener('click', () => {
             sf.items = sf.items.filter((it) => it.key !== btn.dataset.sfRemove);
+            saveTab3PicksForPkg(currentImagePkgId());
             renderStandaloneFlow();
           });
         });
@@ -6351,7 +6759,14 @@
         const sf = state.standaloneFlow;
         sf.error = null;
         sf.errorField = null;
-        if (!sf.items.length) {
+        sf.items = sf.items.filter((it) => {
+          if (it.source === 'tab2') return state.imageGen.results.some((r) => r.id === it.resultId);
+          if (it.source === 'beat') return !!resolveStandaloneFlowItem(it);
+          return true;
+        });
+        const resolvedItems = sf.items.map((it) => resolveStandaloneFlowItem(it)).filter(Boolean);
+        if (!resolvedItems.length) {
+          renderStandaloneFlow();
           showToast('Pilih gambar dulu.');
           return;
         }
@@ -6367,7 +6782,7 @@
         sf.status = 'loading';
         renderStandaloneFlow();
         try {
-          const fresh = await callGeminiStandaloneFlowPrompts(sf.items, productName);
+          const fresh = await callGeminiStandaloneFlowPrompts(resolvedItems, productName);
           sf.results = fresh;
           sf.status = 'ready';
           sf.error = null;
@@ -6429,10 +6844,10 @@
       }
 
       function buildMotionTransferPrompt(mt) {
-        const typeObj = MOTION_TRANSFER_TYPES.find((m) => m.id === mt.motionType) || MOTION_TRANSFER_TYPES[0];
-        const cleanDetail = stripEmDash((mt.motionDetail || '').trim()).replace(/\.+$/, '');
-        const motionClause = cleanDetail ? `${typeObj.promptText}: ${cleanDetail}` : typeObj.promptText;
-        return `Generate a motion-controlled video using the uploaded image as the character reference and the uploaded video as the style and motion reference. Preserve the character's exact identity, appearance, and key visual details while accurately replicating the reference video's motion, style, camera movement, and overall visual dynamics. ${motionClause}. Keep the same outfit, setting and framing as the image. Follow the camera movement of the reference video.`;
+        const durClause = mt.video && mt.video.durationSec
+          ? ` matching its ${mt.video.durationSec}-second duration and timing`
+          : '';
+        return `Generate a motion-controlled video using the uploaded image as the character reference and the uploaded video as the style and motion reference. Preserve the character's exact identity, appearance, and key visual details while accurately replicating and following the reference video's body movement, gestures, pacing, style, camera movement, and overall visual dynamics${durClause}. Keep the same outfit, setting and framing as the image. Follow the motion and camera movement of the reference video.`;
       }
 
       function renderMotionTransfer() {
@@ -6443,10 +6858,6 @@
         if (mt.image && mt.image.source === 'tab2' && !state.imageGen.results.some((r) => r.id === mt.image.resultId)) {
           mt.image = null;
         }
-
-        const activeEl = document.activeElement;
-        const focusKey = activeEl && root.contains(activeEl) ? (activeEl.dataset.mtFocus || '') : '';
-        const focusPos = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
 
         const tab2Results = state.imageGen.results || [];
         const pickerHtml = tab2Results.length === 0
@@ -6475,12 +6886,6 @@
             <button type="button" class="btn btn-ghost btn-sm" id="btn-mt-clear-video">Hapus</button>
           </div>` : '';
 
-        const motionTypesHtml = MOTION_TRANSFER_TYPES.map((m) => `
-          <div class="choice-option">
-            <input type="radio" name="mt-motion-type" id="mt-type-${m.id}" value="${m.id}" ${mt.motionType === m.id ? 'checked' : ''}>
-            <label for="mt-type-${m.id}">${escapeHtml(m.label)}</label>
-          </div>`).join('');
-
         const isReady = Boolean(mt.image && mt.video);
 
         const resultHtml = !mt.result ? '' : `
@@ -6493,7 +6898,6 @@
               <div class="flow-badges">
                 <span class="meta-tag">${escapeHtml(mt.result.imageName)}</span>
                 <span class="meta-tag mono">${escapeHtml(mt.result.videoLabel)}</span>
-                <span class="meta-tag">${escapeHtml(mt.result.motionLabel)}</span>
                 <span class="meta-tag">${escapeHtml(mt.result.camera)}</span>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-mt-copy">Salin Prompt</button>
@@ -6535,17 +6939,6 @@
             ${videoInfoHtml}
           </div>
 
-          <fieldset class="choice-group" style="margin-top:16px;">
-            <legend class="fieldset-legend"><span class="step-num">3</span> Jenis gerakan</legend>
-            <div class="choice-grid">${motionTypesHtml}</div>
-          </fieldset>
-
-          <div class="field" style="margin-top:12px;">
-            <label for="mt-motion-detail">Detail gerakan <span class="label-hint">(opsional)</span></label>
-            <input type="text" class="input" id="mt-motion-detail" data-mt-focus="motion-detail" value="${escapeHtml(mt.motionDetail)}" placeholder="Contoh: senyum ke kamera, angkat produk ke kanan, gerakan pelan" autocomplete="off">
-            <span class="label-hint">Kamera default mengikuti video referensi.</span>
-          </div>
-
           <p class="field-error" id="err-mt-generate" role="alert" ${mt.error ? '' : 'hidden'} style="margin-top:10px;">${escapeHtml(mt.error || '')}</p>
 
           <div style="margin-top:14px;">
@@ -6553,16 +6946,6 @@
           </div>
           ${resultHtml}
         `;
-
-        if (focusKey) {
-          const el = root.querySelector(`[data-mt-focus="${CSS.escape(focusKey)}"]`);
-          if (el) {
-            el.focus();
-            if (focusPos !== null && typeof el.setSelectionRange === 'function') {
-              try { el.setSelectionRange(focusPos, focusPos); } catch (_) {}
-            }
-          }
-        }
 
         // Wire: pilih gambar dari Foto Studio (1 gambar aktif)
         root.querySelectorAll('[data-mt-pick]').forEach((box) => {
@@ -6646,17 +7029,6 @@
           renderMotionTransfer();
         });
 
-        // Wire: jenis gerakan & detail
-        root.querySelectorAll('input[name="mt-motion-type"]').forEach((radio) => {
-          radio.addEventListener('change', () => {
-            mt.motionType = radio.value;
-          });
-        });
-        const detailInput = root.querySelector('#mt-motion-detail');
-        if (detailInput) detailInput.addEventListener('input', () => {
-          mt.motionDetail = detailInput.value;
-        });
-
         // Wire: generate + validasi
         const genBtn = root.querySelector('#btn-generate-motion-transfer');
         if (genBtn) genBtn.addEventListener('click', () => {
@@ -6679,13 +7051,10 @@
             return;
           }
           mt.error = null;
-          const typeObj = MOTION_TRANSFER_TYPES.find((m) => m.id === mt.motionType) || MOTION_TRANSFER_TYPES[0];
           mt.result = {
             prompt: buildMotionTransferPrompt(mt),
             imageName: mt.image.name,
             videoLabel: formatVideoRefLabel(mt.video),
-            motionLabel: typeObj.label,
-            motionDetail: (mt.motionDetail || '').trim(),
             camera: 'Ikuti video referensi',
             createdAt: new Date().toISOString()
           };
@@ -7554,7 +7923,7 @@
             if (action === 'generate') {
               generateBeatImage(pkg, idx);
             } else if (action === 'pick-variation') {
-              if (item) { item.activeId = btn.dataset.vid; renderOutputStudio(); }
+              if (item) { item.activeId = btn.dataset.vid; renderOutputStudio(); renderStandaloneFlow(); }
             } else if (action === 'download') {
               const active = item?.variations.find((v) => v.id === item.activeId) || item?.variations[item?.variations.length - 1];
               if (!active) return;
@@ -8070,6 +8439,7 @@
               state.savedProjects = state.savedProjects.filter((x) => x.id !== id);
               saveProjectsToStorage();
               idbDeleteImagesByPkgId(id);
+              deleteTab3PicksForPkg(id);
               renderProjects();
               showToast('Proyek dihapus');
             }
@@ -8849,6 +9219,7 @@
             orderSeq: nextImageOrderSeq()
           });
           renderOutputStudio();
+          renderStandaloneFlow();
           showToast(`Gambar adegan ${beatIdx + 1} selesai dibuat`);
         } catch (err) {
           item.status = 'error';
@@ -8900,29 +9271,43 @@
           id: 'cover_teks_besar',
           label: 'Teks Besar Kuning',
           sub: 'Teks tebal, kontras tinggi',
-          prompt: 'Bold vertical 9:16 TikTok video cover/thumbnail design. {PRODUCT} large and sharply in focus in the center, big bold yellow Indonesian headline text "{TEXT}" with a thick black outline across the upper third, dark navy background with a subtle radial glow behind the product, high contrast, clean commercial thumbnail style.'
+          prompt: 'Energetic TikTok/Shopee affiliate ad vertical 9:16 cover. All critical elements (headline, product, price badge) stay strictly inside the central 70-80% safe zone with clean edge margins. Clean deep indigo-navy studio backdrop with a soft radial spotlight behind the hero (no messy brush strokes, no paint splatters, no graphics overlapping the product). Top zone: bold oversized yellow heavy geometric sans-serif Indonesian headline "{TEXT}" with crisp dark outline for at least 4.5:1 contrast, scaled down cleanly if needed so the entire headline appears in full—never cut off or truncated mid-word. Middle zone: {PRODUCT} centered, large, razor-sharp, studio-lit as the single hero focal point surrounded by intentional breathing room. Bottom zone: single high-contrast vibrant orange-red promo pill CTA showing "{PRICE}" in bold white numerals, clearly secondary to the headline. Max 2 typefaces, under 20% text area, bold casual affiliate promo aesthetic.'
         },
         {
           id: 'cover_harga_coret',
           label: 'Harga Coret Diskon',
-          sub: 'Badge harga merah mencolok',
-          prompt: 'Bold vertical 9:16 TikTok promo cover design. {PRODUCT} large and sharply in focus, big red rounded price badge showing "{PRICE}" in large white bold numbers, headline text "{TEXT}" in bold white with black outline at the top, energetic yellow and red accents on a dark background, clean commercial sale thumbnail style.'
+          sub: 'Harga asli dicoret, harga promo besar',
+          prompt: 'High-impact TikTok/Shopee affiliate flash-sale vertical 9:16 cover where the slashed discount price is the star. All critical elements stay strictly inside the central 70-80% safe zone. Clean rich crimson-to-deep-charcoal studio gradient backdrop with a crisp rim glow behind the product (no messy brush strokes, no splatters or graphics covering the product). Top zone: punchy bold white heavy sans-serif Indonesian headline "{TEXT}" with strong dark outline for at least 4.5:1 contrast, scaled down cleanly if needed so the entire headline appears in full—never cut off or truncated mid-word. Middle zone: {PRODUCT} large, razor-sharp, clean studio-lit hero shot with intentional empty space around it. Bottom hero promo zone: bold yellow-and-red discount price comparison card—show the original price "{ORIGINAL_PRICE}" visibly crossed out with a thick bold red strikethrough line across it, paired right beside or below it with the huge promo sale price "{PRICE}" in oversized bold white numerals inside a crisp red badge as the main CTA. Max 2 typefaces, under 20% text area, energetic neat affiliate ad look.'
         },
         {
           id: 'cover_minimal',
           label: 'Minimal Bersih',
-          sub: 'Terang, rapi, elegan',
-          prompt: 'Clean minimal vertical 9:16 TikTok cover design. {PRODUCT} centered on a bright soft pastel background with gentle natural shadow, small elegant bold dark headline text "{TEXT}" at the top, lots of empty space, premium uncluttered e-commerce thumbnail style.'
+          sub: 'Cerah, rapi, promo tetap menonjol',
+          prompt: 'Bright punchy TikTok/Shopee affiliate ad vertical 9:16 cover with clean modern hierarchy. All critical elements stay strictly inside the central 70-80% safe zone with clear margins. Crisp bright warm-cream to soft-peach studio backdrop with gentle natural contact shadow (no messy brush strokes, no clutter, no graphics overlapping the product). Top zone: bold modern dark-charcoal heavy sans-serif Indonesian headline "{TEXT}" with at least 4.5:1 contrast, scaled down cleanly if needed so the entire headline appears in full—never cut off or truncated mid-word. Middle zone: {PRODUCT} centered, large, razor-sharp hero shot surrounded by generous intentional clean space. Bottom zone: crisp vibrant coral-orange promo CTA tag showing "{PRICE}" in bold white numerals so the deal pops effortlessly. Max 2 typefaces, under 20% text area, fresh energetic affiliate ad aesthetic.'
         },
         {
           id: 'cover_sebelum_sesudah',
           label: 'Sebelum–Sesudah',
           sub: 'Perbandingan hasil pakai',
-          prompt: 'Vertical 9:16 TikTok before-after cover design. {PRODUCT} in the center with a clean split composition, bold headline text "{TEXT}" at the top in white with black outline, the words "SEBELUM" and "SESUDAH" as small labels on the left and right, bright daylight, clean commercial thumbnail style.'
+          prompt: 'Energetic TikTok/Shopee affiliate before-after vertical 9:16 cover. All critical elements stay strictly inside the central 70-80% safe zone. Clean crisp split composition (muted cool-neutral left vs bright warm vibrant right, zero messy brush strokes or graphics covering the product). Top zone: bold vibrant yellow-and-white heavy sans-serif Indonesian headline "{TEXT}" with dark outline for at least 4.5:1 contrast, scaled down cleanly if needed so the entire headline appears in full—never cut off or truncated mid-word. Middle zone: {PRODUCT} large and sharply focused right in the center bridge, flanked by clean compact pill labels "SEBELUM" on the left and "SESUDAH" on the right. Bottom zone: single crisp high-contrast promo CTA badge showing "{PRICE}" in bold white numerals. Max 2 typefaces, under 20% text area, punchy neat affiliate ad look.'
         }
       ];
       const COVER_SUFFIX = ' The headline text must be spelled exactly as written, in Indonesian. No watermark, no extra logos, no extra text besides the headline and labels above.';
       const CAL_FORMATS = ['Video 30–60 dtk', 'Video 15 dtk', 'Carousel'];
+
+      function shortenCoverHeadline(hook) {
+        const clean = String(hook || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return '';
+        // Ambil kalimat pertama tanpa memecah angka bertitik (mis. Rp68.000).
+        const firstMatch = clean.match(/^.*?(?:[!?]+|\.(?=\s|$)|$)/);
+        const firstSentence = (firstMatch ? firstMatch[0] : clean).replace(/[.!?]+$/, '').trim() || clean;
+        const maxLen = 35;
+        if (firstSentence.length <= maxLen) return firstSentence;
+        const sliced = firstSentence.slice(0, maxLen);
+        const lastSpace = sliced.lastIndexOf(' ');
+        const cut = lastSpace > 0 ? sliced.slice(0, lastSpace) : sliced;
+        return cut.replace(/[,;:]+$/, '').trim();
+      }
 
       function coverPkg() { return state.currentPackage || null; }
 
@@ -8953,6 +9338,9 @@
         if (pkg && state.coverGen.pkgId !== pkg.id) {
           state.coverGen.pkgId = pkg.id;
           state.coverGen.coverTextTouched = false;
+          state.coverGen.originalPrice = '';
+          const origPriceEl = document.getElementById('cover-original-price');
+          if (origPriceEl) origPriceEl.value = '';
         }
         const summary = document.getElementById('cover-pkg-summary');
         if (summary) {
@@ -8986,9 +9374,13 @@
         if (textInput && !state.coverGen.coverTextTouched && pkg) {
           const hook = coverActiveHookText(pkg);
           if (hook) {
-            textInput.value = hook.slice(0, 60);
+            textInput.value = shortenCoverHeadline(hook);
             state.coverGen.coverText = textInput.value;
           }
+        }
+        const origPriceEl = document.getElementById('cover-original-price');
+        if (origPriceEl && document.activeElement !== origPriceEl) {
+          origPriceEl.value = state.coverGen.originalPrice || '';
         }
         renderCoverStyles();
         renderCoverResults();
@@ -9003,12 +9395,15 @@
         const productSeg = ref
           ? 'The exact product from the reference image, kept faithful in shape, color, packaging, and label'
           : `The product "${productName}" (no reference photo — draw it from its name)`;
-        const text = ((document.getElementById('cover-text') || {}).value || '').trim();
-        const price = (pkg && pkg.input.price) || '';
+        const rawText = ((document.getElementById('cover-text') || {}).value || '').trim();
+        const text = shortenCoverHeadline(rawText);
+        const price = (state.coverGen.showPrice && pkg && pkg.input.price) ? pkg.input.price : '';
+        const origPrice = ((document.getElementById('cover-original-price') || {}).value || state.coverGen.originalPrice || '').trim();
         const prompt = style.prompt
           .replaceAll('{PRODUCT}', productSeg)
           .replaceAll('{TEXT}', text)
-          .replaceAll('{PRICE}', price || 'PROMO');
+          .replaceAll('{PRICE}', price || 'PROMO')
+          .replaceAll('{ORIGINAL_PRICE}', origPrice);
         return { id: style.id, label: style.label, prompt, suffix: COVER_SUFFIX };
       }
 
@@ -9126,9 +9521,25 @@
           return;
         }
         const style = COVER_STYLES.find((s) => s.id === state.coverGen.selectedStyleId) || COVER_STYLES[0];
-        if (style.id === 'cover_harga_coret' && (!pkg.input.price || !state.coverGen.showPrice)) {
-          showToast('Gaya Harga Coret butuh harga dari paket — aktifkan "Tampilkan harga" dan pastikan paket punya harga.');
-          return;
+        const errOrig = document.getElementById('err-cover-original-price');
+        if (errOrig) { errOrig.textContent = ''; errOrig.hidden = true; }
+        if (style.id === 'cover_harga_coret') {
+          if (!pkg.input.price || !state.coverGen.showPrice) {
+            showToast('Gaya Harga Coret butuh harga dari paket — aktifkan "Tampilkan harga" dan pastikan paket punya harga.');
+            return;
+          }
+          const origInput = document.getElementById('cover-original-price');
+          const origPrice = ((origInput ? origInput.value : state.coverGen.originalPrice) || '').trim();
+          state.coverGen.originalPrice = origPrice;
+          if (!origPrice) {
+            if (errOrig) {
+              errOrig.textContent = 'Isi harga asli sebelum diskon dulu untuk gaya Harga Coret Diskon.';
+              errOrig.hidden = false;
+            }
+            showToast('Isi harga asli (sebelum diskon) dulu untuk gaya Harga Coret Diskon.');
+            if (origInput) origInput.focus();
+            return;
+          }
         }
         const countSel = document.getElementById('cover-count');
         const countRaw = countSel ? parseInt(countSel.value, 10) : 1;
@@ -9276,6 +9687,12 @@
         });
         const priceBox = document.getElementById('cover-show-price');
         if (priceBox) priceBox.addEventListener('change', () => { state.coverGen.showPrice = priceBox.checked; });
+        const origPriceInput = document.getElementById('cover-original-price');
+        if (origPriceInput) origPriceInput.addEventListener('input', () => {
+          state.coverGen.originalPrice = origPriceInput.value;
+          const errOrig = document.getElementById('err-cover-original-price');
+          if (errOrig) { errOrig.textContent = ''; errOrig.hidden = true; }
+        });
         const btn = document.getElementById('btn-generate-cover');
         if (btn) btn.addEventListener('click', handleGenerateCover);
         const clearBtn = document.getElementById('btn-cover-clear-all');
@@ -9716,6 +10133,7 @@
             idbDeleteByFilter(currentImagePkgId(), 'tab2');
             renderImageStudio();
             renderStandaloneFlow();
+            saveTab3PicksForPkg(currentImagePkgId());
             renderMotionTransfer();
             showToast('Hasil gambar dibersihkan');
           });
