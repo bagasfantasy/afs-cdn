@@ -8646,7 +8646,7 @@
         return {
           ...preset,
           prompt: preset.autoModelPrompt
-            .replaceAll('{gender}model', `${ethnicityText} ${genderText}model in ${styleText}`)
+            .replaceAll('{gender}model', `attractive, photogenic ${ethnicityText} ${genderText}model with clear skin in ${styleText}`)
             .replaceAll('{gender}', `${ethnicityText} ${genderText}`),
           suffix: (preset.suffix || '').replace('second reference photo', 'reference photo')
         };
@@ -8693,7 +8693,7 @@
               label: 'Gaya Custom',
               prompt: isUploadModel
                 ? `Dress the person in the FIRST reference image wearing the exact product from the SECOND reference image, in the following custom style: ${customText}`
-                : `Show a realistic ${ethnicity} ${gender}model in ${styleText} wearing the exact product from the reference image, in the following custom style: ${customText}`,
+                : `Show a realistic attractive, photogenic ${ethnicity} ${gender}model with clear skin in ${styleText} wearing the exact product from the reference image, in the following custom style: ${customText}`,
               suffix: isUploadModel
                 ? ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.'
                 : ' Keep the product\'s exact color, shape, fabric, and details faithful to the reference photo. No extra text overlays, no watermarks.'
