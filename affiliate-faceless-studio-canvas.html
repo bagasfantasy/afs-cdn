@@ -462,7 +462,7 @@
       box-shadow: 0 -4px 18px rgba(40, 24, 10, 0.06);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 4px;
     }
 
@@ -1795,6 +1795,51 @@
       color: var(--text-muted);
     }
 
+    /* Storyboard (tab terpisah): kartu panel 9:16 + metadata */
+    .sb-panel-img {
+      width: 104px;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex: none;
+      background: var(--surface-alt);
+    }
+
+    .sb-panel-placeholder {
+      width: 104px;
+      height: 185px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+
+    .sb-meta {
+      display: grid;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sb-meta b {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .sb-duration-input {
+      width: 68px;
+      min-height: 44px;
+      text-align: center;
+    }
+
     /* Checkbox pilih klip (hemat kredit: salin/generate yang perlu saja) */
     .flow-pick {
       display: inline-flex;
@@ -2824,6 +2869,10 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
           Prompt Video
         </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-storyboard" aria-selected="false" aria-controls="panel-storyboard" data-tab="storyboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+          Storyboard
+        </button>
         <button type="button" class="nav-tab" role="tab" id="tab-motion" aria-selected="false" aria-controls="panel-motion" data-tab="motion">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M7 21l3-7 2 3 3-6 2 10"/><path d="M5 12l4-3 3 2 4-3 3 2"/></svg>
           Motion Control
@@ -2881,6 +2930,12 @@
         <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/>
       </svg>
       <span>Video</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-storyboard" data-tab="storyboard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+      </svg>
+      <span>Story</span>
     </button>
     <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-motion" data-tab="motion">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3504,6 +3559,7 @@
                       <label for="tryon-gender-female">Wanita</label>
                     </div>
                   </div>
+                  <label class="cover-check-row" id="tryon-hijab-row"><input type="checkbox" id="tryon-ai-hijab"> Berhijab</label>
                 </div>
 
                 <div class="field">
@@ -3638,6 +3694,84 @@
         </div>
         <div class="flow-note">Satu gambar = satu klip (3–15 detik; 11–15 detik butuh paket berbayar). Gratis: 50 kredit Flow/hari, Omni sampai 10 detik termasuk. Pilih gambar, tulis gerakannya, generate promptnya.</div>
         <div id="standalone-flow-root" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <!-- TAB: STORYBOARD (15-60 detik, 1 gambar = 1 klip) -->
+    <section id="panel-storyboard" class="panel" role="tabpanel" aria-labelledby="tab-storyboard" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Storyboard 15&ndash;60 Detik</h1>
+          <p class="page-sub">Dari naskah jadi gambar storyboard per panel, lalu jadi prompt video Flow per klip. 1 gambar = 1 klip.</p>
+        </div>
+      </div>
+
+      <section class="package-section" aria-labelledby="sec-sb-setup">
+        <div class="section-head">
+          <h2 id="sec-sb-setup" style="margin:0; font-size:1.05rem;">Pengaturan Storyboard</h2>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <span class="fieldset-legend">1. Durasi video</span>
+          <div class="choice-grid" role="group" aria-label="Durasi video storyboard">
+            <div class="choice-option">
+              <input type="radio" name="sb-duration" id="sb-dur-15" value="15">
+              <label for="sb-dur-15">15 detik</label>
+            </div>
+            <div class="choice-option">
+              <input type="radio" name="sb-duration" id="sb-dur-30" value="30" checked>
+              <label for="sb-dur-30">30 detik</label>
+            </div>
+            <div class="choice-option">
+              <input type="radio" name="sb-duration" id="sb-dur-45" value="45">
+              <label for="sb-dur-45">45 detik</label>
+            </div>
+            <div class="choice-option">
+              <input type="radio" name="sb-duration" id="sb-dur-60" value="60">
+              <label for="sb-dur-60">60 detik</label>
+            </div>
+          </div>
+          <p class="field-hint" style="margin:6px 0 0;">15 detik = 4 panel (grid 2&times;2). 30&ndash;60 detik = 9 panel (grid 3&times;3). Maksimal 60 detik.</p>
+        </div>
+
+        <div class="field" id="sb-source-pkg" hidden>
+          <span class="fieldset-legend">2. Sumber naskah</span>
+          <p class="flow-note" id="sb-source-pkg-text" style="margin-top:6px;"></p>
+        </div>
+
+        <div class="field" id="sb-source-paste" hidden>
+          <label for="sb-script-input">2. Tempel naskah pendek <span class="label-hint">(satu adegan per baris &mdash; 4 baris untuk 15 detik, 9 baris untuk 30&ndash;60 detik)</span></label>
+          <textarea class="textarea" id="sb-script-input" rows="4" placeholder="Contoh:&#10;Hook: tangan menunjukkan serum di depan kamera&#10;Masalah: kulit kusam habis begadang&#10;Demo: tetes serum, usap ke pipi&#10;CTA: cek keranjang kuning"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="sb-product-name">Nama Produk <span class="label-hint">(dipakai verbatim sebagai PRODUCT LOCK di semua prompt)</span></label>
+          <input type="text" class="input" id="sb-product-name" placeholder="Contoh: Serum Wajah Niacinamide 5% 20ml" autocomplete="off">
+        </div>
+
+        <div class="flow-note" id="sb-estimate"></div>
+        <div class="flow-note" id="sb-ref-hint" hidden></div>
+        <p class="field-error" id="sb-error" role="alert" hidden></p>
+
+        <div class="submit-stack">
+          <button type="button" class="btn btn-accent" id="btn-generate-storyboard">Buat Storyboard</button>
+        </div>
+        <div id="sb-progress-wrap" style="margin-top:12px;" hidden>
+          <div class="progress-track"><div class="progress-fill" id="sb-progress-fill" style="width:0%"></div></div>
+          <p class="field-hint" id="sb-progress-label" style="margin:6px 0 0;"></p>
+        </div>
+        <p class="field-hint" id="sb-duration-hint" hidden></p>
+      </section>
+
+      <section class="package-section" aria-labelledby="sec-sb-results">
+        <div class="section-head">
+          <h2 id="sec-sb-results" style="margin:0; font-size:1.05rem;">Panel Storyboard</h2>
+          <div class="head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sb-copy-all" disabled>Salin Semua Prompt</button>
+          </div>
+        </div>
+        <div class="flow-note" id="sb-total-line" style="margin-top:10px;" hidden></div>
+        <div id="sb-results-root" aria-live="polite" style="margin-top:10px;"></div>
       </section>
     </section>
 
@@ -4564,6 +4698,7 @@
           tryOnAiGenderTouched: false,
           tryOnAiEthnicity: 'Indonesian', // Indonesian | East Asian
           tryOnAiStyle: 'casual', // casual | formal | sporty
+          tryOnAiHijab: false, // true = model pakai hijab (hanya kalau gender Wanita)
           selectedPresetId: 'studio_putih',
           customStyle: '',
           status: 'empty', // empty | loading | error | ready
@@ -4580,6 +4715,17 @@
           error: null,
           errorField: null,
           results: [] // { id, key, label, prompt, durationSec, camera, selected }
+        },
+        storyboard: { // Storyboard (tab terpisah): durasi 15/30/45/60 dtk, panel 4 atau 9
+          durationSec: 30, // 15 | 30 | 45 | 60
+          productName: '',
+          productNameTouched: false,
+          plan: null, // { durationSec, panelCount, gridCols, productLock, pkgId, source, panels: [{ idx, shotId, shotLabel, shotPhrase, camera, action, vo, section, durationSec, imageDataUrl, mimeType, status, error, videoPrompt }] }
+          status: 'empty', // empty | loading | ready
+          error: null,
+          promptError: null,
+          progress: null, // { done, total }
+          mode: '' // 'grid' | 'per-panel' — jalur gambar yang dipakai terakhir
         },
         motionTransfer: { // Motion Control (Tab 4): 1 gambar aktif + metadata video referensi
           image: null, // { key, source: 'tab2'|'upload', resultId, name, sub, isAiModel, mimeType, dataUrl }
@@ -4666,6 +4812,7 @@
         beatContainer: document.getElementById('beat-images-container'),
         standaloneFlowRoot: document.getElementById('standalone-flow-root'),
         motionTransferRoot: document.getElementById('motion-transfer-root'),
+        storyboardRoot: document.getElementById('sb-results-root'),
         activePkgChip: document.getElementById('active-pkg-chip'),
         activePkgSelect: document.getElementById('active-pkg-select'),
         btnToggleProjects: document.getElementById('btn-toggle-projects'),
@@ -4725,6 +4872,8 @@
         imgTryonUploadPanel: document.getElementById('img-tryon-upload-panel'),
         imgTryonAiPanel: document.getElementById('img-tryon-ai-panel'),
         tryOnAiEthnicity: document.getElementById('tryon-ai-ethnicity'),
+        tryOnAiHijab: document.getElementById('tryon-ai-hijab'),
+        tryOnHijabRow: document.getElementById('tryon-hijab-row'),
         imgModelUploadInput: document.getElementById('img-model-upload-input'),
         imgModelUploadPreviewCard: document.getElementById('img-model-upload-preview-card'),
         imgModelUploadPreviewImg: document.getElementById('img-model-upload-preview-img'),
@@ -5935,6 +6084,7 @@
           maybeOpenTabGuide('motion');
         }
         if (tabName === 'cover') renderCoverTab();
+        if (tabName === 'storyboard') renderStoryboardTab();
       }
 
       // Generator gambar tinggal permanen di Tab 2 (Foto Studio). Dulu node-nya harus
@@ -6643,6 +6793,594 @@
         if (btnSel) btnSel.disabled = sel.length === 0;
       }
 
+      // ---- STORYBOARD (tab terpisah) ----
+      // Dari naskah (paket Tab 1 / tempel manual) jadi gambar storyboard per panel,
+      // lalu tiap panel jadi 1 prompt video Flow (B1, first-frame-only, rule 13).
+      // Durasi dipilih dulu (15/30/45/60 dtk, default 30). Jumlah panel HANYA 4
+      // (grid 2x2, untuk 15 dtk) atau 9 (grid 3x3, untuk 30-60 dtk): dua grid
+      // yang crop-nya bersih ke 9:16. Anotasi panel = metadata HTML di app,
+      // TIDAK PERNAH dibakar ke gambar. Jalur gambar keyless-first; error gambar
+      // tidak pernah membuka modal pasang API key.
+      const SB_DURATIONS = [15, 30, 45, 60];
+      const SB_STYLE_LINE = 'Warm natural daylight, authentic UGC creator framing, real lived-in home background.';
+      const SB_SHOT_PLANS = {
+        4: [
+          { id: 'wide', label: 'Wide Establishing', phrase: 'wide establishing shot, eye level, the product on a table in a lived-in room', camera: 'slow dolly-in' },
+          { id: 'medium', label: 'Medium', phrase: 'medium shot, hands holding the product at chest height', camera: 'static' },
+          { id: 'closeup', label: 'Close-up Detail', phrase: 'close-up detail shot, the product label filling the frame', camera: 'slow pan left' },
+          { id: 'medium-cta', label: 'Medium (CTA)', phrase: 'medium shot, a hand placing the product back on the table next to its box', camera: 'slow zoom out' }
+        ],
+        9: [
+          { id: 'wide', label: 'Wide Establishing', phrase: 'wide establishing shot, eye level, the product on a table in a lived-in room', camera: 'slow dolly-in' },
+          { id: 'medium', label: 'Medium', phrase: 'medium shot, hands holding the product at chest height', camera: 'static' },
+          { id: 'closeup', label: 'Close-up Detail', phrase: 'close-up detail shot, the product label filling the frame', camera: 'slow pan left' },
+          { id: 'insert', label: 'Insert', phrase: 'insert shot, hands opening the product', camera: 'slow tilt up' },
+          { id: 'topdown', label: 'Top-down', phrase: 'top-down shot, the product centered on a flat surface', camera: 'static top-down' },
+          { id: 'ots', label: 'Over-the-shoulder', phrase: 'over-the-shoulder shot, hands reaching for the product', camera: 'handheld follow' },
+          { id: 'medium2', label: 'Medium', phrase: 'medium shot, hands using the product', camera: 'slow pan right' },
+          { id: 'closeup2', label: 'Close-up', phrase: 'close-up shot, the product in use, hands in frame', camera: 'slow zoom out' },
+          { id: 'wide-cta', label: 'Wide (CTA)', phrase: 'wide shot, the product on the table with its box beside it', camera: 'static' }
+        ]
+      };
+
+      function sbPanelCountForDuration(d) {
+        return d <= 15 ? 4 : 9;
+      }
+
+      // Bagi total durasi ke N panel (bilangan bulat 3-10 dtk): 15/4 = 4,4,4,3;
+      // 30/9 = 4,4,4,3,3,3,3,3,3; 45/9 = 5 x 9; 60/9 = 7,7,7,7,7,7,6,6,6.
+      function sbDistributeDurations(total, n) {
+        const base = Math.floor(total / n);
+        let rem = total - base * n;
+        const out = [];
+        for (let i = 0; i < n; i++) out.push(base + (rem-- > 0 ? 1 : 0));
+        return out;
+      }
+
+      function sbShortAction(text) {
+        const t = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!t) return 'a hand shows the product';
+        if (t.length <= 200) return t;
+        return t.slice(0, 200).replace(/\s+\S*$/, '');
+      }
+
+      // PRODUCT LOCK: nama produk + catatan Tab 2, kalimat yang SAMA PERSIS di
+      // semua prompt gambar dan video. Catatan Tab 2 memang dibuat untuk ini
+      // ("membantu AI menjaga detail"); deskripsi panjang Tab 1 tidak dipakai
+      // supaya lock tetap pendek dan tidak berubah-ubah.
+      function sbBuildProductLock() {
+        const pkg = state.currentPackage;
+        const name = (state.storyboard.productName || '').trim()
+          || (pkg && pkg.input && pkg.input.productName) || '';
+        const note = (els.imgProductNote && els.imgProductNote.value.trim()) || '';
+        const parts = [];
+        if (name) parts.push(name);
+        if (note && !parts.join(' ').includes(note)) parts.push(note);
+        return parts.join(', ') || 'the product';
+      }
+
+      function sbBeatsFromSource() {
+        const pkg = state.currentPackage;
+        if (pkg && Array.isArray(pkg.scriptBeats) && pkg.scriptBeats.length) {
+          return {
+            source: 'package',
+            beats: pkg.scriptBeats.map((b) => ({
+              section: b.section || '', time: b.time || '',
+              spoken: b.spoken || '', visual: b.visual || ''
+            }))
+          };
+        }
+        const pasted = (document.getElementById('sb-script-input')?.value || '')
+          .split('\n').map((s) => s.trim()).filter(Boolean);
+        if (!pasted.length) return null;
+        return {
+          source: 'paste',
+          beats: pasted.map((line, i) => ({
+            section: `Adegan ${i + 1}`, time: '', spoken: line, visual: line
+          }))
+        };
+      }
+
+      function sbBuildPlan() {
+        const sb = state.storyboard;
+        const src = sbBeatsFromSource();
+        if (!src) return { error: 'Tempel naskah dulu di bawah (satu adegan per baris), atau buat paket di Tab 1.' };
+        const panelCount = sbPanelCountForDuration(sb.durationSec);
+        const gridCols = panelCount === 4 ? 2 : 3;
+        const durations = sbDistributeDurations(sb.durationSec, panelCount);
+        const shots = SB_SHOT_PLANS[panelCount];
+        const productLock = sbBuildProductLock();
+        const beats = src.beats;
+        const panels = shots.map((shot, k) => {
+          const beat = beats[Math.min(beats.length - 1, Math.floor((k * beats.length) / panelCount))];
+          return {
+            idx: k,
+            shotId: shot.id,
+            shotLabel: shot.label,
+            shotPhrase: shot.phrase,
+            camera: shot.camera,
+            action: sbShortAction(beat.visual || beat.spoken),
+            vo: (beat.spoken || '').trim(),
+            section: beat.section || '',
+            durationSec: durations[k],
+            imageDataUrl: '',
+            mimeType: 'image/png',
+            status: 'empty',
+            error: '',
+            videoPrompt: ''
+          };
+        });
+        return { durationSec: sb.durationSec, panelCount, gridCols, productLock, source: src.source, panels };
+      }
+
+      // Template A2 (riset): satu lembar grid, lalu crop. Tanpa em dash.
+      function sbBuildGridImagePrompt(plan, hasRef) {
+        const lockLine = hasRef
+          ? `Use the reference image for the exact product: ${plan.productLock}.`
+          : `The exact product: ${plan.productLock}.`;
+        const panelLines = plan.panels.map((p) => `Panel ${p.idx + 1} (${p.shotLabel}): ${p.action}.`).join('\n');
+        return stripEmDash([
+          `Create ONE 9:16 vertical storyboard sheet containing EXACTLY ${plan.panelCount} panels in a ${plan.gridCols}x${plan.gridCols} grid. Read panels left to right, top to bottom. EXACTLY ${plan.panelCount} equal rectangular panels with clean straight gutters, no overlapping panels.`,
+          `${lockLine} Keep the product's exact shape, color, packaging, and label identical in every panel. Keep the background setting, lighting direction, and warm authentic UGC look consistent across all panels.`,
+          panelLines,
+          'Each panel shows a different shot size and a different moment. No two panels alike. No face in frame, no text, no captions, no panel numbers, no watermarks.'
+        ].join('\n'));
+      }
+
+      // Template A1 (riset): satu panel per panggilan, PRODUCT LOCK verbatim.
+      function sbBuildPanelImagePrompt(p, plan, hasRef) {
+        const lockLine = hasRef
+          ? `The exact product from the reference image: ${plan.productLock}.`
+          : `The exact product: ${plan.productLock}.`;
+        return stripEmDash([
+          `${lockLine} Keep the product's exact shape, color, packaging, and label identical in every panel. Change only the background, lighting, surface, and camera composition.`,
+          `9:16 vertical storyboard panel. ${SB_STYLE_LINE} SHOT: ${p.shotPhrase}. SCENE: ${p.action}. CAMERA: ${p.camera}.`,
+          'Keep unchanged: product, hands, skin tone, lighting direction, background setting. Change only: the framing and the hand action described above.',
+          'No face in frame, no text, no captions, no numbers, no panel borders, no watermarks.'
+        ].join('\n'));
+      }
+
+      // Potong lembar grid jadi panel-panel 9:16 (fraksi tetap: 50% untuk 2x2,
+      // 33,3% untuk 3x3). Urutan: kiri ke kanan, atas ke bawah.
+      function sbCropGridImage(dataUrl, cols) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const cw = img.naturalWidth / cols;
+              const ch = img.naturalHeight / cols;
+              const out = [];
+              for (let r = 0; r < cols; r++) {
+                for (let c = 0; c < cols; c++) {
+                  const canvas = document.createElement('canvas');
+                  canvas.width = Math.max(1, Math.round(cw));
+                  canvas.height = Math.max(1, Math.round(ch));
+                  canvas.getContext('2d').drawImage(img, c * cw, r * ch, cw, ch, 0, 0, canvas.width, canvas.height);
+                  out.push(canvas.toDataURL('image/jpeg', 0.92));
+                }
+              }
+              resolve(out);
+            } catch (err) {
+              reject(new Error('Gagal memotong gambar grid.'));
+            }
+          };
+          img.onerror = () => reject(new Error('Gagal memotong gambar grid.'));
+          img.src = dataUrl;
+        });
+      }
+
+      // Error gambar: hanya pesan + Coba Lagi. TIDAK PERNAH membuka modal kunci.
+      function sbFriendlyImageError(err) {
+        if (!err) return 'Server ramai / kuota penuh, coba lagi sebentar lagi.';
+        if (err.isAuthOrMissing) return 'Layanan gambar bawaan belum tersedia di sini, coba lagi sebentar lagi.';
+        const msg = String(err.message || '');
+        if (/429|kuota penuh|ramai|failed to fetch|networkerror|network request failed/i.test(msg)) return 'Server ramai / kuota penuh, coba lagi sebentar lagi.';
+        return msg || 'Server ramai / kuota penuh, coba lagi sebentar lagi.';
+      }
+
+      // Item untuk callGeminiStandaloneFlowPrompts (rule 13): motion-nya dibuat
+      // spesifik per panel (shot + aksi + gerakan kamera + durasi + VO) supaya
+      // prompt video yang ditulis Gemini presisi, bukan template hambar.
+      function sbPromptItems(panels) {
+        return panels.map((p) => ({
+          key: `sb-${p.idx}`,
+          mimeType: p.mimeType || 'image/png',
+          base64: (p.imageDataUrl.split(',')[1] || ''),
+          name: `Panel ${p.idx + 1} - ${p.shotLabel}`,
+          motion: `Shot: ${p.shotPhrase}. Action: ${p.action}. Camera: ${p.camera}. Duration: ${p.durationSec} seconds. VO: "${p.vo || ''}"`
+        }));
+      }
+
+      // Tulis prompt video (B1) via fungsi rule 13 yang sudah ada. Mode Tab 2
+      // dipaksa 'product' selama panggilan supaya aturan faceless yang dipakai,
+      // bukan aturan try-on (storyboard selalu faceless, tangan saja).
+      // Durasi rencana tetap jadi patokan (fungsi rule 13 mengunci 4-8 dtk).
+      async function sbWriteVideoPrompts(panels, productLock) {
+        const items = sbPromptItems(panels);
+        const prevMode = state.imageGen.mode;
+        let results = [];
+        try {
+          state.imageGen.mode = 'product';
+          results = await callGeminiStandaloneFlowPrompts(items, productLock, null);
+        } finally {
+          state.imageGen.mode = prevMode;
+        }
+        const byKey = new Map(results.map((r) => [r.key, r]));
+        panels.forEach((p) => {
+          const r = byKey.get(`sb-${p.idx}`);
+          if (r && r.prompt) {
+            p.videoPrompt = stripEmDash(r.prompt);
+            p.camera = stripEmDash(r.camera || p.camera);
+          }
+        });
+      }
+
+      function sbUpdateEstimate() {
+        const el = document.getElementById('sb-estimate');
+        if (!el) return;
+        const d = state.storyboard.durationSec;
+        const panels = sbPanelCountForDuration(d);
+        el.innerHTML = `Perkiraan Flow: <strong>${d} detik ~ ${d * 3} kredit (720p) / ${d} kredit (360p)</strong> - ${panels} panel x 1 klip. Kuota gratis Flow 50 kredit/hari. Angka ini estimasi, bisa berubah.`;
+      }
+
+      function sbUpdateRefHint() {
+        const el = document.getElementById('sb-ref-hint');
+        if (!el) return;
+        const hasRef = !!state.imageGen.refFile;
+        el.hidden = hasRef;
+        if (!hasRef) el.textContent = 'Belum ada foto produk di Tab 2 - konsistensi produk hanya mengandalkan teks. Unggah foto produk di Tab 2 supaya produk di tiap panel lebih konsisten.';
+      }
+
+      function sbPanelCardHtml(p) {
+        const imgHtml = p.imageDataUrl
+          ? `<img class="sb-panel-img" src="${p.imageDataUrl}" alt="Panel ${p.idx + 1}: ${escapeHtml(p.shotLabel)}">`
+          : `<div class="sb-panel-placeholder">${p.status === 'loading' ? 'Membuat gambar...' : (p.status === 'error' ? 'Gambar gagal - coba lagi di bawah' : 'Belum ada gambar')}</div>`;
+        const errorHtml = (p.status === 'error' && p.error) ? `<p class="field-error" role="alert">${escapeHtml(p.error)}</p>` : '';
+        const retryHtml = p.status === 'error' ? `<button type="button" class="btn btn-secondary btn-sm" data-sb-retry="${p.idx}">Coba Lagi</button>` : '';
+        return `<div class="sf-item">
+          <div class="sf-item-top">
+            ${imgHtml}
+            <div style="flex:1; min-width:0;">
+              <div class="sf-item-name">Panel ${p.idx + 1} - ${escapeHtml(p.shotLabel)}</div>
+              <div class="sf-item-sub">${p.section ? `${escapeHtml(p.section)} - ` : ''}Gerakan: ${escapeHtml(p.camera)}</div>
+            </div>
+            <div class="sf-item-actions">
+              ${p.imageDataUrl ? `<button type="button" class="btn btn-secondary sf-item-dl" data-sb-dl="${p.idx}">Unduh</button>` : ''}
+              ${p.videoPrompt ? `<button type="button" class="btn btn-secondary btn-sm" data-sb-copy="${p.idx}">Salin Prompt</button>` : ''}
+              ${retryHtml}
+            </div>
+          </div>
+          <div class="sb-meta">
+            <div>Durasi: <input type="number" class="input sb-duration-input" data-sb-duration="${p.idx}" value="${p.durationSec}" min="3" max="10" step="1" inputmode="numeric" aria-label="Durasi panel ${p.idx + 1} dalam detik"> detik - Shot: <b>${escapeHtml(p.shotLabel)}</b></div>
+            <div>VO: <b>&ldquo;${escapeHtml(p.vo || '(tanpa VO)')}&rdquo;</b></div>
+          </div>
+          ${errorHtml}
+          ${p.videoPrompt ? `<p class="flow-prompt-text">${escapeHtml(p.videoPrompt)}</p>` : ''}
+        </div>`;
+      }
+
+      function renderStoryboardResults() {
+        const root = els.storyboardRoot;
+        if (!root) return;
+        const sb = state.storyboard;
+        const totalLine = document.getElementById('sb-total-line');
+        const copyAllBtn = document.getElementById('btn-sb-copy-all');
+        if (!sb.plan || !sb.plan.panels.length) {
+          root.innerHTML = '<div class="flow-note">Belum ada storyboard. Pilih durasi, pastikan sumber naskah tersedia, lalu klik Buat Storyboard.</div>';
+          if (totalLine) totalLine.hidden = true;
+          if (copyAllBtn) copyAllBtn.disabled = true;
+          return;
+        }
+        const panels = sb.plan.panels;
+        const total = panels.reduce((s, p) => s + (Number(p.durationSec) || 0), 0);
+        const target = sb.plan.durationSec;
+        if (totalLine) {
+          totalLine.hidden = false;
+          totalLine.innerHTML = total === target
+            ? `Total durasi panel: <strong>${total} detik</strong> - sama dengan durasi video yang dipilih.`
+            : `Total durasi panel: <strong>${total} detik</strong> - target ${target} detik. <button type="button" class="btn btn-ghost btn-sm" id="btn-sb-even">Bagi Rata</button>`;
+        }
+        if (copyAllBtn) copyAllBtn.disabled = !panels.some((p) => p.videoPrompt);
+        root.innerHTML = `<div class="flow-list">${panels.map((p) => sbPanelCardHtml(p)).join('')}</div>`
+          + (sb.promptError ? `<p class="field-error" role="alert" style="margin-top:10px;">${escapeHtml(sb.promptError)} <button type="button" class="btn btn-secondary btn-sm" id="btn-sb-retry-prompts" style="margin-left:6px;">Tulis Ulang Prompt</button></p>` : '');
+
+        root.querySelectorAll('[data-sb-copy]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = sb.plan.panels[Number(btn.dataset.sbCopy)];
+            if (p && p.videoPrompt) copyText(p.videoPrompt, `Prompt video Panel ${p.idx + 1}`);
+          });
+        });
+        root.querySelectorAll('[data-sb-dl]').forEach((btn) => {
+          btn.addEventListener('click', () => sbDownloadPanel(Number(btn.dataset.sbDl)));
+        });
+        root.querySelectorAll('[data-sb-retry]').forEach((btn) => {
+          btn.addEventListener('click', () => retryStoryboardPanel(Number(btn.dataset.sbRetry)));
+        });
+        const retryPromptsBtn = root.querySelector('#btn-sb-retry-prompts');
+        if (retryPromptsBtn) retryPromptsBtn.addEventListener('click', () => retryStoryboardPrompts());
+        const evenBtn = document.getElementById('btn-sb-even');
+        if (evenBtn) evenBtn.addEventListener('click', () => sbEvenOutDurations());
+        root.querySelectorAll('[data-sb-duration]').forEach((inp) => {
+          inp.addEventListener('change', () => sbOnDurationChange(inp));
+        });
+      }
+
+      async function sbOnDurationChange(inp) {
+        const sb = state.storyboard;
+        if (!sb.plan) return;
+        const idx = Number(inp.dataset.sbDuration);
+        const p = sb.plan.panels[idx];
+        if (!p) return;
+        const raw = inp.value.trim();
+        if (raw === '') {
+          // Dikosongkan: kembali ke bagi rata.
+          p.durationSec = sbDistributeDurations(sb.plan.durationSec, sb.plan.panelCount)[idx];
+        } else {
+          const v = Math.round(Number(raw));
+          p.durationSec = Number.isFinite(v) ? Math.min(10, Math.max(3, v)) : p.durationSec;
+        }
+        inp.value = String(p.durationSec);
+        renderStoryboardResults();
+        // Teks prompt menyebut durasi klipnya; tulis ulang panel ini supaya
+        // teksnya ikut durasi baru (prompt lama tetap dipakai kalau gagal).
+        if (p.imageDataUrl && p.videoPrompt) {
+          try { await sbWriteVideoPrompts([p], sb.plan.productLock); } catch (_) {}
+          renderStoryboardResults();
+        }
+      }
+
+      async function sbEvenOutDurations() {
+        const sb = state.storyboard;
+        if (!sb.plan) return;
+        const dist = sbDistributeDurations(sb.plan.durationSec, sb.plan.panelCount);
+        sb.plan.panels.forEach((p, i) => { p.durationSec = dist[i]; });
+        renderStoryboardResults();
+        const withImages = sb.plan.panels.filter((p) => p.imageDataUrl && p.videoPrompt);
+        if (withImages.length) {
+          try { await sbWriteVideoPrompts(withImages, sb.plan.productLock); } catch (_) {}
+          renderStoryboardResults();
+        }
+      }
+
+      async function retryStoryboardPrompts() {
+        const sb = state.storyboard;
+        if (!sb.plan) return;
+        const withImages = sb.plan.panels.filter((p) => p.imageDataUrl);
+        if (!withImages.length) return;
+        sb.promptError = null;
+        renderStoryboardResults();
+        try {
+          await sbWriteVideoPrompts(withImages, sb.plan.productLock);
+        } catch (err) {
+          sb.promptError = (err && err.message) ? err.message : 'Gagal menulis prompt video.';
+        }
+        renderStoryboardResults();
+      }
+
+      function sbDownloadPanel(idx) {
+        const p = state.storyboard.plan && state.storyboard.plan.panels[idx];
+        if (!p || !p.imageDataUrl) { showToast('Gambar panel belum tersedia.'); return; }
+        const ext = (p.mimeType || '').includes('jpeg') ? 'jpg' : 'png';
+        const a = document.createElement('a');
+        a.href = p.imageDataUrl;
+        a.download = `storyboard-panel-${idx + 1}-${slugifyFilename(state.storyboard.productName || 'produk')}-${Date.now()}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast(`Panel ${idx + 1} diunduh`);
+      }
+
+      async function retryStoryboardPanel(idx) {
+        const sb = state.storyboard;
+        if (!sb.plan) return;
+        const p = sb.plan.panels[idx];
+        if (!p || p.status === 'loading') return;
+        p.status = 'loading';
+        p.error = '';
+        renderStoryboardResults();
+        const refFile = state.imageGen.refFile;
+        try {
+          const preset = {
+            id: `storyboard-panel-${idx + 1}`,
+            label: `Panel ${idx + 1}`,
+            prompt: sbBuildPanelImagePrompt(p, sb.plan, !!refFile),
+            suffix: ' ' // Template A1 sudah lengkap; jangan tambah suffix default.
+          };
+          const gen = await callGeminiImageForPreset(refFile ? [refFile] : [], preset, '9:16', '', canvasOnlyApiKey());
+          p.imageDataUrl = gen.dataUrl;
+          p.mimeType = gen.mimeType || 'image/png';
+          p.status = 'ready';
+          p.error = '';
+        } catch (err) {
+          p.status = 'error';
+          p.error = sbFriendlyImageError(err);
+          renderStoryboardResults();
+          return;
+        }
+        try {
+          await sbWriteVideoPrompts([p], sb.plan.productLock);
+        } catch (err) {
+          sb.promptError = (err && err.message) ? err.message : 'Gagal menulis prompt video.';
+          showToast('Gambar panel jadi, tapi prompt video gagal - coba tombol Tulis Ulang Prompt.');
+        }
+        renderStoryboardResults();
+      }
+
+      function renderStoryboardTab() {
+        wireStoryboardStatic();
+        const sb = state.storyboard;
+        const pkg = state.currentPackage;
+        const hasPkgBeats = !!(pkg && Array.isArray(pkg.scriptBeats) && pkg.scriptBeats.length);
+        const pkgBlock = document.getElementById('sb-source-pkg');
+        const pasteBlock = document.getElementById('sb-source-paste');
+        if (pkgBlock) pkgBlock.hidden = !hasPkgBeats;
+        if (pasteBlock) pasteBlock.hidden = hasPkgBeats;
+        const pkgText = document.getElementById('sb-source-pkg-text');
+        if (pkgText && hasPkgBeats) {
+          pkgText.innerHTML = `Paket aktif: <strong>${escapeHtml(pkg.input.productName || 'Tanpa nama')}</strong> - ${pkg.scriptBeats.length} beat naskah dipakai sebagai adegan.`;
+        }
+        const nameInput = document.getElementById('sb-product-name');
+        if (nameInput && !sb.productNameTouched && !sb.productName && pkg) {
+          sb.productName = pkg.input.productName || '';
+          nameInput.value = sb.productName;
+        }
+        const errEl = document.getElementById('sb-error');
+        if (errEl) {
+          errEl.hidden = !sb.error;
+          errEl.textContent = sb.error || '';
+        }
+        sbUpdateEstimate();
+        sbUpdateRefHint();
+        const durHint = document.getElementById('sb-duration-hint');
+        if (durHint) {
+          const stale = sb.plan && sb.plan.pkgId !== (pkg ? pkg.id : 'none');
+          const durChanged = sb.plan && sb.plan.durationSec !== sb.durationSec;
+          durHint.hidden = !(stale || durChanged);
+          if (stale) durHint.textContent = 'Paket berubah sejak storyboard ini dibuat - klik Buat Storyboard lagi untuk rencana baru.';
+          else if (durChanged) durHint.textContent = 'Durasi diubah - klik Buat Storyboard lagi untuk rencana baru.';
+        }
+        renderStoryboardResults();
+      }
+
+      let sbStaticWired = false;
+      function wireStoryboardStatic() {
+        if (sbStaticWired) return;
+        sbStaticWired = true;
+        document.querySelectorAll('input[name="sb-duration"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            const v = Number(radio.value);
+            if (SB_DURATIONS.includes(v)) state.storyboard.durationSec = v;
+            sbUpdateEstimate();
+            const durHint = document.getElementById('sb-duration-hint');
+            if (durHint) {
+              const changed = state.storyboard.plan && state.storyboard.plan.durationSec !== state.storyboard.durationSec;
+              durHint.hidden = !changed;
+              if (changed) durHint.textContent = 'Durasi diubah - klik Buat Storyboard lagi untuk rencana baru.';
+            }
+          });
+        });
+        const nameInput = document.getElementById('sb-product-name');
+        if (nameInput) nameInput.addEventListener('input', () => {
+          state.storyboard.productName = nameInput.value;
+          state.storyboard.productNameTouched = true;
+        });
+        const genBtn = document.getElementById('btn-generate-storyboard');
+        if (genBtn) genBtn.addEventListener('click', () => generateStoryboard());
+        const copyAllBtn = document.getElementById('btn-sb-copy-all');
+        if (copyAllBtn) copyAllBtn.addEventListener('click', () => {
+          const panels = (state.storyboard.plan?.panels || []).filter((p) => p.videoPrompt);
+          if (!panels.length) { showToast('Belum ada prompt video.'); return; }
+          copyText(panels.map((p) => `[Panel ${p.idx + 1} | ${p.shotLabel} | ${p.durationSec} detik | ${p.camera}]\n${p.videoPrompt}`).join('\n\n'), 'Semua prompt video storyboard');
+        });
+      }
+
+      async function generateStoryboard() {
+        const sb = state.storyboard;
+        if (sb.status === 'loading') return;
+        const planOrErr = sbBuildPlan();
+        if (planOrErr.error) {
+          sb.error = planOrErr.error;
+          showToast(planOrErr.error);
+          renderStoryboardTab();
+          return;
+        }
+        const plan = planOrErr;
+        plan.pkgId = state.currentPackage ? state.currentPackage.id : 'none';
+        plan.panels.forEach((p) => {
+          p.status = 'loading';
+          p.error = '';
+          p.imageDataUrl = '';
+          p.videoPrompt = '';
+        });
+        sb.plan = plan;
+        sb.status = 'loading';
+        sb.error = null;
+        sb.promptError = null;
+        sb.mode = '';
+        renderStoryboardTab();
+        const genBtn = document.getElementById('btn-generate-storyboard');
+        if (genBtn) genBtn.disabled = true;
+        const progressWrap = document.getElementById('sb-progress-wrap');
+        const progressFill = document.getElementById('sb-progress-fill');
+        const progressLabel = document.getElementById('sb-progress-label');
+        const setProgress = (done, total, label) => {
+          if (progressWrap) progressWrap.hidden = false;
+          if (progressFill) progressFill.style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
+          if (progressLabel) progressLabel.textContent = label || '';
+        };
+        try {
+          const refFile = state.imageGen.refFile;
+          const refFiles = refFile ? [refFile] : [];
+          const key = canvasOnlyApiKey();
+          const cols = plan.gridCols;
+          let gridOk = false;
+          setProgress(0, plan.panelCount, `Membuat grid ${cols}x${cols}...`);
+          try {
+            const gridPreset = {
+              id: 'storyboard-grid',
+              label: `Storyboard Grid ${cols}x${cols}`,
+              prompt: sbBuildGridImagePrompt(plan, !!refFile),
+              suffix: ' ' // Template grid sudah lengkap; jangan tambah suffix default.
+            };
+            const grid = await callGeminiImageForPreset(refFiles, gridPreset, '9:16', '', key);
+            const cells = await sbCropGridImage(grid.dataUrl, cols);
+            if (cells.length !== plan.panelCount) throw new Error('Jumlah panel hasil crop tidak sesuai rencana.');
+            plan.panels.forEach((p, i) => {
+              p.imageDataUrl = cells[i];
+              p.mimeType = 'image/jpeg';
+              p.status = 'ready';
+            });
+            sb.mode = 'grid';
+            gridOk = true;
+            setProgress(plan.panelCount, plan.panelCount, 'Grid jadi, memotong panel...');
+            renderStoryboardResults();
+          } catch (err) {
+            // Grid gagal (grid miring / jumlah panel meleset / kuota) - fallback
+            // ke per-panel (A1). Bukan kegagalan total; sampaikan jujur.
+            sb.mode = 'per-panel';
+            showToast('Grid gagal, generate per panel');
+          }
+          if (!gridOk) {
+            for (let i = 0; i < plan.panels.length; i++) {
+              const p = plan.panels[i];
+              setProgress(i, plan.panelCount, `Membuat gambar panel ${i + 1} dari ${plan.panelCount}...`);
+              try {
+                const preset = {
+                  id: `storyboard-panel-${i + 1}`,
+                  label: `Panel ${i + 1}`,
+                  prompt: sbBuildPanelImagePrompt(p, plan, !!refFile),
+                  suffix: ' '
+                };
+                const gen = await callGeminiImageForPreset(refFiles, preset, '9:16', '', key);
+                p.imageDataUrl = gen.dataUrl;
+                p.mimeType = gen.mimeType || 'image/png';
+                p.status = 'ready';
+                p.error = '';
+              } catch (err) {
+                p.status = 'error';
+                p.error = sbFriendlyImageError(err);
+              }
+              renderStoryboardResults();
+            }
+          }
+          const withImages = plan.panels.filter((p) => p.imageDataUrl);
+          if (withImages.length) {
+            setProgress(plan.panelCount, plan.panelCount, 'Menulis prompt video...');
+            try {
+              await sbWriteVideoPrompts(withImages, plan.productLock);
+            } catch (err) {
+              sb.promptError = (err && err.message) ? err.message : 'Gagal menulis prompt video.';
+              showToast('Gambar jadi, tapi prompt video gagal - coba tombol Tulis Ulang Prompt.');
+            }
+          }
+        } finally {
+          sb.status = 'ready';
+          if (genBtn) genBtn.disabled = false;
+          if (progressWrap) progressWrap.hidden = true;
+          renderStoryboardTab();
+        }
+      }
+
       async function callGeminiStandaloneFlowPrompts(items, productName, signal) {
         const isTryOn = state.imageGen.mode === 'tryon';
         const tryOnPreset = isTryOn
@@ -7233,7 +7971,11 @@
       }
 
       function hasTab1ProductInput() {
-        return Boolean((els.prodInput && els.prodInput.value.trim()) || (els.prodCleanName && els.prodCleanName.value.trim()));
+        // Nama bersih hanya dihitung kalau kotak deteksinya lagi tampil (input berupa link).
+        // Kalau link sudah dikosongkan, kotaknya ketutup tapi nilainya bisa nyangkut —
+        // tombol demo harus muncul lagi, jangan ketahan nilai tak terlihat.
+        const cleanNameVisible = els.prodCleanName && els.linkDetectBox && !els.linkDetectBox.hidden && els.prodCleanName.value.trim();
+        return Boolean((els.prodInput && els.prodInput.value.trim()) || cleanNameVisible);
       }
 
       function updateDemoButtonVisibility() {
@@ -8988,6 +9730,7 @@
         state.imageGen.tryOnAiGender = gender;
         const radio = document.querySelector(`input[name="tryon-ai-gender"][value="${gender}"]`);
         if (radio) radio.checked = true;
+        updateTryOnHijabVisibility();
       }
 
       function resolvedTryOnAiGenderText() {
@@ -8995,6 +9738,21 @@
         if (g === 'male') return 'male adult ';
         if (g === 'female') return 'female adult ';
         return tryOnAutoModelGender();
+      }
+
+      function resolvedTryOnAiHijabText() {
+        return (state.imageGen.tryOnAiGender === 'female' && state.imageGen.tryOnAiHijab) ? ' wearing a hijab' : '';
+      }
+
+      // Checkbox Berhijab hanya relevan untuk model Wanita: kalau gender Pria,
+      // sembunyikan dan otomatis tidak tercentang.
+      function updateTryOnHijabVisibility() {
+        const isFemale = state.imageGen.tryOnAiGender === 'female';
+        if (els.tryOnHijabRow) els.tryOnHijabRow.hidden = !isFemale;
+        if (!isFemale) {
+          state.imageGen.tryOnAiHijab = false;
+          if (els.tryOnAiHijab) els.tryOnAiHijab.checked = false;
+        }
       }
 
       const TRYON_AI_ETHNICITY_ALLOWLIST = ['Indonesian', 'East Asian', 'European'];
@@ -9016,7 +9774,7 @@
         return {
           ...preset,
           prompt: preset.autoModelPrompt
-            .replaceAll('{gender}model', `attractive, photogenic ${ethnicityText} ${genderText}model with clear skin in ${styleText}`)
+            .replaceAll('{gender}model', `attractive, photogenic ${ethnicityText} ${genderText}model${resolvedTryOnAiHijabText()} with clear skin in ${styleText}`)
             .replaceAll('{gender}', `${ethnicityText} ${genderText}`),
           suffix: (preset.suffix || '').replace('second reference photo', 'reference photo')
         };
@@ -9063,7 +9821,7 @@
               label: 'Gaya Custom',
               prompt: isUploadModel
                 ? `Dress the person in the FIRST reference image wearing the exact product from the SECOND reference image, in the following custom style: ${customText}`
-                : `Show a realistic attractive, photogenic ${ethnicity} ${gender}model with clear skin in ${styleText} wearing the exact product from the reference image, in the following custom style: ${customText}`,
+                : `Show a realistic attractive, photogenic ${ethnicity} ${gender}model${resolvedTryOnAiHijabText()} with clear skin in ${styleText} wearing the exact product from the reference image, in the following custom style: ${customText}`,
               suffix: isUploadModel
                 ? ' Keep the product\'s exact color, shape, fabric, and details faithful to the second reference photo. No extra text overlays, no watermarks.'
                 : ' Keep the product\'s exact color, shape, fabric, and details faithful to the reference photo. No extra text overlays, no watermarks.'
@@ -10039,7 +10797,11 @@
           radio.addEventListener('change', () => {
             state.imageGen.tryOnAiGender = radio.value;
             state.imageGen.tryOnAiGenderTouched = true;
+            updateTryOnHijabVisibility();
           });
+        });
+        if (els.tryOnAiHijab) els.tryOnAiHijab.addEventListener('change', () => {
+          state.imageGen.tryOnAiHijab = els.tryOnAiHijab.checked;
         });
         document.querySelectorAll('input[name="tryon-ai-style"]').forEach((radio) => {
           radio.addEventListener('change', () => {
@@ -10160,7 +10922,7 @@
         restoreImagesForPkg(currentImagePkgId());
         // Deep link: #foto / #video / #motion / #cover / #guide langsung buka tab itu.
         const initialTab = (location.hash || '').replace('#', '');
-        if (['naskah', 'foto', 'video', 'motion', 'cover', 'guide'].includes(initialTab)) switchTab(initialTab);
+        if (['naskah', 'foto', 'video', 'motion', 'cover', 'guide', 'storyboard'].includes(initialTab)) switchTab(initialTab);
       }
 
       init();
