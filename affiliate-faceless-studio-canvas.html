@@ -9,24 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #E9EBF1;
+      --bg: #FAF6F0;
       --surface: #FFFFFF;
-      --surface-alt: #F1F2F7;
-      --text: #1E2433;
-      --text-muted: #6B7280;
-      --primary: #3B6FD4;
-      --primary-hover: #2F5FC0;
-      --primary-ink: #2F5FC0;
-      --primary-tint: #E3ECFD;
-      --accent: #3B6FD4;
-      --accent-hover: #2F5FC0;
-      --accent-ink: #FFFFFF;
-      --brand: #3B6FD4;
-      --brand-strong: #3B6FD4;
-      --brand-ink: #2F5FC0;
-      --brand-tint: #E3ECFD;
-      --border: #E3E6EE;
-      --border-strong: #C6CBD9;
+      --surface-alt: #F3EDE4;
+      --text: #140E09;
+      --text-muted: #5C4E42;
+      --primary: #ffa94d;
+      --primary-hover: #ff9a3d;
+      --primary-ink: #A33A00;
+      --primary-tint: #FFEAD8;
+      --accent: #ffa94d;
+      --accent-hover: #ff9a3d;
+      --accent-ink: #140E09;
+      --brand: #ffa94d;
+      --brand-strong: #ffa94d;
+      --brand-ink: #A33A00;
+      --brand-tint: #FFEAD8;
+      --border: #EAE0D5;
+      --border-strong: #CBBCAE;
       --danger: #B91C1C;
       --danger-tint: #FDE4E4;
       --success: #1E7A4C;
@@ -35,14 +35,14 @@
       --warning: #7A5C00;
       --warning-strong: #D9A400;
       --warning-tint: #FCF0B8;
-      --purple: #5A4BD1;
-      --purple-strong: #6C5CE7;
-      --purple-tint: #E8E3FC;
-      --select-bg: #E3ECFD;
-      --select-ink: #2F5FC0;
-      --select-border: #3B6FD4;
-      --shadow-sm: 0 2px 10px rgba(35, 40, 56, 0.08);
-      --shadow-md: 0 14px 34px rgba(35, 40, 56, 0.12);
+      --purple: #9A3B00;
+      --purple-strong: #e8822e;
+      --purple-tint: #FFF0E0;
+      --select-bg: #FFEAD8;
+      --select-ink: #8C3100;
+      --select-border: #ffa94d;
+      --shadow-sm: 0 2px 10px rgba(40, 24, 10, 0.06);
+      --shadow-md: 0 12px 30px rgba(40, 24, 10, 0.11);
       --radius-sm: 12px;
       --radius-md: 20px;
       --radius-lg: 24px;
@@ -51,28 +51,28 @@
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --nav-height: 60px;
       --mobile-bar-height: 64px;
-      --focus-ring: 0 0 0 3px rgba(59, 111, 212, 0.35);
+      --focus-ring: 0 0 0 3px rgba(255, 169, 77, 0.35);
     }
 
     html[data-theme="dark"] {
-      --bg: #141824;
-      --surface: #1E2436;
-      --surface-alt: #262D44;
-      --text: #F1F3F9;
-      --text-muted: #AEB6CC;
-      --primary: #7AA5F0;
-      --primary-hover: #9DBCF5;
-      --primary-ink: #0A1633;
-      --primary-tint: #1E2C4A;
-      --accent: #7AA5F0;
-      --accent-hover: #9DBCF5;
-      --accent-ink: #0A1633;
-      --brand: #7AA5F0;
-      --brand-strong: #3B6FD4;
-      --brand-ink: #9DBCF5;
-      --brand-tint: #1E2C4A;
-      --border: #2E3650;
-      --border-strong: #4A5578;
+      --bg: #16120F;
+      --surface: #201A15;
+      --surface-alt: #2B231C;
+      --text: #F7F2EC;
+      --text-muted: #C6B8AA;
+      --primary: #ffa94d;
+      --primary-hover: #ffb066;
+      --primary-ink: #140E09;
+      --primary-tint: #3B2412;
+      --accent: #ffa94d;
+      --accent-hover: #ffb066;
+      --accent-ink: #140E09;
+      --brand: #ffa94d;
+      --brand-strong: #ffa94d;
+      --brand-ink: #ffc078;
+      --brand-tint: #3B2412;
+      --border: #362C23;
+      --border-strong: #57483A;
       --danger: #F2A0A0;
       --danger-tint: #3A1D20;
       --success: #6ED3A0;
@@ -81,15 +81,15 @@
       --warning: #F5D76E;
       --warning-strong: #E9C46A;
       --warning-tint: #2E2812;
-      --purple: #B7A6F5;
-      --purple-strong: #9D8BF0;
-      --purple-tint: #262040;
-      --select-bg: #1E2C4A;
-      --select-ink: #9DBCF5;
-      --select-border: #7AA5F0;
+      --purple: #ffc490;
+      --purple-strong: #ffb066;
+      --purple-tint: #362214;
+      --select-bg: #3B2412;
+      --select-ink: #ffc078;
+      --select-border: #ffa94d;
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.5);
-      --focus-ring: 0 0 0 3px rgba(122, 165, 240, 0.4);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.52);
+      --focus-ring: 0 0 0 3px rgba(255, 169, 77, 0.45);
     }
 
     *, *::before, *::after {
@@ -146,6 +146,7 @@
     }
 
     button:disabled,
+    button[aria-disabled="true"],
     select:disabled,
     input:disabled,
     textarea:disabled {
@@ -176,16 +177,12 @@
       left: 12px;
       top: -100px;
       background: var(--primary);
-      color: #FFFFFF;
+      color: var(--accent-ink);
       padding: 10px 16px;
       border-radius: var(--radius-sm);
-      font-weight: 600;
+      font-weight: 700;
       z-index: 1000;
       text-decoration: none;
-    }
-
-    html[data-theme="dark"] .skip-link {
-      color: var(--primary-ink);
     }
 
     .skip-link:focus {
@@ -225,7 +222,9 @@
       flex-shrink: 0;
       border-radius: var(--radius-sm);
       background: var(--brand-strong);
-      color: #FFFFFF;
+      color: var(--accent-ink);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 2px 8px rgba(255, 169, 77, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
       display: grid;
       place-items: center;
     }
@@ -267,18 +266,62 @@
 
     .nav-tab {
       min-height: 44px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border: 1px solid transparent;
       border-radius: 999px;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      white-space: nowrap;
       transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    @media (min-width: 769px) and (max-width: 1140px) {
+      .header-inner {
+        gap: 8px;
+        padding: 8px 12px;
+      }
+
+      .brand-full {
+        display: none;
+      }
+
+      .brand-short {
+        display: inline;
+      }
+
+      .desktop-nav {
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .desktop-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-tab {
+        padding: 8px 9px;
+        font-size: 0.8rem;
+        gap: 5px;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 960px) {
+      .nav-tab svg {
+        display: none;
+      }
+
+      .btn-key {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+        gap: 6px;
+      }
     }
 
     .nav-tab:hover {
@@ -287,16 +330,17 @@
     }
 
     .nav-tab[aria-selected="true"] {
-      background: var(--primary-tint);
-      color: var(--primary-ink);
-      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--accent-ink);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 3px 10px rgba(255, 169, 77, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.38);
       font-weight: 700;
     }
 
     html[data-theme="dark"] .nav-tab[aria-selected="true"] {
-      background: var(--primary-tint);
-      color: var(--primary-ink);
-      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--accent-ink);
+      border-color: rgba(255, 224, 194, 0.36);
     }
 
     .tab-count {
@@ -318,10 +362,10 @@
 
     .btn-key {
       min-height: 44px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
+      border: 1px solid rgba(145, 118, 96, 0.42);
+      background: rgba(255, 252, 248, 0.94);
       color: var(--text);
       font-family: inherit;
       font-size: 0.85rem;
@@ -329,11 +373,51 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: background-color 150ms ease, border-color 150ms ease;
+      box-shadow: 0 2px 8px rgba(40, 24, 10, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
     }
 
     .btn-key:hover {
-      background: var(--surface-alt);
+      background: rgba(255, 243, 232, 0.96);
+      border-color: rgba(255, 169, 77, 0.6);
+    }
+
+    html[data-theme="dark"] .btn-key {
+      background: rgba(43, 35, 28, 0.94);
+      border-color: rgba(255, 224, 196, 0.24);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    html[data-theme="dark"] .btn-key:hover {
+      background: rgba(58, 46, 36, 0.96);
+      border-color: rgba(255, 169, 77, 0.65);
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+      .btn-key {
+        background: rgba(255, 255, 255, 0.68);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+
+      .btn-key:hover {
+        background: rgba(255, 242, 230, 0.82);
+      }
+
+      html[data-theme="dark"] .btn-key {
+        background: rgba(43, 35, 28, 0.68);
+      }
+
+      html[data-theme="dark"] .btn-key:hover {
+        background: rgba(62, 48, 36, 0.82);
+      }
+    }
+
+    /* Tombol kunci disembunyikan: AFS keyless di Canvas (kunci disuntik otomatis).
+       Modal kunci tetap bisa dibuka dari tombol "Pasang/Periksa Kunci Gemini"
+       yang muncul saat generate gagal karena kunci tidak ada. */
+    #open-key-modal {
+      display: none;
     }
 
     .key-status-dot {
@@ -375,10 +459,15 @@
       z-index: 45;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 18px rgba(40, 24, 10, 0.06);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 4px;
+    }
+
+    html[data-theme="dark"] .mobile-nav {
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
     }
 
     @media (min-width: 769px) {
@@ -389,13 +478,16 @@
 
     .mobile-nav-btn {
       min-height: 52px;
-      padding: 6px 4px;
+      min-width: 0;
+      padding: 5px 2px;
       border: none;
       border-radius: 999px;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.68rem;
+      line-height: 1.15;
+      text-align: center;
       font-weight: 600;
       display: flex;
       flex-direction: column;
@@ -406,14 +498,15 @@
     }
 
     .mobile-nav-btn[aria-selected="true"] {
-      color: var(--primary-ink);
-      background: var(--primary-tint);
+      color: var(--accent-ink);
+      background: var(--primary);
+      box-shadow: 0 2px 10px rgba(255, 169, 77, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.36);
       font-weight: 700;
     }
 
     html[data-theme="dark"] .mobile-nav-btn[aria-selected="true"] {
-      background: var(--primary-tint);
-      color: var(--primary-ink);
+      background: var(--primary);
+      color: var(--accent-ink);
     }
 
     .mobile-badge {
@@ -426,11 +519,11 @@
       padding: 0 5px;
       border-radius: 4px;
       background: var(--primary);
-      color: #FFFFFF;
+      color: var(--accent-ink);
     }
 
     html[data-theme="dark"] .mobile-badge {
-      color: var(--primary-ink);
+      color: var(--accent-ink);
     }
 
     /* Main Container */
@@ -599,9 +692,14 @@
       position: absolute;
       width: 10px;
       height: 6px;
-      border-left: 2px solid var(--accent-ink);
-      border-bottom: 2px solid var(--accent-ink);
+      border-left: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
       transform: rotate(-45deg) translateY(-1px);
+    }
+
+    html[data-theme="dark"] .stepper-step[data-state="done"] .stepper-num::after {
+      border-left-color: #140E09;
+      border-bottom-color: #140E09;
     }
 
     @media (min-width: 640px) {
@@ -666,10 +764,10 @@
       outline-offset: 2px;
     }
 
-    /* Buttons */
+    /* Buttons — Bold Orange + Glassmorphism (pill + blur(12px) + solid rgba fallback) */
     .btn {
       min-height: 44px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       border: 1px solid transparent;
       font-family: inherit;
@@ -680,43 +778,105 @@
       justify-content: center;
       gap: 8px;
       text-decoration: none;
-      transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+      transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 100ms ease;
     }
 
-    .btn:active:not(:disabled) {
+    .btn:active:not(:disabled):not([aria-disabled="true"]) {
       transform: translateY(1px);
     }
 
-    .btn-accent {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .btn-accent:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
+    .btn-accent,
     .btn-primary {
-      background: var(--primary);
-      color: #FFFFFF;
+      background: rgba(255, 169, 77, 0.96);
+      color: var(--accent-ink);
+      border-color: rgba(255, 255, 255, 0.48);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(255, 169, 77, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.42);
     }
 
+    .btn-accent:hover:not(:disabled):not([aria-disabled="true"]),
+    .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+      background: rgba(232, 104, 10, 0.98);
+      box-shadow: 0 6px 18px rgba(255, 169, 77, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+
+    html[data-theme="dark"] .btn-accent,
     html[data-theme="dark"] .btn-primary {
-      color: var(--primary-ink);
+      background: rgba(255, 169, 77, 0.96);
+      color: var(--accent-ink);
+      border-color: rgba(255, 224, 194, 0.38);
+      box-shadow: 0 4px 16px rgba(255, 169, 77, 0.26), inset 0 1px 0 rgba(255, 232, 208, 0.35);
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
+    html[data-theme="dark"] .btn-accent:hover:not(:disabled):not([aria-disabled="true"]),
+    html[data-theme="dark"] .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+      background: rgba(255, 176, 102, 0.98);
     }
 
     .btn-secondary {
-      background: var(--surface);
+      background: rgba(255, 252, 248, 0.94);
       color: var(--text);
-      border-color: var(--border-strong);
+      border-color: rgba(145, 118, 96, 0.42);
+      box-shadow: 0 2px 8px rgba(40, 24, 10, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--surface-alt);
+    .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+      background: rgba(255, 243, 232, 0.96);
+      border-color: rgba(255, 169, 77, 0.58);
+    }
+
+    html[data-theme="dark"] .btn-secondary {
+      background: rgba(43, 35, 28, 0.94);
+      color: var(--text);
+      border-color: rgba(255, 224, 196, 0.24);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    html[data-theme="dark"] .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+      background: rgba(58, 46, 36, 0.96);
+      border-color: rgba(255, 169, 77, 0.65);
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+      .btn-accent,
+      .btn-primary {
+        background: rgba(255, 169, 77, 0.86);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+
+      .btn-accent:hover:not(:disabled):not([aria-disabled="true"]),
+      .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: rgba(232, 104, 10, 0.94);
+      }
+
+      html[data-theme="dark"] .btn-accent,
+      html[data-theme="dark"] .btn-primary {
+        background: rgba(255, 169, 77, 0.88);
+      }
+
+      html[data-theme="dark"] .btn-accent:hover:not(:disabled):not([aria-disabled="true"]),
+      html[data-theme="dark"] .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: rgba(255, 176, 102, 0.94);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.68);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+
+      .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: rgba(255, 242, 230, 0.84);
+      }
+
+      html[data-theme="dark"] .btn-secondary {
+        background: rgba(43, 35, 28, 0.68);
+      }
+
+      html[data-theme="dark"] .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: rgba(62, 48, 36, 0.82);
+      }
     }
 
     .btn-ghost {
@@ -725,7 +885,7 @@
       border-color: transparent;
     }
 
-    .btn-ghost:hover:not(:disabled) {
+    .btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
       background: var(--surface-alt);
       color: var(--text);
     }
@@ -1106,14 +1266,32 @@
 
     /* Output Ready Layout */
     .output-header {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 169, 77, 0.28);
       border-radius: var(--radius-md);
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    html[data-theme="dark"] .output-header {
+      background: rgba(34, 27, 22, 0.95);
+      border-color: rgba(255, 169, 77, 0.34);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+      .output-header {
+        background: rgba(255, 255, 255, 0.78);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+
+      html[data-theme="dark"] .output-header {
+        background: rgba(34, 27, 22, 0.78);
+      }
     }
 
     .output-meta-row {
@@ -1766,9 +1944,9 @@
     }
 
     .img-viewer-bar .meta-tag.ai-model {
-      background: rgba(183, 166, 245, 0.22);
-      color: #E8E3FC;
-      border-color: rgba(183, 166, 245, 0.6);
+      background: rgba(255, 169, 77, 0.24);
+      color: #FFD9B8;
+      border-color: rgba(255, 176, 102, 0.65);
     }
 
     .preset-grid {
@@ -1893,8 +2071,8 @@
       z-index: 200;
       display: flex;
       flex-direction: column;
-      background: rgba(13, 16, 28, 0.94);
-      color: #F1F3F9;
+      background: rgba(20, 15, 11, 0.95);
+      color: #F7F2EC;
     }
 
     .img-viewer-stage {
@@ -2416,8 +2594,9 @@
     }
 
     .mode-toggle-btn[aria-pressed="true"] {
-      background: var(--primary-tint);
-      color: var(--primary-ink);
+      background: var(--primary);
+      color: var(--accent-ink);
+      box-shadow: 0 2px 8px rgba(255, 169, 77, 0.22);
       font-weight: 700;
     }
 
@@ -2429,10 +2608,29 @@
       gap: 12px;
       margin-top: 20px;
       padding: 12px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 169, 77, 0.28);
       border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       font-size: 0.9rem;
+    }
+
+    html[data-theme="dark"] .next-step-bar {
+      background: rgba(34, 27, 22, 0.94);
+      border-color: rgba(255, 169, 77, 0.32);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+      .next-step-bar {
+        background: rgba(255, 255, 255, 0.76);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+
+      html[data-theme="dark"] .next-step-bar {
+        background: rgba(34, 27, 22, 0.76);
+      }
     }
 
     .workbench[hidden],
@@ -2440,12 +2638,8 @@
       display: none;
     }
 
-    /* Dark: --primary-ink (#0A1633) itu tinta gelap untuk permukaan biru terang,
-       jadi di atas tint gelap (#1E2C4A) teks aktif harus pakai --primary (#7AA5F0)
-       supaya kontras tetap AA. Token tidak diubah, cuma pasangan warnanya. */
-    html[data-theme="dark"] .nav-tab[aria-selected="true"],
-    html[data-theme="dark"] .mobile-nav-btn[aria-selected="true"],
-    html[data-theme="dark"] .mode-toggle-btn[aria-pressed="true"],
+    /* Dark: pastikan badge chip paket aktif tetap terbaca di atas --primary-tint gelap,
+       sedangkan tab aktif & toggle aktif memakai teks gelap --accent-ink di atas --primary oranye. */
     html[data-theme="dark"] .pkg-chip:not(.empty) {
       color: var(--primary);
     }
@@ -2485,11 +2679,15 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
           Prompt Video
         </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-motion" aria-selected="false" aria-controls="panel-motion" data-tab="motion">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M7 21l3-7 2 3 3-6 2 10"/><path d="M5 12l4-3 3 2 4-3 3 2"/></svg>
+          Motion Control
+        </button>
         <button type="button" class="nav-tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" data-tab="guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           Panduan &amp; Contoh
         </button>
-      </nav></nav>
+      </nav>
 
       <div class="header-actions">
         <button type="button" class="btn-key" id="open-key-modal">
@@ -2535,13 +2733,19 @@
       </svg>
       <span>Video</span>
     </button>
+    <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-motion" data-tab="motion">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="5" r="2"/><path d="M7 21l3-7 2 3 3-6 2 10"/><path d="M5 12l4-3 3 2 4-3 3 2"/>
+      </svg>
+      <span>Motion Control</span>
+    </button>
     <button type="button" class="mobile-nav-btn" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
       </svg>
       <span>Panduan</span>
     </button>
-  </nav></nav>
+  </nav>
 
   <main id="main-content" class="main-container">
 
@@ -2674,17 +2878,8 @@
           <div class="field">
             <label for="prod-desc">Deskripsi Produk <span class="label-hint">(opsional, paste dari Shopee/TikTok)</span></label>
             <textarea id="prod-desc" class="textarea" rows="3" placeholder="Contoh: bahan katun adem dan tidak kaku, potongan pas, nyaman dipakai seharian"></textarea>
-            <span class="field-hint">Diisi lebih baik, biar AI pakai fakta beneran, bukan ngarang. Kalau kosong, AI tetap turunin keunggulan dari nama produk dan kategori.</span>
+            <span class="field-hint">Biar AI pakai fakta beneran, bukan ngarang.</span>
             <span class="field-error" id="err-prod-desc" hidden></span>
-          </div>
-
-          <div class="field">
-            <label for="prod-photo">URL Foto Produk <span class="label-hint">(opsional, tidak wajib)</span></label>
-            <input type="url" id="prod-photo" class="input" placeholder="https://...">
-            <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
-              <img id="photo-preview-img" class="photo-preview-img" src="" alt="Pratinjau foto produk" width="56" height="56">
-              <div id="photo-preview-status" class="label-hint">Pratinjau foto produk</div>
-            </div>
           </div>
 
           <fieldset class="choice-group">
@@ -2813,6 +3008,14 @@
               </div>
             </div>
           </fieldset>
+
+          <details class="info-details">
+            <summary>Bedanya Review Jujur dan Hard-Selling?</summary>
+            <div class="info-details-body">
+              <p style="margin:0;"><strong>Review Jujur</strong> — nada tenang dan apa adanya, kayak rekomendasi teman. Nyebutin cocok buat siapa, plus catatan wajar sebelum beli.</p>
+              <p style="margin:0;"><strong>Hard-Selling</strong> — nada cepat dan persuasif, langsung ke masalah dan keunggulan, plus dorongan kuat cek keranjang kuning. Cocok buat flash sale atau stok menipis.</p>
+            </div>
+          </details>
 
           <fieldset class="choice-group">
             <legend class="fieldset-legend">Format</legend>
@@ -2956,6 +3159,14 @@
                 <option value="hard_selling">Hard-Selling</option>
               </select>
             </div>
+
+            <details class="info-details">
+              <summary>Bedanya Review Jujur dan Hard-Selling?</summary>
+              <div class="info-details-body">
+                <p style="margin:0;"><strong>Review Jujur</strong> — nada tenang dan apa adanya, kayak rekomendasi teman. Nyebutin cocok buat siapa, plus catatan wajar sebelum beli.</p>
+                <p style="margin:0;"><strong>Hard-Selling</strong> — nada cepat dan persuasif, langsung ke masalah dan keunggulan, plus dorongan kuat cek keranjang kuning. Cocok buat flash sale atau stok menipis.</p>
+              </div>
+            </details>
           </div>
 
           <div class="field">
@@ -3037,7 +3248,7 @@
       <div class="page-head">
         <div>
           <h1>Foto Studio</h1>
-          <p class="page-sub">Generate gambar produk &amp; try-on — bisa langsung dipakai tanpa paket naskah. Gambar per Adegan di bawah butuh paket dari Tab 1.</p>
+          <p class="page-sub">Generate gambar produk &amp; try-on — bisa langsung dipakai tanpa paket naskah.</p>
         </div>
       </div>
 
@@ -3046,7 +3257,7 @@
       <div class="page-head">
         <div>
           <h2 class="card-title">Generator Gambar Produk</h2>
-          <p class="page-sub">Unggah foto produk, pilih suasana, lalu buat foto variasi buat B-roll. Try-On: unggah juga foto model, produknya dipakaikan ke model.</p>
+          <p class="page-sub">Unggah foto produk, pilih suasana, buat variasi buat B-roll. Try-On: unggah juga foto model.</p>
         </div>
         <div class="head-actions">
           <button type="button" class="btn btn-secondary" id="btn-img-clear-all">Bersihkan Hasil</button>
@@ -3249,11 +3460,11 @@
       <div class="page-head">
         <div>
           <h1>Prompt Video Google Flow</h1>
-          <p class="page-sub">Satu prompt per klip, siap tempel di Flow (Frames to Video). Dari paket naskah (Tab 1) atau langsung dari gambar — tanpa naskah pun bisa.</p>
+          <p class="page-sub">Satu prompt per klip, siap tempel di Flow. Dari paket naskah atau langsung dari gambar.</p>
         </div>
       </div>
 
-      <div id="flow-container" class="studio-panel" aria-live="polite">
+      <div id="flow-container" class="studio-panel" aria-live="polite" hidden>
 <div class="state-box">
           <h2>Belum ada paket video</h2>
           <p>Prompt video dibuat otomatis dari naskah paket — satu prompt per adegan, lengkap dengan gerakan kamera. Atau buat langsung dari gambar di bagian bawah halaman ini, tanpa perlu paket.</p>
@@ -3268,12 +3479,32 @@
         <div class="section-head">
           <h3 id="sec-standalone-flow">Prompt dari Gambar (Tanpa Naskah)</h3>
         </div>
-        <div class="flow-note">Satu gambar = satu klip. Omni di Flow bisa bikin klip 3–15 detik (11–15 detik butuh paket berbayar) — tetap tidak bisa 30–60 detik sekali generate, jadi video panjang tetap dipecah per klip. Gratis: 50 kredit Flow/hari, Omni sampai 10 detik termasuk. (Veo Fast pensiun 5 Des 2026, jadi estimasi di sini pakai Omni.) Pilih gambar yang mau dijadiin video, tulis gerakan yang dimau per gambar, terus generate promptnya.</div>
+        <div class="flow-note">Satu gambar = satu klip (3–15 detik; 11–15 detik butuh paket berbayar). Gratis: 50 kredit Flow/hari, Omni sampai 10 detik termasuk. Pilih gambar, tulis gerakannya, generate promptnya.</div>
         <div id="standalone-flow-root" aria-live="polite"></div>
       </section>
     </section>
 
-    <!-- TAB 4: TUTORIAL & WORKED EXAMPLE -->
+    <!-- TAB 4: MOTION TRANSFER -->
+    <section id="panel-motion" class="panel" role="tabpanel" aria-labelledby="tab-motion" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Motion Control</h1>
+          <p class="page-sub">Tiru gerakan dari video referensi ke foto karakter atau produkmu untuk Google Flow (Ingredients / Omni Flash).</p>
+        </div>
+      </div>
+
+      <section class="package-section" id="motion-transfer-section" aria-labelledby="sec-motion-transfer">
+        <div class="section-head">
+          <h2 id="sec-motion-transfer" style="margin:0; font-size:1.05rem;">Buat Prompt Motion Control</h2>
+        </div>
+        <div class="flow-note" style="margin-top:0; margin-bottom:14px;">
+          <span><strong>Catatan jujur:</strong> Transfer tidak selalu sempurna. Pakai video referensi milik sendiri atau yang berizin.</span>
+        </div>
+        <div id="motion-transfer-root" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <!-- TAB 5: TUTORIAL & WORKED EXAMPLE -->
     <section id="panel-guide" class="panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
       <div class="page-head">
         <div>
@@ -3297,7 +3528,7 @@
 
         <article class="guide-block">
           <h2>1 Contoh Lengkap: Input hingga Paket Siap Syuting</h2>
-          <p>Contoh nyata dari input sampai naskah siap rekam. Buat coba versi interaktifnya, klik "Lihat Contoh Demo" di Tab 1 (Naskah Siap Syuting).</p>
+          <p>Contoh nyata dari input sampai naskah siap rekam.</p>
           <div class="worked-example-grid">
             <div class="example-box">
               <h3>Data Input (Produk Perabot)</h3>
@@ -3789,7 +4020,6 @@
           price: 'Rp68.000',
           angle: 'voucher_ongkir',
           description: 'Tekstur cair cepat meresap, tidak lengket di kulit berminyak. Kombinasi Niacinamide 5% dan Panthenol untuk bantu jaga skin barrier. Botol pipet kaca 20ml praktis untuk pemakaian rutin 3 sampai 4 minggu',
-          photoUrl: '',
           category: 'skincare',
           style: 'unboxing_tangan',
           mode: 'review_jujur'
@@ -3971,8 +4201,51 @@
           error: null,
           errorField: null,
           results: [] // { id, key, label, prompt, durationSec, camera, selected }
+        },
+        motionTransfer: { // Motion Control (Tab 4): 1 gambar aktif + metadata video referensi + jenis gerakan
+          image: null, // { key, source: 'tab2'|'upload', resultId, name, sub, isAiModel, mimeType, dataUrl }
+          video: null, // { name, durationSec, size }
+          motionType: 'dance',
+          motionDetail: '',
+          error: null,
+          videoError: null,
+          imageError: null,
+          result: null // { prompt, imageName, videoLabel, motionLabel, motionDetail, camera, createdAt }
         }
       };
+
+      const MOTION_TRANSFER_TYPES = [
+        {
+          id: 'dance',
+          label: 'Joget/Dance',
+          promptText: 'Perform a rhythmic dance movement matching the choreography, body rhythm, and timing of the reference video'
+        },
+        {
+          id: 'walk',
+          label: 'Jalan',
+          promptText: 'Walk naturally with the same stride, pace, posture, and directional movement as the reference video'
+        },
+        {
+          id: 'wave',
+          label: 'Lambaian tangan',
+          promptText: 'Wave toward the camera with natural arm and hand motion matching the gesture timing in the reference video'
+        },
+        {
+          id: 'spin',
+          label: 'Putar badan/Spin',
+          promptText: 'Turn around in a smooth spin matching the rotation speed, angle, and framing of the reference video'
+        },
+        {
+          id: 'hand_demo',
+          label: 'Demo tangan produk',
+          promptText: 'Demonstrate and showcase the product with natural hand movements matching the gesture flow in the reference video'
+        },
+        {
+          id: 'other',
+          label: 'Lainnya',
+          promptText: 'Replicate the specific body and hand movement shown in the reference video'
+        }
+      ];
 
       // DOM References
       const els = {
@@ -4007,15 +4280,12 @@
         prodPrice: document.getElementById('prod-price'),
         prodAngle: document.getElementById('prod-angle'),
         prodDesc: document.getElementById('prod-desc'),
-        prodPhoto: document.getElementById('prod-photo'),
-        photoPreviewWrap: document.getElementById('photo-preview-wrap'),
-        photoPreviewImg: document.getElementById('photo-preview-img'),
-        photoPreviewStatus: document.getElementById('photo-preview-status'),
         categoryHint: document.getElementById('category-hint'),
         outputStudio: document.getElementById('output-studio'),
         beatContainer: document.getElementById('beat-images-container'),
         flowContainer: document.getElementById('flow-container'),
         standaloneFlowRoot: document.getElementById('standalone-flow-root'),
+        motionTransferRoot: document.getElementById('motion-transfer-root'),
         activePkgChip: document.getElementById('active-pkg-chip'),
         activePkgSelect: document.getElementById('active-pkg-select'),
         btnToggleProjects: document.getElementById('btn-toggle-projects'),
@@ -4248,6 +4518,17 @@
             }
             lines.push('');
           }
+          const mtResMd = pkg === state.currentPackage ? state.motionTransfer?.result : null;
+          if (mtResMd && mtResMd.prompt) {
+            lines.push('## Prompt Motion Control (Google Flow Ingredients / Omni Flash)');
+            lines.push(`- **Gambar:** ${mtResMd.imageName}`);
+            lines.push(`- **Video Referensi:** ${mtResMd.videoLabel}`);
+            lines.push(`- **Jenis Gerakan:** ${mtResMd.motionLabel}${mtResMd.motionDetail ? ` (${mtResMd.motionDetail})` : ''}`);
+            lines.push(`- **Kamera:** ${mtResMd.camera}`);
+            lines.push('');
+            lines.push(mtResMd.prompt);
+            lines.push('');
+          }
           lines.push(`## ${voHeading}`);
           lines.push(pkg.voiceOver);
           lines.push('');
@@ -4293,6 +4574,13 @@
             if (flowPromptsTxt.some((fp, idx) => parseBeatDurationSec(pkg.scriptBeats[idx]?.time || fp.time) > 8)) {
               lines.push('Catatan: Klip lebih dari 8 detik perlu di-loop atau diperpanjang di editor.');
             }
+            lines.push('');
+          }
+          const mtResTxt = pkg === state.currentPackage ? state.motionTransfer?.result : null;
+          if (mtResTxt && mtResTxt.prompt) {
+            lines.push('--- PROMPT MOTION TRANSFER (GOOGLE FLOW INGREDIENTS / OMNI FLASH) ---');
+            lines.push(`[Gambar: ${mtResTxt.imageName} | Video: ${mtResTxt.videoLabel} | Gerakan: ${mtResTxt.motionLabel} | Kamera: ${mtResTxt.camera}]`);
+            lines.push(mtResTxt.prompt);
             lines.push('');
           }
           lines.push(`--- ${voHeading.toUpperCase()} ---`);
@@ -4568,8 +4856,9 @@
         // tombol Back tidak terjebak mengulang tab).
         try { history.replaceState(null, '', `#${tabName}`); } catch (_) {}
         window.scrollTo({ top: 0, behavior: 'auto' });
-        // Masuk Tab 3: segarkan pemilih gambar mandiri (hasil Foto Studio terbaru).
+        // Masuk Tab 3 / Tab 4: segarkan pemilih gambar (hasil Foto Studio terbaru).
         if (tabName === 'video') renderStandaloneFlow();
+        if (tabName === 'motion') renderMotionTransfer();
       }
 
       // Generator gambar tinggal permanen di Tab 2 (Foto Studio). Dulu node-nya harus
@@ -5088,7 +5377,7 @@
               <button type="button" class="btn btn-ghost btn-sm" id="btn-sf-clear-results">Bersihkan Hasil</button>
             </div>
           </div>
-          <div class="flow-note" id="sf-results-estimate">Perkiraan kredit Flow: <strong>${resultsSelected.length} klip terpilih × ~24 kredit (Omni 720p, 8 dtk) = ~${resEstCredits} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu.</div>
+          <div class="flow-note" id="sf-results-estimate">Perkiraan: <strong>${resultsSelected.length} klip × ~24 kredit = ~${resEstCredits} kredit</strong> (Omni 720p, 8 dtk).</div>
           <div class="flow-list" style="margin-top:10px;">${sf.results.map((r) => `
             <div class="flow-item">
               <div class="flow-item-top">
@@ -5125,8 +5414,8 @@
             <div style="margin-top:8px;">${itemsHtml}</div>
           </div>
           <div class="flow-note" id="sf-estimate">${selectedCount > 0
-            ? `Perkiraan kredit Flow: <strong>${selectedCount} klip × ~24 kredit (Omni 720p, 8 dtk) = ~${estCredits} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu. Klip Omni bisa 3–15 detik (11–15 detik butuh paket berbayar).`
-            : 'Perkiraan kredit Flow muncul setelah gambar dipilih: 1 gambar = 1 klip × ~24 kredit (Omni 720p, 8 dtk). Klip Omni bisa 3–15 detik.'}</div>
+            ? `Perkiraan: <strong>${selectedCount} klip × ~24 kredit = ~${estCredits} kredit</strong> (Omni 720p, 8 dtk).`
+            : 'Pilih gambar dulu: 1 gambar = 1 klip × ~24 kredit (Omni 720p, 8 dtk).'}</div>
           ${sf.error && sf.errorField !== 'productName' ? `<p class="field-error" role="alert">${escapeHtml(sf.error)}</p>` : ''}
           <div style="margin-top:12px;">
             <button type="button" class="btn btn-primary" id="btn-generate-standalone-flow" ${selectedCount === 0 || sf.status === 'loading' ? 'disabled' : ''}>${sf.status === 'loading' ? 'Menulis prompt video…' : 'Buat Prompt Video'}</button>
@@ -5249,7 +5538,7 @@
         const sf = state.standaloneFlow;
         const sel = sf.results.filter((r) => r.selected);
         const est = document.getElementById('sf-results-estimate');
-        if (est) est.innerHTML = `Perkiraan kredit Flow: <strong>${sel.length} klip terpilih × ~24 kredit (Omni 720p, 8 dtk) = ~${sel.length * 24} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu.`;
+        if (est) est.innerHTML = `Perkiraan: <strong>${sel.length} klip × ~24 kredit = ~${sel.length * 24} kredit</strong> (Omni 720p, 8 dtk).`;
         const btnSel = document.getElementById('btn-sf-copy-selected');
         if (btnSel) btnSel.disabled = sel.length === 0;
       }
@@ -5404,6 +5693,326 @@
         }
       }
 
+      // ---- Motion Control (Tab 4) ----
+      // Keyless-first: baca nama & durasi video referensi secara lokal lewat <video>,
+      // lalu susun prompt transfer Bahasa Inggris untuk Google Flow (Ingredients / Omni Flash).
+      function readVideoMetadata(file) {
+        return new Promise((resolve, reject) => {
+          const isVideoMime = Boolean(file && file.type && file.type.startsWith('video/'));
+          const isVideoExt = Boolean(file && /\.(mp4|mov|webm|m4v)$/i.test(file.name || ''));
+          if (!file || (!isVideoMime && !isVideoExt)) {
+            reject(new Error('File harus berupa video (MP4, MOV, atau WebM).'));
+            return;
+          }
+          const video = document.createElement('video');
+          video.preload = 'metadata';
+          const objUrl = URL.createObjectURL(file);
+          let settled = false;
+          const finish = (durationSec) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            URL.revokeObjectURL(objUrl);
+            video.removeAttribute('src');
+            try { video.load(); } catch (_) {}
+            resolve({ name: file.name, durationSec, size: file.size || 0 });
+          };
+          const timer = setTimeout(() => finish(null), 4000);
+          video.addEventListener('loadedmetadata', () => {
+            const raw = Number(video.duration);
+            const dur = Number.isFinite(raw) && raw > 0 ? Math.max(1, Math.round(raw)) : null;
+            finish(dur);
+          }, { once: true });
+          video.addEventListener('error', () => finish(null), { once: true });
+          video.src = objUrl;
+        });
+      }
+
+      function formatVideoRefLabel(video) {
+        if (!video) return '';
+        const durText = video.durationSec !== null && video.durationSec !== undefined
+          ? `${video.durationSec} dtk`
+          : 'durasi tidak terbaca';
+        return `${video.name} (${durText})`;
+      }
+
+      function buildMotionTransferPrompt(mt) {
+        const typeObj = MOTION_TRANSFER_TYPES.find((m) => m.id === mt.motionType) || MOTION_TRANSFER_TYPES[0];
+        const cleanDetail = stripEmDash((mt.motionDetail || '').trim()).replace(/\.+$/, '');
+        const motionClause = cleanDetail ? `${typeObj.promptText}: ${cleanDetail}` : typeObj.promptText;
+        return `Generate a motion-controlled video using the uploaded image as the character reference and the uploaded video as the style and motion reference. Preserve the character's exact identity, appearance, and key visual details while accurately replicating the reference video's motion, style, camera movement, and overall visual dynamics. ${motionClause}. Keep the same outfit, setting and framing as the image. Follow the camera movement of the reference video.`;
+      }
+
+      function renderMotionTransfer() {
+        const root = els.motionTransferRoot;
+        if (!root) return;
+        const mt = state.motionTransfer;
+
+        if (mt.image && mt.image.source === 'tab2' && !state.imageGen.results.some((r) => r.id === mt.image.resultId)) {
+          mt.image = null;
+        }
+
+        const activeEl = document.activeElement;
+        const focusKey = activeEl && root.contains(activeEl) ? (activeEl.dataset.mtFocus || '') : '';
+        const focusPos = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
+
+        const tab2Results = state.imageGen.results || [];
+        const pickerHtml = tab2Results.length === 0
+          ? `<p class="flow-note" style="margin-top:0;">Belum ada gambar dari Foto Studio di sesi ini. Generate dulu di Tab 2, atau upload gambar sendiri di bawah.</p>`
+          : `<div class="sf-pick-grid" role="group" aria-label="Pilih gambar dari Foto Studio">${tab2Results.map((r) => {
+              const checked = Boolean(mt.image && mt.image.source === 'tab2' && mt.image.resultId === r.id);
+              return `<label class="sf-pick"><input type="checkbox" class="mt-pick-box" data-mt-pick="${escapeHtml(r.id)}" ${checked ? 'checked' : ''} aria-label="Pakai gambar ${escapeHtml(r.presetLabel)}"><img src="${r.dataUrl}" alt="Gambar ${escapeHtml(r.presetLabel)}"><span class="sf-pick-label">${escapeHtml(r.presetLabel)}</span>${r.isAiModel ? '<span class="meta-tag ai-model">Model AI</span>' : ''}<span class="sf-pick-sub">${escapeHtml(r.aspectRatio)}</span></label>`;
+            }).join('')}</div>`;
+
+        const activeImageHtml = mt.image ? `
+          <div class="sf-item" style="margin-top:10px;">
+            <div class="sf-item-top">
+              <img src="${mt.image.dataUrl}" alt="Gambar aktif: ${escapeHtml(mt.image.name)}">
+              <div style="flex:1; min-width:0;">
+                <div class="sf-item-name">${escapeHtml(mt.image.name)}</div>
+                <div class="sf-item-sub">${mt.image.source === 'tab2' ? 'Dari Foto Studio' : 'Upload sendiri'}${mt.image.isAiModel ? ' • Model AI' : ''} • ${escapeHtml(mt.image.sub || 'Siap dipakai')}</div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-mt-clear-image">Hapus</button>
+            </div>
+          </div>` : '';
+
+        const videoLabel = formatVideoRefLabel(mt.video);
+        const videoInfoHtml = mt.video ? `
+          <div class="flow-note" style="margin-top:10px; flex-direction:row; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <span>Video referensi: <strong>${escapeHtml(videoLabel)}</strong> — ingat file ini untuk di-upload di Flow.</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-mt-clear-video">Hapus</button>
+          </div>` : '';
+
+        const motionTypesHtml = MOTION_TRANSFER_TYPES.map((m) => `
+          <div class="choice-option">
+            <input type="radio" name="mt-motion-type" id="mt-type-${m.id}" value="${m.id}" ${mt.motionType === m.id ? 'checked' : ''}>
+            <label for="mt-type-${m.id}">${escapeHtml(m.label)}</label>
+          </div>`).join('');
+
+        const isReady = Boolean(mt.image && mt.video);
+
+        const resultHtml = !mt.result ? '' : `
+          <div class="section-head" style="margin-top:18px;">
+            <h3>Hasil Prompt Motion Control</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-mt-clear-result">Bersihkan Hasil</button>
+          </div>
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-badges">
+                <span class="meta-tag">${escapeHtml(mt.result.imageName)}</span>
+                <span class="meta-tag mono">${escapeHtml(mt.result.videoLabel)}</span>
+                <span class="meta-tag">${escapeHtml(mt.result.motionLabel)}</span>
+                <span class="meta-tag">${escapeHtml(mt.result.camera)}</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-mt-copy">Salin Prompt</button>
+            </div>
+            <p class="flow-prompt-text" id="mt-prompt-output">${escapeHtml(mt.result.prompt)}</p>
+          </div>
+          <div class="flow-note">
+            <strong>Cara pakai di Google Flow:</strong>
+            <ol class="step-list" style="margin-top:4px; gap:6px; font-size:0.84rem;">
+              <li>Buka Flow</li>
+              <li>Pilih <strong>Ingredients</strong></li>
+              <li>Upload gambar karakter/produk + video referensi yang sama (<strong>${escapeHtml(mt.result.videoLabel)}</strong>)</li>
+              <li>Pilih model <strong>Omni Flash</strong></li>
+              <li>Paste prompt di atas</li>
+              <li>Klik Generate</li>
+            </ol>
+          </div>
+          <div class="flow-note">
+            <span>Estimasi kredit: <strong>~20 poin per generate</strong> (dari contoh yang beredar); kuota gratis Flow <strong>~50 kredit/hari</strong>.</span>
+          </div>`;
+
+        root.innerHTML = `
+          <div class="field">
+            <span class="fieldset-legend"><span class="step-num">1</span> Pilih gambar karakter/produk <span class="label-hint">(1 gambar aktif)</span></span>
+            ${pickerHtml}
+            <div class="field" style="margin-top:10px;">
+              <label for="mt-upload-image">Atau upload gambar sendiri <span class="label-hint">(JPG, PNG, WebP)</span></label>
+              <input type="file" class="input" id="mt-upload-image" accept="image/*">
+              <p class="field-error" id="err-mt-image" ${mt.imageError ? '' : 'hidden'}>${escapeHtml(mt.imageError || '')}</p>
+            </div>
+            ${activeImageHtml}
+          </div>
+
+          <div class="field" style="margin-top:16px;">
+            <label for="mt-upload-video" class="fieldset-legend"><span class="step-num">2</span> Pilih video referensi <span class="label-hint">(MP4, MOV, WebM)</span></label>
+            <input type="file" class="input" id="mt-upload-video" accept="video/*">
+            <p class="field-error" id="err-mt-video" ${mt.videoError ? '' : 'hidden'}>${escapeHtml(mt.videoError || '')}</p>
+            <span class="label-hint">Hanya nama dan durasi video yang dibaca di perangkatmu — video tidak diupload ke server.</span>
+            ${videoInfoHtml}
+          </div>
+
+          <fieldset class="choice-group" style="margin-top:16px;">
+            <legend class="fieldset-legend"><span class="step-num">3</span> Jenis gerakan</legend>
+            <div class="choice-grid">${motionTypesHtml}</div>
+          </fieldset>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="mt-motion-detail">Detail gerakan <span class="label-hint">(opsional)</span></label>
+            <input type="text" class="input" id="mt-motion-detail" data-mt-focus="motion-detail" value="${escapeHtml(mt.motionDetail)}" placeholder="Contoh: senyum ke kamera, angkat produk ke kanan, gerakan pelan" autocomplete="off">
+            <span class="label-hint">Kamera default mengikuti video referensi.</span>
+          </div>
+
+          <p class="field-error" id="err-mt-generate" role="alert" ${mt.error ? '' : 'hidden'} style="margin-top:10px;">${escapeHtml(mt.error || '')}</p>
+
+          <div style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="btn-generate-motion-transfer" aria-disabled="${isReady ? 'false' : 'true'}">Buat Prompt Motion Control</button>
+          </div>
+          ${resultHtml}
+        `;
+
+        if (focusKey) {
+          const el = root.querySelector(`[data-mt-focus="${CSS.escape(focusKey)}"]`);
+          if (el) {
+            el.focus();
+            if (focusPos !== null && typeof el.setSelectionRange === 'function') {
+              try { el.setSelectionRange(focusPos, focusPos); } catch (_) {}
+            }
+          }
+        }
+
+        // Wire: pilih gambar dari Foto Studio (1 gambar aktif)
+        root.querySelectorAll('[data-mt-pick]').forEach((box) => {
+          box.addEventListener('change', () => {
+            const resultId = box.dataset.mtPick;
+            mt.imageError = null;
+            mt.error = null;
+            if (box.checked) {
+              const r = state.imageGen.results.find((x) => x.id === resultId);
+              if (!r) { box.checked = false; return; }
+              mt.image = {
+                key: `tab2-${r.id}`,
+                source: 'tab2',
+                resultId: r.id,
+                name: r.presetLabel,
+                sub: r.aspectRatio,
+                isAiModel: !!r.isAiModel,
+                mimeType: r.mimeType,
+                dataUrl: r.dataUrl
+              };
+            } else {
+              mt.image = null;
+            }
+            renderMotionTransfer();
+          });
+        });
+
+        // Wire: upload gambar sendiri
+        const imgInput = root.querySelector('#mt-upload-image');
+        if (imgInput) imgInput.addEventListener('change', async () => {
+          const file = imgInput.files && imgInput.files[0];
+          imgInput.value = '';
+          if (!file) return;
+          mt.imageError = null;
+          mt.error = null;
+          try {
+            const ref = await fileToImageRef(file);
+            mt.image = {
+              key: `up-${Date.now()}`,
+              source: 'upload',
+              resultId: null,
+              name: ref.name,
+              sub: `${ref.width} x ${ref.height} px`,
+              isAiModel: false,
+              mimeType: ref.mimeType,
+              dataUrl: ref.dataUrl
+            };
+          } catch (err) {
+            mt.imageError = err.message || 'Gagal membaca gambar.';
+          }
+          renderMotionTransfer();
+        });
+
+        const clearImgBtn = root.querySelector('#btn-mt-clear-image');
+        if (clearImgBtn) clearImgBtn.addEventListener('click', () => {
+          mt.image = null;
+          mt.imageError = null;
+          renderMotionTransfer();
+        });
+
+        // Wire: video referensi (metadata lokal saja)
+        const vidInput = root.querySelector('#mt-upload-video');
+        if (vidInput) vidInput.addEventListener('change', async () => {
+          const file = vidInput.files && vidInput.files[0];
+          vidInput.value = '';
+          if (!file) return;
+          mt.videoError = null;
+          mt.error = null;
+          try {
+            mt.video = await readVideoMetadata(file);
+          } catch (err) {
+            mt.videoError = err.message || 'Gagal membaca video referensi.';
+          }
+          renderMotionTransfer();
+        });
+
+        const clearVidBtn = root.querySelector('#btn-mt-clear-video');
+        if (clearVidBtn) clearVidBtn.addEventListener('click', () => {
+          mt.video = null;
+          mt.videoError = null;
+          renderMotionTransfer();
+        });
+
+        // Wire: jenis gerakan & detail
+        root.querySelectorAll('input[name="mt-motion-type"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            mt.motionType = radio.value;
+          });
+        });
+        const detailInput = root.querySelector('#mt-motion-detail');
+        if (detailInput) detailInput.addEventListener('input', () => {
+          mt.motionDetail = detailInput.value;
+        });
+
+        // Wire: generate + validasi
+        const genBtn = root.querySelector('#btn-generate-motion-transfer');
+        if (genBtn) genBtn.addEventListener('click', () => {
+          if (!mt.image && !mt.video) {
+            mt.error = 'Pilih gambar karakter/produk dan video referensi dulu.';
+            renderMotionTransfer();
+            showToast(mt.error);
+            return;
+          }
+          if (!mt.image) {
+            mt.error = 'Pilih gambar karakter/produk dulu (dari Foto Studio atau upload sendiri).';
+            renderMotionTransfer();
+            showToast(mt.error);
+            return;
+          }
+          if (!mt.video) {
+            mt.error = 'Pilih video referensi dulu (MP4, MOV, atau WebM).';
+            renderMotionTransfer();
+            showToast(mt.error);
+            return;
+          }
+          mt.error = null;
+          const typeObj = MOTION_TRANSFER_TYPES.find((m) => m.id === mt.motionType) || MOTION_TRANSFER_TYPES[0];
+          mt.result = {
+            prompt: buildMotionTransferPrompt(mt),
+            imageName: mt.image.name,
+            videoLabel: formatVideoRefLabel(mt.video),
+            motionLabel: typeObj.label,
+            motionDetail: (mt.motionDetail || '').trim(),
+            camera: 'Ikuti video referensi',
+            createdAt: new Date().toISOString()
+          };
+          renderMotionTransfer();
+          showToast('Prompt Motion Control siap disalin');
+        });
+
+        const copyBtn = root.querySelector('#btn-mt-copy');
+        if (copyBtn) copyBtn.addEventListener('click', () => {
+          if (mt.result && mt.result.prompt) copyText(mt.result.prompt, 'Prompt Motion Control');
+        });
+
+        const clearResBtn = root.querySelector('#btn-mt-clear-result');
+        if (clearResBtn) clearResBtn.addEventListener('click', () => {
+          mt.result = null;
+          renderMotionTransfer();
+        });
+      }
+
       // Single Form Helpers
       function updateCategoryHint() {
         const selected = document.querySelector('input[name="category"]:checked')?.value || 'skincare';
@@ -5476,7 +6085,6 @@
           angle: els.prodAngle.value,
           description,
           advantages: splitDescriptionToPoints(description),
-          photoUrl: els.prodPhoto.value.trim(),
           category: document.querySelector('input[name="category"]:checked')?.value || 'skincare',
           style: document.querySelector('input[name="style"]:checked')?.value || 'review_ugc',
           mode: document.querySelector('input[name="mode"]:checked')?.value || 'review_jujur',
@@ -5496,7 +6104,6 @@
           price: 'Rp68.000',
           angle: 'voucher_ongkir',
           description: 'Tekstur cair cepat meresap, tidak lengket di kulit berminyak. Kombinasi Niacinamide 5% dan Panthenol untuk bantu jaga skin barrier. Botol pipet kaca 20ml praktis untuk pemakaian rutin 3 sampai 4 minggu',
-          photoUrl: '',
           category: 'skincare',
           style: 'unboxing_tangan',
           mode: 'review_jujur'
@@ -5508,7 +6115,6 @@
           price: 'Rp25.000',
           angle: 'fokus_manfaat',
           description: 'Desain kucing lucu, cocok buat meja kerja atau kamar. Bahan plastik tebal, gampang dibersihkan. Tutup atas lebar, tisu gampang ditarik',
-          photoUrl: '',
           category: 'perabot',
           style: 'unboxing_tangan',
           mode: 'review_jujur'
@@ -5520,7 +6126,6 @@
           price: 'Rp129.000',
           angle: 'fokus_manfaat',
           description: 'Bahan katun adem, nyaman dipakai seharian. Potongan slim fit, rapi tanpa perlu disetrika lama. Kancing depan kuat, jahitan rapi',
-          photoUrl: '',
           category: 'fashion_pria',
           style: 'tryon_bawah',
           mode: 'review_jujur'
@@ -5548,8 +6153,6 @@
         els.prodPrice.value = input.price || '';
         els.prodAngle.value = input.angle || 'fokus_manfaat';
         els.prodDesc.value = input.description || (input.advantages || []).join('. ');
-        els.prodPhoto.value = input.photoUrl || '';
-        updatePhotoPreview();
 
         const catRadio = document.querySelector(`input[name="category"][value="${input.category}"]`);
         if (catRadio) catRadio.checked = true;
@@ -5565,18 +6168,6 @@
 
         updateCategoryHint();
         clearSingleErrors();
-      }
-
-      function updatePhotoPreview() {
-        const url = els.prodPhoto.value.trim();
-        if (!url || !/^https?:\/\//i.test(url)) {
-          els.photoPreviewWrap.hidden = true;
-          return;
-        }
-        els.photoPreviewWrap.hidden = false;
-        els.photoPreviewStatus.textContent = 'Memuat foto produk...';
-        els.photoPreviewImg.hidden = false;
-        els.photoPreviewImg.src = url;
       }
 
       // Render Output Studio
@@ -5599,6 +6190,7 @@
           document.getElementById('empty-key-btn').addEventListener('click', openKeyModal);
           els.beatContainer.innerHTML = EMPTY_BEAT_HTML;
           els.flowContainer.innerHTML = EMPTY_FLOW_HTML;
+          els.flowContainer.hidden = true;
           placeImageGenerator();
           updateStepper();
           return;
@@ -5746,7 +6338,7 @@
               <h3 id="sec-beat-images">Gambar per Adegan (Frame Awal Video)</h3>
               ${hasRefPhoto ? `<button type="button" class="btn btn-secondary btn-sm" id="btn-generate-all-beats" ${state.beatImages.generatingAll ? 'disabled' : ''}>Generate Semua Gambar Adegan</button>` : ''}
             </div>
-            <div class="flow-note">Satu gambar per adegan, nyambung sama naskah. Gambar dipakai sebagai frame awal di Google Flow. Tiap adegan bisa punya sampai 4 variasi, generate ulang kalau kurang cocok.</div>
+            <div class="flow-note">Satu gambar per adegan, jadi frame awal di Flow. Tiap adegan bisa punya sampai 4 variasi.</div>
             ${state.beatImages.progress ? `
               <div class="beat-progress" role="status">
                 <p>Generating ${state.beatImages.progress.done} dari ${state.beatImages.progress.total} adegan…</p>
@@ -5839,7 +6431,7 @@
               <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-selected-flow" ${flowPrompts.length === 0 ? 'disabled' : ''}>Salin yang Dipilih</button>
             </div>
             ${flowResyncHtml}
-            ${flowPrompts.length > 0 ? `<div class="flow-note" id="flow-estimate">Perkiraan kredit Flow: <strong>${flowPrompts.length} klip terpilih × ~24 kredit (Omni 720p, 8 dtk) = ~${flowPrompts.length * 24} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu. Klip Omni bisa 3–15 detik (11–15 detik butuh paket berbayar).</div>` : ''}
+            ${flowPrompts.length > 0 ? `<div class="flow-note" id="flow-estimate">Perkiraan: <strong>${flowPrompts.length} klip × ~24 kredit = ~${flowPrompts.length * 24} kredit</strong> (Omni 720p, 8 dtk).</div>` : ''}
             <div class="flow-list">${flowHtml}</div>
             ${(!isLive && !isCarousel) ? `<details class="info-details">
               <summary>Cara Pakai Google Flow (klik buat lihat panduan + settingan)</summary>
@@ -5903,6 +6495,7 @@
         const flowSection = container.querySelector('#sec-flow')?.closest('section');
         els.flowContainer.innerHTML = '';
         if (flowSection) els.flowContainer.appendChild(flowSection);
+        els.flowContainer.hidden = !flowSection;
 
         // Wire output actions
         document.getElementById('btn-save-project').addEventListener('click', () => savePackageToProjects(pkg));
@@ -5952,7 +6545,7 @@
             } else if (action === 'video-prompt') {
               const preset = buildBeatImagePreset(pkg, idx);
               if (preset.videoPrompt) {
-                await copyText(preset.videoPrompt, 'Prompt video disalin. Tempel di Google Flow (image-to-video) dengan gambar adegan ini sebagai frame awal');
+                await copyText(preset.videoPrompt, 'Prompt video disalin. Tempel di Google Flow dengan gambar adegan ini sebagai frame awal');
               } else {
                 showToast('Adegan ini tidak punya prompt Flow');
               }
@@ -6312,7 +6905,7 @@
           els.batchQueueContainer.innerHTML = `
             <div class="state-box">
               <h2>Antrean batch masih kosong</h2>
-              <p>Tambahkan hingga 10 produk lewat form di samping, atau klik tombol "Muat &amp; Jalankan 3 Contoh Demo" di atas untuk melihat cara kerja antrean batch tanpa kunci API.</p>
+              <p>Tambahkan hingga 10 produk, atau coba 3 contoh demo di atas buat lihat cara kerja batch.</p>
             </div>
           `;
           return;
@@ -6703,7 +7296,7 @@
             } else if (action === 'video-prompt') {
               const text = target.videoPrompt || '';
               if (text) {
-                await copyText(text, 'Prompt video disalin. Tempel di Google Flow (image-to-video) dengan gambar ini sebagai frame awal');
+                await copyText(text, 'Prompt video disalin. Tempel di Google Flow dengan gambar ini sebagai frame awal');
               }
             } else if (action === 'delete') {
               state.imageGen.results = state.imageGen.results.filter((r) => r.id !== id);
@@ -6950,7 +7543,7 @@
           throw new Error(`Permintaan gambar ke Gemini gagal (HTTP ${response.status}). ${apiMsg}`.trim());
         }
         if (!response) {
-          if (saw429) throw new Error('Kuota gambar Gemini habis (HTTP 429) di semua model yang dicoba. Ini kuota harian free tier. Coba lagi besok, atau pakai kunci dari akun Google lain.');
+          if (saw429) throw new Error('Kuota gambar Gemini habis (kuota harian free tier). Coba lagi besok, atau pakai kunci dari akun Google lain.');
           throw lastModelError || new Error('Semua model gambar gagal dicoba.');
         }
 
@@ -7327,7 +7920,7 @@
           const boxes = Array.from(els.flowContainer.querySelectorAll('.flow-pick-box'));
           const checked = boxes.filter((b) => b.checked).length;
           const est = document.getElementById('flow-estimate');
-          if (est) est.innerHTML = `Perkiraan kredit Flow: <strong>${checked} klip terpilih × ~24 kredit (Omni 720p, 8 dtk) = ~${checked * 24} kredit</strong>. Perkiraan — tarif tergantung resolusi dan paket Flow kamu. Klip Omni bisa 3–15 detik (11–15 detik butuh paket berbayar).`;
+          if (est) est.innerHTML = `Perkiraan: <strong>${checked} klip × ~24 kredit = ~${checked * 24} kredit</strong> (Omni 720p, 8 dtk).`;
           const btnSel = document.getElementById('btn-copy-selected-flow');
           if (btnSel) btnSel.disabled = checked === 0;
         });
@@ -7410,15 +8003,6 @@
           els.prodCleanName.dataset.edited = els.prodCleanName.value.trim() ? '1' : '';
         });
 
-        els.prodPhoto.addEventListener('input', updatePhotoPreview);
-        els.photoPreviewImg.addEventListener('load', () => {
-          els.photoPreviewStatus.textContent = 'Foto produk siap';
-        });
-        els.photoPreviewImg.addEventListener('error', () => {
-          els.photoPreviewImg.hidden = true;
-          els.photoPreviewStatus.textContent = 'Foto tidak bisa dimuat dari URL ini (tidak menghalangi pembuatan naskah).';
-        });
-
         document.querySelectorAll('input[name="category"]').forEach((radio) => {
           radio.addEventListener('change', updateCategoryHint);
         });
@@ -7430,7 +8014,6 @@
           els.linkDetectBox.hidden = true;
           els.prodCleanName.value = '';
           els.prodCleanName.dataset.edited = '';
-          els.photoPreviewWrap.hidden = true;
           clearSingleErrors();
           updateCategoryHint();
           showToast('Form dikosongkan');
@@ -7478,8 +8061,7 @@
             angle: els.bAngle.value,
             description,
             advantages: splitDescriptionToPoints(description),
-            photoUrl: '',
-            category: els.bCategory.value,
+              category: els.bCategory.value,
             style: els.bStyle.value,
             mode: els.bMode.value,
             format: els.bFormat.value,
@@ -7670,11 +8252,12 @@
         renderImagePresets();
         renderImageStudio();
         renderStandaloneFlow();
+        renderMotionTransfer();
         renderBatch();
         renderProjects();
-        // Deep link: #foto / #video / #guide langsung buka tab itu.
+        // Deep link: #foto / #video / #motion / #guide langsung buka tab itu.
         const initialTab = (location.hash || '').replace('#', '');
-        if (['naskah', 'foto', 'video', 'guide'].includes(initialTab)) switchTab(initialTab);
+        if (['naskah', 'foto', 'video', 'motion', 'guide'].includes(initialTab)) switchTab(initialTab);
       }
 
       init();
