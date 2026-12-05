@@ -4981,6 +4981,468 @@
         updateNavCounts();
       }
 
+      // IndexedDB persistence for images (afs-images-v1, object store 'images', keyPath 'id')
+      const IDB_IMAGES_DB = 'afs-images-v1';
+      const IDB_IMAGES_STORE = 'images';
+      const IDB_IMAGES_VERSION = 1;
+      const idbState = {
+        dbPromise: null,
+        available: typeof indexedDB !== 'undefined',
+        quotaWarned: false,
+        restoreSeq: 0,
+        orderSeq: 0
+      };
+
+      function currentImagePkgId() {
+        return (state.currentPackage && state.currentPackage.id) ? state.currentPackage.id : 'none';
+      }
+
+      function nextImageOrderSeq() {
+        idbState.orderSeq += 1;
+        return Date.now() * 1000 + (idbState.orderSeq % 1000);
+      }
+
+      function isIdbQuotaError(err) {
+        if (!err) return false;
+        return err.name === 'QuotaExceededError'
+          || err.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+          || err.code === 22
+          || err.code === 1014;
+      }
+
+      function handleIdbWriteError(err, context) {
+        if (isIdbQuotaError(err)) {
+          console.warn(`[afs-images-v1] Kuota penyimpanan penuh (${context || 'write'}):`, err);
+          if (!idbState.quotaWarned) {
+            idbState.quotaWarned = true;
+            showToast('Penyimpanan gambar browser penuh — gambar tetap ada di sesi ini');
+          }
+        } else {
+          console.warn(`[afs-images-v1] Gagal menulis ke IndexedDB (${context || 'write'}):`, err);
+        }
+      }
+
+      function openImagesDb() {
+        if (!idbState.available) return Promise.resolve(null);
+        if (idbState.dbPromise) return idbState.dbPromise;
+        idbState.dbPromise = new Promise((resolve) => {
+          try {
+            const req = indexedDB.open(IDB_IMAGES_DB, IDB_IMAGES_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_IMAGES_STORE)) {
+                const store = db.createObjectStore(IDB_IMAGES_STORE, { keyPath: 'id' });
+                store.createIndex('pkgId', 'pkgId', { unique: false });
+              } else {
+                const store = e.target.transaction.objectStore(IDB_IMAGES_STORE);
+                if (!store.indexNames.contains('pkgId')) {
+                  store.createIndex('pkgId', 'pkgId', { unique: false });
+                }
+              }
+            };
+            req.onsuccess = (e) => {
+              const db = e.target.result;
+              db.onversionchange = () => {
+                try { db.close(); } catch (_) {}
+                idbState.dbPromise = null;
+              };
+              resolve(db);
+            };
+            req.onerror = (e) => {
+              console.warn('[afs-images-v1] IndexedDB tidak tersedia, mode memory-only:', e?.target?.error);
+              idbState.available = false;
+              idbState.dbPromise = null;
+              resolve(null);
+            };
+            req.onblocked = () => {
+              console.warn('[afs-images-v1] IndexedDB terblokir');
+              resolve(null);
+            };
+          } catch (err) {
+            console.warn('[afs-images-v1] IndexedDB gagal dibuka, mode memory-only:', err);
+            idbState.available = false;
+            idbState.dbPromise = null;
+            resolve(null);
+          }
+        });
+        return idbState.dbPromise;
+      }
+
+      function dataUrlToBlob(dataUrl, fallbackMime) {
+        if (typeof Blob === 'undefined' || typeof dataUrl !== 'string') return dataUrl;
+        const commaIdx = dataUrl.indexOf(',');
+        if (commaIdx === -1 || !dataUrl.startsWith('data:')) return dataUrl;
+        try {
+          const header = dataUrl.slice(5, commaIdx);
+          const b64 = dataUrl.slice(commaIdx + 1);
+          const mimeMatch = header.match(/^([^;]+)/);
+          const mime = (mimeMatch && mimeMatch[1]) || fallbackMime || 'image/png';
+          const binary = atob(b64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          return new Blob([bytes], { type: mime });
+        } catch (_) {
+          return dataUrl;
+        }
+      }
+
+      function recordDataToDataUrl(data, mimeType) {
+        if (typeof data === 'string') return Promise.resolve(data);
+        if (data && typeof Blob !== 'undefined' && (data instanceof Blob || typeof data.size === 'number')) {
+          return new Promise((resolve) => {
+            try {
+              const blob = (!data.type && mimeType) ? new Blob([data], { type: mimeType }) : data;
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ''));
+              reader.onerror = () => resolve('');
+              reader.readAsDataURL(blob);
+            } catch (_) {
+              resolve('');
+            }
+          });
+        }
+        return Promise.resolve('');
+      }
+
+      function idbSaveImageRecord(meta) {
+        if (!meta || !meta.id) return Promise.resolve(false);
+        const rawDataUrl = meta.dataUrl || '';
+        const mimeType = meta.mimeType || 'image/png';
+        const storedData = dataUrlToBlob(rawDataUrl, mimeType);
+        const record = {
+          id: String(meta.id),
+          kind: meta.kind,
+          pkgId: meta.pkgId || 'none',
+          label: meta.label || '',
+          mimeType,
+          data: storedData,
+          createdAt: meta.createdAt || new Date().toISOString(),
+          orderSeq: meta.orderSeq || nextImageOrderSeq()
+        };
+        if (meta.presetId !== undefined) record.presetId = meta.presetId;
+        if (meta.styleId !== undefined) record.styleId = meta.styleId;
+        if (meta.beatIdx !== undefined) record.beatIdx = meta.beatIdx;
+        if (meta.aspectRatio !== undefined) record.aspectRatio = meta.aspectRatio;
+        if (meta.mode !== undefined) record.mode = meta.mode;
+        if (meta.isAiModel !== undefined) record.isAiModel = Boolean(meta.isAiModel);
+        if (meta.videoPrompt !== undefined) record.videoPrompt = meta.videoPrompt;
+        if (meta.width !== undefined) record.width = meta.width;
+        if (meta.height !== undefined) record.height = meta.height;
+        if (meta.size !== undefined) record.size = meta.size;
+
+        return openImagesDb().then((db) => {
+          if (!db) return false;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_IMAGES_STORE, 'readwrite');
+              const store = tx.objectStore(IDB_IMAGES_STORE);
+              const putRecord = (rec, allowFallback) => {
+                try {
+                  const req = store.put(rec);
+                  req.onerror = (e) => {
+                    const err = e?.target?.error || tx.error;
+                    if (allowFallback && rec.data instanceof Blob && rawDataUrl && err && err.name === 'DataCloneError') {
+                      putRecord({ ...rec, data: rawDataUrl }, false);
+                      return;
+                    }
+                    handleIdbWriteError(err, 'put');
+                  };
+                } catch (err) {
+                  if (allowFallback && rec.data instanceof Blob && rawDataUrl && err && err.name === 'DataCloneError') {
+                    putRecord({ ...rec, data: rawDataUrl }, false);
+                    return;
+                  }
+                  handleIdbWriteError(err, 'put');
+                  resolve(false);
+                }
+              };
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = (e) => {
+                handleIdbWriteError(e?.target?.error || tx.error, 'tx');
+                resolve(false);
+              };
+              tx.onabort = (e) => {
+                handleIdbWriteError(e?.target?.error || tx.error, 'abort');
+                resolve(false);
+              };
+              putRecord(record, true);
+            } catch (err) {
+              handleIdbWriteError(err, 'transaction');
+              resolve(false);
+            }
+          });
+        }).catch((err) => {
+          handleIdbWriteError(err, 'save');
+          return false;
+        });
+      }
+
+      function idbDeleteImage(id) {
+        if (!id) return Promise.resolve(false);
+        return openImagesDb().then((db) => {
+          if (!db) return false;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_IMAGES_STORE, 'readwrite');
+              tx.objectStore(IDB_IMAGES_STORE).delete(String(id));
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+              tx.onabort = () => resolve(false);
+            } catch (_) {
+              resolve(false);
+            }
+          });
+        }).catch(() => false);
+      }
+
+      function idbDeleteByFilter(pkgId, kind) {
+        const targetPkg = pkgId || 'none';
+        return openImagesDb().then((db) => {
+          if (!db) return false;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_IMAGES_STORE, 'readwrite');
+              const store = tx.objectStore(IDB_IMAGES_STORE);
+              const source = store.indexNames.contains('pkgId')
+                ? store.index('pkgId').openCursor(IDBKeyRange.only(targetPkg))
+                : store.openCursor();
+              source.onsuccess = (e) => {
+                const cursor = e.target.result;
+                if (!cursor) return;
+                const val = cursor.value;
+                if (val && val.pkgId === targetPkg && (!kind || val.kind === kind)) {
+                  cursor.delete();
+                }
+                cursor.continue();
+              };
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+              tx.onabort = () => resolve(false);
+            } catch (_) {
+              resolve(false);
+            }
+          });
+        }).catch(() => false);
+      }
+
+      function idbDeleteImagesByPkgId(pkgId) {
+        if (!pkgId) return Promise.resolve(false);
+        return idbDeleteByFilter(pkgId, null);
+      }
+
+      function idbGetImagesByPkgId(pkgId) {
+        const targetPkg = pkgId || 'none';
+        return openImagesDb().then((db) => {
+          if (!db) return [];
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_IMAGES_STORE, 'readonly');
+              const store = tx.objectStore(IDB_IMAGES_STORE);
+              if (store.indexNames.contains('pkgId')) {
+                const req = store.index('pkgId').getAll(IDBKeyRange.only(targetPkg));
+                req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+                req.onerror = () => resolve([]);
+              } else {
+                const req = store.getAll();
+                req.onsuccess = () => {
+                  const all = Array.isArray(req.result) ? req.result : [];
+                  resolve(all.filter((r) => r && r.pkgId === targetPkg));
+                };
+                req.onerror = () => resolve([]);
+              }
+            } catch (_) {
+              resolve([]);
+            }
+          });
+        }).catch(() => []);
+      }
+
+      function compareRecordsAsc(a, b) {
+        const c = String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+        if (c !== 0) return c;
+        return (a.orderSeq || 0) - (b.orderSeq || 0);
+      }
+
+      function compareRecordsDesc(a, b) {
+        return compareRecordsAsc(b, a);
+      }
+
+      function resetInMemoryImageState(nextPkgId) {
+        state.imageGen.refFiles = [];
+        state.imageGen.activeRefId = null;
+        state.imageGen.refFile = null;
+        state.imageGen.results = [];
+        state.imageGen.status = 'empty';
+        state.imageGen.error = null;
+        state.imageGen.progress = null;
+        if (els.imgUploadInput) els.imgUploadInput.value = '';
+
+        state.beatImages = {
+          pkgId: nextPkgId && nextPkgId !== 'none' ? nextPkgId : null,
+          items: {},
+          generatingAll: false,
+          progress: null
+        };
+
+        state.coverGen.pkgId = nextPkgId && nextPkgId !== 'none' ? nextPkgId : null;
+        state.coverGen.results = [];
+        state.coverGen.status = 'empty';
+        state.coverGen.error = null;
+        state.coverGen.progress = null;
+        state.coverGen.coverTextTouched = false;
+        state.coverGen.coverText = '';
+
+        if (state.standaloneFlow) {
+          state.standaloneFlow.items = state.standaloneFlow.items.filter((it) => it.source !== 'tab2');
+          if (!state.standaloneFlow.productNameTouched) {
+            state.standaloneFlow.productName = state.currentPackage ? (state.currentPackage.input.productName || '') : '';
+          }
+        }
+        if (state.motionTransfer && state.motionTransfer.image && state.motionTransfer.image.source === 'tab2') {
+          state.motionTransfer.image = null;
+        }
+      }
+
+      async function restoreImagesForPkg(targetPkgId) {
+        const target = targetPkgId || 'none';
+        const seq = ++idbState.restoreSeq;
+        const records = await idbGetImagesByPkgId(target);
+        if (seq !== idbState.restoreSeq || currentImagePkgId() !== target) return;
+        if (!records.length) return;
+
+        const hydrated = await Promise.all(records.map(async (rec) => {
+          const dataUrl = await recordDataToDataUrl(rec.data, rec.mimeType);
+          if (!dataUrl) return null;
+          return { ...rec, dataUrl };
+        }));
+        if (seq !== idbState.restoreSeq || currentImagePkgId() !== target) return;
+
+        const valid = hydrated.filter(Boolean);
+        if (!valid.length) return;
+
+        const refs = valid
+          .filter((r) => r.kind === 'ref')
+          .sort(compareRecordsAsc)
+          .slice(0, 4)
+          .map((r) => ({
+            id: r.id,
+            name: r.label || 'foto-produk.png',
+            mimeType: r.mimeType || 'image/png',
+            base64: r.dataUrl.split(',')[1] || '',
+            dataUrl: r.dataUrl,
+            width: r.width || 0,
+            height: r.height || 0,
+            size: r.size || 0,
+            createdAt: r.createdAt || ''
+          }));
+
+        const tab2 = valid
+          .filter((r) => r.kind === 'tab2')
+          .sort(compareRecordsDesc)
+          .map((r) => ({
+            id: r.id,
+            presetId: r.presetId || 'studio_putih',
+            presetLabel: r.label || 'Foto Produk',
+            aspectRatio: r.aspectRatio || '9:16',
+            mimeType: r.mimeType || 'image/png',
+            dataUrl: r.dataUrl,
+            createdAt: r.createdAt || '',
+            orderSeq: r.orderSeq || 0,
+            mode: r.mode || 'product',
+            isAiModel: Boolean(r.isAiModel),
+            videoPrompt: r.videoPrompt || ''
+          }));
+
+        const beats = valid
+          .filter((r) => r.kind === 'beat' && Number.isFinite(Number(r.beatIdx)))
+          .sort(compareRecordsAsc);
+
+        const covers = valid
+          .filter((r) => r.kind === 'cover')
+          .sort(compareRecordsDesc)
+          .map((r) => ({
+            id: r.id,
+            styleId: r.styleId || 'cover_teks_besar',
+            styleLabel: r.label || 'Cover',
+            aspectRatio: r.aspectRatio || '9:16',
+            mimeType: r.mimeType || 'image/png',
+            dataUrl: r.dataUrl,
+            createdAt: r.createdAt || '',
+            orderSeq: r.orderSeq || 0
+          }));
+
+        if (refs.length) {
+          const existingIds = new Set(state.imageGen.refFiles.map((f) => f.id));
+          const merged = [...refs.filter((f) => !existingIds.has(f.id)), ...state.imageGen.refFiles].slice(0, 4);
+          state.imageGen.refFiles = merged;
+          if (!state.imageGen.activeRefId && merged.length) {
+            state.imageGen.activeRefId = merged[0].id;
+          }
+        }
+
+        if (tab2.length) {
+          const existingIds = new Set(state.imageGen.results.map((r) => r.id));
+          const merged = [...state.imageGen.results, ...tab2.filter((r) => !existingIds.has(r.id))];
+          merged.sort(compareRecordsDesc);
+          state.imageGen.results = merged;
+          if (state.imageGen.status === 'empty') state.imageGen.status = 'ready';
+        }
+
+        if (target !== 'none') {
+          if (beats.length) {
+            if (state.beatImages.pkgId !== target) {
+              state.beatImages = { pkgId: target, items: {}, generatingAll: false, progress: null };
+            }
+            beats.forEach((r) => {
+              const idx = Number(r.beatIdx);
+              const item = state.beatImages.items[idx] || (state.beatImages.items[idx] = { variations: [], activeId: null, status: 'empty', error: '' });
+              if (!item.variations.some((v) => v.id === r.id)) {
+                item.variations.push({
+                  id: r.id,
+                  dataUrl: r.dataUrl,
+                  mimeType: r.mimeType || 'image/png',
+                  createdAt: r.createdAt || ''
+                });
+              }
+              while (item.variations.length > 4) item.variations.shift();
+              if (!item.activeId || !item.variations.some((v) => v.id === item.activeId)) {
+                item.activeId = item.variations[item.variations.length - 1]?.id || null;
+              }
+              if (item.variations.length && item.status === 'empty') item.status = 'ready';
+            });
+          }
+
+          if (covers.length) {
+            const existingIds = new Set(state.coverGen.results.map((c) => c.id));
+            const merged = [...state.coverGen.results, ...covers.filter((c) => !existingIds.has(c.id))];
+            merged.sort(compareRecordsDesc);
+            state.coverGen.results = merged;
+            state.coverGen.pkgId = target;
+            if (state.coverGen.status === 'empty') state.coverGen.status = 'ready';
+          }
+        }
+
+        renderImageRefUpload();
+        renderImageStudio();
+        renderStandaloneFlow();
+        renderMotionTransfer();
+        if (state.activeTab === 'cover') renderCoverTab();
+        else renderCoverResults();
+      }
+
+      function switchImageContext(nextPkgId, prevPkgId) {
+        const target = nextPkgId || 'none';
+        if (prevPkgId && prevPkgId === target) return;
+        resetInMemoryImageState(target);
+        renderImageRefUpload();
+        renderImageStudio();
+        renderStandaloneFlow();
+        renderMotionTransfer();
+        if (state.activeTab === 'cover') renderCoverTab();
+        else renderCoverResults();
+        restoreImagesForPkg(target);
+      }
+
       // Theme & API Key UI
       function applyTheme(theme) {
         state.theme = theme;
@@ -5176,9 +5638,11 @@
       function openSavedProject(id, opts) {
         const proj = state.savedProjects.find((x) => x.id === id);
         if (!proj) return;
+        const prevPkgId = currentImagePkgId();
         fillSingleFormFromInput(proj.input);
         state.currentPackage = JSON.parse(JSON.stringify(proj));
         state.studioStatus = 'ready';
+        switchImageContext(currentImagePkgId(), prevPkgId);
         renderOutputStudio();
         setSingleMode('single');
         if (!opts || opts.goToTab !== false) switchTab('naskah');
@@ -6916,6 +7380,7 @@
         if (state.beatImages.pkgId !== pkg.id) state.beatImages = { pkgId: pkg.id, items: {}, generatingAll: false, progress: null };
         const beatItems = state.beatImages.items;
         const hasRefPhoto = !!state.imageGen.refFile;
+        const hasAnyBeatImage = pkg.scriptBeats.some((_, idx) => (beatItems[idx]?.variations?.length || 0) > 0);
         const beatImagesHtml = showBeatImages ? `
           <section class="package-section" aria-labelledby="sec-beat-images">
             <div class="section-head">
@@ -6933,6 +7398,7 @@
             ${!hasRefPhoto ? `
               <div class="flow-note">Butuh foto produk dulu. <button type="button" class="btn btn-secondary btn-sm" id="btn-beat-upload-photo">Upload Foto Produk</button></div>
             ` : `
+              ${hasAnyBeatImage && idbState.available && !idbState.quotaWarned ? '<p class="label-hint" style="margin:0 0 8px;">Tersimpan di browser</p>' : ''}
               <div class="image-results-grid">
                 ${pkg.scriptBeats.map((b, idx) => {
                   const item = beatItems[idx] || { variations: [], activeId: null, status: 'empty', error: '' };
@@ -7158,10 +7624,12 @@
       function loadDemoPackage() {
         const demoClone = JSON.parse(JSON.stringify(DEMO_PACKAGE));
         demoClone.createdAt = new Date().toISOString();
+        const prevPkgId = currentImagePkgId();
         fillSingleFormFromInput(demoClone.input);
         state.currentPackage = demoClone;
         state.studioStatus = 'ready';
         state.studioError = null;
+        switchImageContext(currentImagePkgId(), prevPkgId);
         renderOutputStudio();
         showToast('Contoh paket demo dimuat (tanpa kunci API)');
         if (window.innerWidth < 1024) {
@@ -7201,8 +7669,10 @@
 
         try {
           const pkg = await callGeminiForProduct(input, effectiveApiKey(), state.abortController.signal);
+          const prevPkgId = currentImagePkgId();
           state.currentPackage = pkg;
           state.studioStatus = 'ready';
+          switchImageContext(currentImagePkgId(), prevPkgId);
           renderOutputStudio();
           showToast('Paket video selesai dibuat');
         } catch (err) {
@@ -7479,9 +7949,11 @@
             } else if (action === 'copy' && item.pkg) {
               copyText(formatPackageAsText(item.pkg, false), `Paket ${item.input.productName}`);
             } else if (action === 'open-studio' && item.pkg) {
+              const prevPkgId = currentImagePkgId();
               fillSingleFormFromInput(item.pkg.input);
               state.currentPackage = JSON.parse(JSON.stringify(item.pkg));
               state.studioStatus = 'ready';
+              switchImageContext(currentImagePkgId(), prevPkgId);
               renderOutputStudio();
               setSingleMode('single');
               switchTab('naskah');
@@ -7597,6 +8069,7 @@
             } else if (action === 'delete') {
               state.savedProjects = state.savedProjects.filter((x) => x.id !== id);
               saveProjectsToStorage();
+              idbDeleteImagesByPkgId(id);
               renderProjects();
               showToast('Proyek dihapus');
             }
@@ -7755,6 +8228,7 @@
         }
 
         els.imgResultsContainer.innerHTML = `
+          ${idbState.available && !idbState.quotaWarned ? '<p class="label-hint" style="margin:0 0 8px;">Tersimpan di browser</p>' : ''}
           <div class="image-results-grid">
             ${results.map((item) => `
               <article class="image-result-card">
@@ -7802,7 +8276,12 @@
               if (state.imageGen.results.length === 0 && state.imageGen.status === 'ready') {
                 state.imageGen.status = 'empty';
               }
+              idbDeleteImage(id);
               renderImageStudio();
+              if (state.imageGen.results.length === 0) {
+                renderStandaloneFlow();
+                renderMotionTransfer();
+              }
             }
           });
         });
@@ -7887,8 +8366,10 @@
           clearImageUploadRef();
           return;
         }
-        const wasActive = list[idx].id === state.imageGen.activeRefId;
+        const removed = list[idx];
+        const wasActive = removed.id === state.imageGen.activeRefId;
         list.splice(idx, 1);
+        if (removed && removed.id) idbDeleteImage(removed.id);
         if (list.length === 0) {
           clearImageUploadRef();
           return;
@@ -7901,6 +8382,7 @@
       }
 
       function clearImageUploadRef() {
+        idbDeleteByFilter(currentImagePkgId(), 'ref');
         state.imageGen.refFiles = [];
         state.imageGen.activeRefId = null;
         state.imageGen.refFile = null;
@@ -7920,6 +8402,7 @@
         const files = Array.from(fileList || []);
         if (els.imgUploadInput) els.imgUploadInput.value = '';
         if (!files.length) return;
+        const targetPkgId = currentImagePkgId();
         const room = Math.max(0, 4 - state.imageGen.refFiles.length);
         const take = files.slice(0, room);
         if (files.length > room) {
@@ -7930,8 +8413,25 @@
           try {
             const ref = await fileToImageRef(file);
             const id = 'ref-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
-            state.imageGen.refFiles.push({ id, ...ref });
-            if (!firstAddedId) firstAddedId = id;
+            const createdAt = new Date().toISOString();
+            const orderSeq = nextImageOrderSeq();
+            if (currentImagePkgId() === targetPkgId) {
+              state.imageGen.refFiles.push({ id, createdAt, ...ref });
+              if (!firstAddedId) firstAddedId = id;
+            }
+            idbSaveImageRecord({
+              id,
+              kind: 'ref',
+              pkgId: targetPkgId,
+              label: ref.name,
+              width: ref.width,
+              height: ref.height,
+              size: ref.size,
+              mimeType: ref.mimeType,
+              dataUrl: ref.dataUrl,
+              createdAt,
+              orderSeq
+            });
           } catch (err) {
             setFieldError('err-img-upload', err.message || 'Gagal membaca gambar.');
           }
@@ -8222,6 +8722,7 @@
         els.btnGenerateImage.disabled = true;
         renderImageStudio();
 
+        const targetPkgId = currentImagePkgId();
         let made = 0;
         try {
           for (let i = 0; i < count; i++) {
@@ -8232,7 +8733,7 @@
               productNote,
               canvasOnlyApiKey()
             );
-            state.imageGen.results.unshift({
+            const resultItem = {
               id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
               presetId: preset.id,
               presetLabel: preset.label,
@@ -8240,9 +8741,28 @@
               mimeType: generated.mimeType,
               dataUrl: generated.dataUrl,
               createdAt: new Date().toISOString(),
+              orderSeq: nextImageOrderSeq(),
               mode: state.imageGen.mode,
               isAiModel,
               videoPrompt: isTryOn ? (customVideoPrompt || buildTryOnVideoPrompt(preset, productNote)) : ''
+            };
+            if (currentImagePkgId() === targetPkgId) {
+              state.imageGen.results.unshift(resultItem);
+            }
+            idbSaveImageRecord({
+              id: resultItem.id,
+              kind: 'tab2',
+              pkgId: targetPkgId,
+              label: resultItem.presetLabel,
+              presetId: resultItem.presetId,
+              aspectRatio: resultItem.aspectRatio,
+              mode: resultItem.mode,
+              isAiModel: resultItem.isAiModel,
+              videoPrompt: resultItem.videoPrompt,
+              mimeType: resultItem.mimeType,
+              dataUrl: resultItem.dataUrl,
+              createdAt: resultItem.createdAt,
+              orderSeq: resultItem.orderSeq
             });
             made++;
             state.imageGen.progress = { done: made, total: count };
@@ -8300,6 +8820,7 @@
         item.error = '';
         renderOutputStudio();
         try {
+          const targetPkgId = (pkg && pkg.id) ? pkg.id : 'none';
           const preset = buildBeatImagePreset(pkg, beatIdx);
           const productNote = (els.imgProductNote && els.imgProductNote.value.trim()) || pkg.input.productName || '';
           const generated = await callGeminiImageForPreset(beatImageRefFiles(), preset, '9:16', productNote, canvasOnlyApiKey());
@@ -8310,9 +8831,23 @@
             createdAt: new Date().toISOString()
           };
           item.variations.push(variation);
-          while (item.variations.length > 4) item.variations.shift();
+          while (item.variations.length > 4) {
+            const evicted = item.variations.shift();
+            if (evicted && evicted.id) idbDeleteImage(evicted.id);
+          }
           item.activeId = variation.id;
           item.status = 'ready';
+          idbSaveImageRecord({
+            id: variation.id,
+            kind: 'beat',
+            pkgId: targetPkgId,
+            label: preset.label,
+            beatIdx: Number(beatIdx),
+            mimeType: variation.mimeType,
+            dataUrl: variation.dataUrl,
+            createdAt: variation.createdAt,
+            orderSeq: nextImageOrderSeq()
+          });
           renderOutputStudio();
           showToast(`Gambar adegan ${beatIdx + 1} selesai dibuat`);
         } catch (err) {
@@ -8531,6 +9066,7 @@
         }
 
         container.innerHTML = `
+          ${idbState.available && !idbState.quotaWarned ? '<p class="label-hint" style="margin:0 0 8px;">Tersimpan di browser</p>' : ''}
           <div class="image-results-grid">
             ${results.map((item) => `
               <article class="image-result-card">
@@ -8565,6 +9101,7 @@
               if (state.coverGen.results.length === 0 && state.coverGen.status === 'ready') {
                 state.coverGen.status = 'empty';
               }
+              idbDeleteImage(id);
               renderCoverResults();
             }
           });
@@ -8606,18 +9143,35 @@
         state.coverGen.progress = { done: 0, total: count };
         if (btn) btn.disabled = true;
         renderCoverResults();
+        const targetPkgId = (pkg && pkg.id) ? pkg.id : 'none';
         let made = 0;
         try {
           for (let i = 0; i < count; i++) {
             const generated = await callGeminiImageForPreset(refFiles, preset, '9:16', productNote, canvasOnlyApiKey());
-            state.coverGen.results.unshift({
+            const coverItem = {
               id: 'cover-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
               styleId: preset.id,
               styleLabel: preset.label,
               aspectRatio: '9:16',
               mimeType: generated.mimeType,
               dataUrl: generated.dataUrl,
-              createdAt: new Date().toISOString()
+              createdAt: new Date().toISOString(),
+              orderSeq: nextImageOrderSeq()
+            };
+            if (currentImagePkgId() === targetPkgId) {
+              state.coverGen.results.unshift(coverItem);
+            }
+            idbSaveImageRecord({
+              id: coverItem.id,
+              kind: 'cover',
+              pkgId: targetPkgId,
+              label: coverItem.styleLabel,
+              styleId: coverItem.styleId,
+              aspectRatio: coverItem.aspectRatio,
+              mimeType: coverItem.mimeType,
+              dataUrl: coverItem.dataUrl,
+              createdAt: coverItem.createdAt,
+              orderSeq: coverItem.orderSeq
             });
             made++;
             state.coverGen.progress = { done: made, total: count };
@@ -8729,6 +9283,7 @@
           state.coverGen.results = [];
           state.coverGen.status = 'empty';
           state.coverGen.error = null;
+          idbDeleteByFilter(currentImagePkgId(), 'cover');
           renderCoverResults();
           showToast('Hasil cover dibersihkan');
         });
@@ -9158,7 +9713,10 @@
             state.imageGen.results = [];
             state.imageGen.status = 'empty';
             state.imageGen.error = null;
+            idbDeleteByFilter(currentImagePkgId(), 'tab2');
             renderImageStudio();
+            renderStandaloneFlow();
+            renderMotionTransfer();
             showToast('Hasil gambar dibersihkan');
           });
         }
@@ -9181,6 +9739,7 @@
         renderMotionTransfer();
         renderBatch();
         renderProjects();
+        restoreImagesForPkg(currentImagePkgId());
         // Deep link: #foto / #video / #motion / #cover / #guide langsung buka tab itu.
         const initialTab = (location.hash || '').replace('#', '');
         if (['naskah', 'foto', 'video', 'motion', 'cover', 'guide'].includes(initialTab)) switchTab(initialTab);
