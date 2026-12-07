@@ -667,6 +667,13 @@
       transform: translateY(1px);
     }
 
+    .btn-copy-flash {
+      background: #1e7a4c !important;
+      border-color: #1e7a4c !important;
+      color: #fff !important;
+      box-shadow: 0 0 0 3px rgba(30, 122, 76, 0.25) !important;
+    }
+
     .btn-accent,
     .btn-primary {
       background: rgba(255, 169, 77, 0.96);
@@ -2837,7 +2844,6 @@
     .cal-table tr.done td { opacity: 0.55; }
     .cover-check-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
     .cover-check-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--primary); }
-    .capcut-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 
   </style>
 </head>
@@ -3054,10 +3060,13 @@
             <span class="field-error" id="err-prod-input" hidden></span>
             <p class="field-hint">Nggak punya link? Ketik nama produknya aja, langsung bisa.</p>
             <div class="example-row" aria-label="Contoh produk">
-              <span class="example-label">Coba contoh:</span>
-              <button type="button" class="example-chip" data-example="serum">Serum Niacinamide</button>
-              <button type="button" class="example-chip" data-example="kitty">Kotak Tisu Kitty</button>
-              <button type="button" class="example-chip" data-example="kemeja">Kemeja Pria</button>
+              <label class="example-label" for="example-select">Coba contoh:</label>
+              <select id="example-select" class="select" style="max-width:260px;">
+                <option value="" selected>Pilih contoh…</option>
+                <option value="serum">Serum Niacinamide</option>
+                <option value="kitty">Kotak Tisu Kitty</option>
+                <option value="kemeja">Kemeja Pria</option>
+              </select>
             </div>
           </div>
 
@@ -3702,7 +3711,7 @@
       <div class="page-head">
         <div>
           <h1>Storyboard 15&ndash;60 Detik</h1>
-          <p class="page-sub">Dari naskah jadi gambar storyboard per panel, lalu jadi prompt video Flow per klip. 1 gambar = 1 klip.</p>
+          <p class="page-sub">Dari naskah jadi gambar storyboard per panel, lalu jadi prompt video Flow per klip. 1 gambar = 1 klip. Sheet berlabel + master prompt video bisa dibuat dari panel di bawah.</p>
         </div>
       </div>
 
@@ -3767,6 +3776,7 @@
         <div class="section-head">
           <h2 id="sec-sb-results" style="margin:0; font-size:1.05rem;">Panel Storyboard</h2>
           <div class="head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sb-make-sheet" disabled>Buat Sheet</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-sb-copy-all" disabled>Salin Semua Prompt</button>
           </div>
         </div>
@@ -3800,7 +3810,7 @@
       <div class="page-head">
         <div>
           <h1>Cover Generator</h1>
-          <p class="page-sub">Cover/thumbnail TikTok 9:16 dari paket aktif Tab 1 — nama produk, hook, dan harga langsung kebawa. Pakai foto produk Tab 2 kalau ada; kalau tidak, AI menggambar dari nama produk saja.</p>
+          <p class="page-sub">Cover/thumbnail TikTok 9:16 — isi sendiri dengan foto produkmu, atau ambil dari paket Tab 1 kalau ada. Kalau tidak ada foto, AI menggambar dari nama produk saja.</p>
         </div>
         <div class="head-actions">
           <button type="button" class="btn btn-secondary" id="btn-cover-clear-all">Bersihkan Hasil</button>
@@ -3809,8 +3819,28 @@
 
       <div class="workbench">
         <div class="card form-stack">
-          <h2 class="card-title">Cover dari Paket Aktif</h2>
+          <h2 class="card-title">Cover — Isi Sendiri atau dari Paket</h2>
           <div id="cover-pkg-summary" aria-live="polite"></div>
+
+          <div class="field">
+            <label for="cover-product-name">Nama Produk</label>
+            <input type="text" id="cover-product-name" class="input" maxlength="120" placeholder="Contoh: Serum Wajah Niacinamide 5%" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="cover-price">Harga Promo <span class="label-hint">(tampil kalau "Tampilkan harga" dicentang)</span></label>
+            <input type="text" id="cover-price" class="input" maxlength="30" placeholder="Contoh: Rp68.000" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="cover-upload-image">Foto Produk Sendiri <span class="label-hint">(opsional — dipakai sebagai referensi gambar cover)</span></label>
+            <input type="file" class="input" id="cover-upload-image" accept="image/*">
+            <div id="cover-upload-preview" style="margin-top:8px;" hidden>
+              <img id="cover-upload-thumb" alt="Foto produk untuk cover" style="max-width:120px; border-radius:12px; display:block;">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-cover-clear-upload" style="margin-top:6px;">Hapus Foto</button>
+            </div>
+            <span class="field-hint">Kalau tidak upload, cover pakai foto produk Tab 2 kalau ada — kalau tidak ada juga, AI menggambar dari nama produk.</span>
+          </div>
 
           <div class="field">
             <label for="cover-text">Teks Cover <span class="label-hint">(maks 6 kata, paling kena 2&ndash;4 kata)</span></label>
@@ -3861,30 +3891,6 @@
         </div>
       </div>
 
-      <section class="package-section" aria-labelledby="sec-cal">
-        <div class="section-head">
-          <h3 id="sec-cal">Kalender Konten 30 Hari</h3>
-          <div class="head-actions">
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-cal-copy">Salin Kalender</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-cal-download">Unduh .md</button>
-          </div>
-        </div>
-        <p class="page-sub">Hook dirotasi dari 3 hook paket Tab 1, format digilir Video 30&ndash;60 dtk / Video 15 dtk / Carousel. Centang kalau sudah posting.</p>
-        <div id="cal-container" aria-live="polite"></div>
-      </section>
-
-      <section class="package-section" aria-labelledby="sec-capcut">
-        <div class="section-head">
-          <h3 id="sec-capcut">Template CapCut buat Cover &amp; Rangkaian Video</h3>
-        </div>
-        <p class="page-sub">Cover dari tab ini diunduh sebagai gambar 9:16, lalu dipasang sebagai thumbnail / frame pertama di CapCut. Template di bawah dicari lewat kata kunci di tab Template CapCut &mdash; nama template bisa berubah, jadi pakai kata kuncinya.</p>
-        <ul class="capcut-list">
-          <li><strong>Cover produk:</strong> cari &ldquo;cover produk&rdquo;, &ldquo;thumbnail TikTok&rdquo;, atau &ldquo;teks besar&rdquo; &mdash; pilih yang teksnya di atas dan produknya di tengah.</li>
-          <li><strong>Promo / diskon:</strong> cari &ldquo;promo diskon&rdquo;, &ldquo;harga coret&rdquo;, atau &ldquo;flash sale&rdquo; &mdash; cocok buat gaya Harga Coret.</li>
-          <li><strong>Sebelum&ndash;sesudah:</strong> cari &ldquo;before after&rdquo; atau &ldquo;sebelum sesudah&rdquo; &mdash; cocok buat gaya Sebelum&ndash;Sesudah.</li>
-          <li><strong>Rangkai video:</strong> impor klip Flow + cover ini sebagai frame pertama, tambah teks on-screen dari Tab 1, ekspor 1080&times;1920, 30fps.</li>
-        </ul>
-      </section>
     </section>
 
     <!-- TAB 6: TUTORIAL & WORKED EXAMPLE -->
@@ -3953,8 +3959,8 @@
             </div>
 
             <div class="guide-feature-item">
-              <h3>5. Tab 5 — Cover &amp; Kalender Konten 30 Hari</h3>
-              <p>Bikin cover TikTok 9:16 otomatis dari nama produk, hook, dan harga paket aktif (bisa tambah harga coret diskon). Di bawahnya ada <strong>Kalender Konten 30 Hari</strong> yang merotasi hook dan format harian lengkap dengan kotak centang posting dan kata kunci template CapCut.</p>
+              <h3>5. Tab 5 — Cover</h3>
+              <p>Bikin cover TikTok 9:16 otomatis — dari paket Tab 1 atau isi sendiri dengan foto produkmu. Pilih gaya cover, tulis teks, lalu unduh hasilnya.</p>
             </div>
 
             <div class="guide-feature-item">
@@ -4725,10 +4731,11 @@
           error: null,
           promptError: null,
           progress: null, // { done, total }
-          mode: '' // 'grid' | 'per-panel' — jalur gambar yang dipakai terakhir
+          mode: '', // 'grid' | 'per-panel' — jalur gambar yang dipakai terakhir
+          sheet: null // { dataUrl, mimeType } — sheet storyboard berlabel (artefak perencanaan)
         },
         motionTransfer: { // Motion Control (Tab 4): 1 gambar aktif + metadata video referensi
-          image: null, // { key, source: 'tab2'|'upload', resultId, name, sub, isAiModel, mimeType, dataUrl }
+          image: null, // { key, source: 'upload', resultId, name, sub, isAiModel, mimeType, dataUrl }
           video: null, // { name, durationSec, size }
           error: null,
           videoError: null,
@@ -4751,13 +4758,17 @@
           selectedStyleId: 'cover_teks_besar',
           coverText: '',
           coverTextTouched: false,
+          productName: '',
+          productNameTouched: false,
+          price: '',
+          priceTouched: false,
+          uploadImage: null, // { id, name, mimeType, base64, dataUrl } — foto upload sendiri di Tab Cover
           showPrice: true,
           originalPrice: '',
           status: 'empty', // empty | loading | error | ready
           error: null,
           progress: null, // { done, total }
-          results: [], // { id, styleId, styleLabel, aspectRatio, mimeType, dataUrl, createdAt }
-          calChecks: {} // { dayIdx: true } — centang posting kalender (sesi ini saja)
+          results: [] // { id, styleId, styleLabel, aspectRatio, mimeType, dataUrl, createdAt }
         }
       };
 
@@ -5205,6 +5216,21 @@
         // teks sudah terpilih, tinggal Ctrl+C (Windows) / Cmd+C (Mac).
         openManualCopyModal(text, label);
         return false;
+      }
+
+      // Feedback tombol salin: tombol menyala + centang 4 detik setelah
+      // copy berhasil, biar user yakin promptnya sudah tersalin.
+      function flashCopyButton(btn) {
+        if (!btn || btn.dataset.copyFlash) return;
+        btn.dataset.copyFlash = '1';
+        const original = btn.innerHTML;
+        btn.classList.add('btn-copy-flash');
+        btn.innerHTML = '✓ Tersalin';
+        setTimeout(() => {
+          btn.innerHTML = original;
+          btn.classList.remove('btn-copy-flash');
+          delete btn.dataset.copyFlash;
+        }, 4000);
       }
 
       // Storage persistence
@@ -6568,6 +6594,7 @@
               <button type="button" class="btn btn-ghost btn-sm" id="btn-sf-clear-results">Bersihkan Hasil</button>
             </div>
           </div>
+          <div class="safety-banner warn" style="margin-top:10px;"><div><strong>Jangan lupa unduh gambarnya!</strong> Prompt di atas memakai gambar yang kamu pilih sebagai frame awal di Flow — klik tombol <strong>Unduh</strong> di kartu gambarnya dulu, lalu upload gambar itu bareng promptnya di Flow.</div></div>
           <div class="flow-note" id="sf-results-estimate">Perkiraan: <strong>${resultsSelected.length} klip × ~24 kredit = ~${resEstCredits} kredit</strong> (Omni 720p, 8 dtk).</div>
           <div class="flow-list" style="margin-top:10px;">${sf.results.map((r) => `
             <div class="flow-item">
@@ -6763,18 +6790,18 @@
         root.querySelectorAll('[data-sf-copy]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const r = sf.results.find((x) => x.id === btn.dataset.sfCopy);
-            if (r) copyText(r.prompt, `Prompt Flow ${r.label}`);
+            if (r) copyText(r.prompt, `Prompt Flow ${r.label}`).then((ok) => { if (ok) flashCopyButton(btn); });
           });
         });
         const btnCopyAll = root.querySelector('#btn-sf-copy-all');
         if (btnCopyAll) btnCopyAll.addEventListener('click', () => {
-          copyText(sf.results.map((r) => `[${r.label} | ${r.durationSec}s | ${r.camera}]\n${r.prompt}`).join('\n\n'), 'Semua prompt video dari gambar');
+          copyText(sf.results.map((r) => `[${r.label} | ${r.durationSec}s | ${r.camera}]\n${r.prompt}`).join('\n\n'), 'Semua prompt video dari gambar').then((ok) => { if (ok) flashCopyButton(btnCopyAll); });
         });
         const btnCopySel = root.querySelector('#btn-sf-copy-selected');
         if (btnCopySel) btnCopySel.addEventListener('click', () => {
           const sel = sf.results.filter((r) => r.selected);
           if (!sel.length) { showToast('Pilih minimal 1 prompt dulu.'); return; }
-          copyText(sel.map((r) => `[${r.label} | ${r.durationSec}s | ${r.camera}]\n${r.prompt}`).join('\n\n'), 'Prompt video terpilih');
+          copyText(sel.map((r) => `[${r.label} | ${r.durationSec}s | ${r.camera}]\n${r.prompt}`).join('\n\n'), 'Prompt video terpilih').then((ok) => { if (ok) flashCopyButton(btnCopySel); });
         });
         const btnClear = root.querySelector('#btn-sf-clear-results');
         if (btnClear) btnClear.addEventListener('click', () => {
@@ -6798,9 +6825,10 @@
       // lalu tiap panel jadi 1 prompt video Flow (B1, first-frame-only, rule 13).
       // Durasi dipilih dulu (15/30/45/60 dtk, default 30). Jumlah panel HANYA 4
       // (grid 2x2, untuk 15 dtk) atau 9 (grid 3x3, untuk 30-60 dtk): dua grid
-      // yang crop-nya bersih ke 9:16. Anotasi panel = metadata HTML di app,
-      // TIDAK PERNAH dibakar ke gambar. Jalur gambar keyless-first; error gambar
-      // tidak pernah membuka modal pasang API key.
+      // yang crop-nya bersih ke 9:16. Anotasi panel = metadata HTML di app;
+      // teks HANYA dibakar ke gambar di Sheet Storyboard (artefak perencanaan,
+      // revisi No. 12) — panel bersih tetap tanpa teks, dipakai jadi first frame Flow.
+      // Jalur gambar keyless-first; error gambar tidak pernah membuka modal pasang API key.
       const SB_DURATIONS = [15, 30, 45, 60];
       const SB_STYLE_LINE = 'Warm natural daylight, authentic UGC creator framing, real lived-in home background.';
       const SB_SHOT_PLANS = {
@@ -7069,6 +7097,8 @@
           root.innerHTML = '<div class="flow-note">Belum ada storyboard. Pilih durasi, pastikan sumber naskah tersedia, lalu klik Buat Storyboard.</div>';
           if (totalLine) totalLine.hidden = true;
           if (copyAllBtn) copyAllBtn.disabled = true;
+          const sheetBtn0 = document.getElementById('btn-sb-make-sheet');
+          if (sheetBtn0) sheetBtn0.disabled = true;
           return;
         }
         const panels = sb.plan.panels;
@@ -7081,13 +7111,17 @@
             : `Total durasi panel: <strong>${total} detik</strong> - target ${target} detik. <button type="button" class="btn btn-ghost btn-sm" id="btn-sb-even">Bagi Rata</button>`;
         }
         if (copyAllBtn) copyAllBtn.disabled = !panels.some((p) => p.videoPrompt);
+        const sheetBtn = document.getElementById('btn-sb-make-sheet');
+        if (sheetBtn) sheetBtn.disabled = !panels.some((p) => p.imageDataUrl);
         root.innerHTML = `<div class="flow-list">${panels.map((p) => sbPanelCardHtml(p)).join('')}</div>`
-          + (sb.promptError ? `<p class="field-error" role="alert" style="margin-top:10px;">${escapeHtml(sb.promptError)} <button type="button" class="btn btn-secondary btn-sm" id="btn-sb-retry-prompts" style="margin-left:6px;">Tulis Ulang Prompt</button></p>` : '');
+          + (sb.promptError ? `<p class="field-error" role="alert" style="margin-top:10px;">${escapeHtml(sb.promptError)} <button type="button" class="btn btn-secondary btn-sm" id="btn-sb-retry-prompts" style="margin-left:6px;">Tulis Ulang Prompt</button></p>` : '')
+          + sbSheetSectionHtml()
+          + sbMasterPromptSectionHtml();
 
         root.querySelectorAll('[data-sb-copy]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const p = sb.plan.panels[Number(btn.dataset.sbCopy)];
-            if (p && p.videoPrompt) copyText(p.videoPrompt, `Prompt video Panel ${p.idx + 1}`);
+            if (p && p.videoPrompt) copyText(p.videoPrompt, `Prompt video Panel ${p.idx + 1}`).then((ok) => { if (ok) flashCopyButton(btn); });
           });
         });
         root.querySelectorAll('[data-sb-dl]').forEach((btn) => {
@@ -7102,6 +7136,14 @@
         if (evenBtn) evenBtn.addEventListener('click', () => sbEvenOutDurations());
         root.querySelectorAll('[data-sb-duration]').forEach((inp) => {
           inp.addEventListener('change', () => sbOnDurationChange(inp));
+        });
+        const dlSheetBtn = root.querySelector('#btn-sb-download-sheet');
+        if (dlSheetBtn) dlSheetBtn.addEventListener('click', () => sbDownloadSheet());
+        const copyMasterBtn = root.querySelector('#btn-sb-copy-master');
+        if (copyMasterBtn) copyMasterBtn.addEventListener('click', () => {
+          const masterText = sbBuildMasterPrompt();
+          if (!masterText) { showToast('Belum ada prompt video.'); return; }
+          copyText(masterText, 'Master prompt video').then((ok) => { if (ok) flashCopyButton(copyMasterBtn); });
         });
       }
 
@@ -7168,6 +7210,183 @@
         a.click();
         a.remove();
         showToast(`Panel ${idx + 1} diunduh`);
+      }
+
+      // ---- Sheet Storyboard berlabel + Master Prompt Video (revisi No. 12) ----
+      // Sheet = artefak perencanaan: panel + teks callout dibakar ke satu gambar.
+      // Panel bersih v7 TIDAK berubah — tetap tanpa teks, dipakai jadi first frame Flow.
+      function sbLoadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Gagal memuat gambar panel.'));
+          img.src = src;
+        });
+      }
+
+      function sbSheetGroups(panels) {
+        const n = panels.length;
+        const hookCount = Math.max(1, Math.round(n * 0.3));
+        const ctaCount = Math.max(1, Math.round(n * 0.3));
+        const fiturCount = Math.max(1, n - hookCount - ctaCount);
+        return [
+          { label: 'Hook & Pengenalan', panels: panels.slice(0, hookCount) },
+          { label: 'Fitur Unggulan', panels: panels.slice(hookCount, hookCount + fiturCount) },
+          { label: 'Detail & CTA', panels: panels.slice(hookCount + fiturCount) }
+        ].filter((g) => g.panels.length);
+      }
+
+      function sbWrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+          else line = test;
+        }
+        if (line) lines.push(line);
+        lines.slice(0, maxLines).forEach((ln, i) => ctx.fillText(ln, x, y + i * lineHeight));
+      }
+
+      async function sbBuildSheet() {
+        const sb = state.storyboard;
+        if (!sb.plan || !sb.plan.panels.length) { showToast('Buat storyboard dulu.'); return; }
+        const panels = sb.plan.panels.filter((p) => p.imageDataUrl);
+        if (!panels.length) { showToast('Belum ada gambar panel. Buat storyboard dulu.'); return; }
+        const btn = document.getElementById('btn-sb-make-sheet');
+        if (btn) btn.disabled = true;
+        try {
+          const imgs = await Promise.all(panels.map((p) => sbLoadImage(p.imageDataUrl)));
+          const imgByIdx = new Map(panels.map((p, i) => [p.idx, imgs[i]]));
+          const W = 1080, M = 48, GAP = 24;
+          const groups = sbSheetGroups(sb.plan.panels);
+          const titleH = 150;
+          let totalH = M + titleH + M;
+          const layouts = groups.map((g) => {
+            const n = g.panels.length;
+            const pw = Math.floor((W - M * 2 - GAP * (n - 1)) / n);
+            const ph = Math.floor(pw * 16 / 9);
+            const h = 16 + 56 + ph + 96 + 16;
+            totalH += h;
+            return { label: g.label, panels: g.panels, pw, ph, h };
+          });
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = totalH;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FBF6EC';
+          ctx.fillRect(0, 0, W, totalH);
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          let y = M;
+          ctx.fillStyle = '#2A2118';
+          ctx.font = '700 44px Georgia, serif';
+          ctx.fillText(sb.plan.productLock || 'Storyboard', M, y, W - M * 2);
+          y += 56;
+          ctx.fillStyle = '#8A7A63';
+          ctx.font = '24px system-ui, sans-serif';
+          ctx.fillText(sb.plan.durationSec + ' detik - ' + sb.plan.panelCount + ' panel - 1 gambar = 1 klip', M, y);
+          y += 94;
+          for (const sec of layouts) {
+            y += 16;
+            ctx.fillStyle = '#C98A2E';
+            ctx.fillRect(M, y, 8, 40);
+            ctx.fillStyle = '#2A2118';
+            ctx.font = '700 30px Georgia, serif';
+            ctx.fillText(sec.label, M + 20, y + 2);
+            y += 56;
+            let x = M;
+            for (const p of sec.panels) {
+              const img = imgByIdx.get(p.idx);
+              if (img) ctx.drawImage(img, x, y, sec.pw, sec.ph);
+              ctx.fillStyle = '#2A2118';
+              ctx.font = '700 22px system-ui, sans-serif';
+              sbWrapCanvasText(ctx, 'Panel ' + (p.idx + 1) + ' - ' + p.shotLabel, x, y + sec.ph + 12, sec.pw, 28, 1);
+              ctx.fillStyle = '#6D5B52';
+              ctx.font = '20px system-ui, sans-serif';
+              sbWrapCanvasText(ctx, p.vo || p.action || '', x, y + sec.ph + 44, sec.pw, 26, 3);
+              x += sec.pw + GAP;
+            }
+            y += sec.ph + 96;
+            y += 16;
+          }
+          sb.sheet = { dataUrl: canvas.toDataURL('image/png'), mimeType: 'image/png' };
+          renderStoryboardResults();
+          showToast('Sheet storyboard dibuat — lihat di bawah panel.');
+        } catch (_) {
+          showToast('Gagal membuat sheet. Coba lagi.');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      function sbDownloadSheet() {
+        const sb = state.storyboard;
+        if (!sb.sheet || !sb.sheet.dataUrl) { showToast('Belum ada sheet. Klik Buat Sheet dulu.'); return; }
+        const a = document.createElement('a');
+        a.href = sb.sheet.dataUrl;
+        a.download = 'storyboard-sheet-' + slugifyFilename(state.storyboard.productName || 'produk') + '-' + Date.now() + '.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Sheet storyboard diunduh');
+      }
+
+      // Master prompt video: diturunkan dari storyboard + produk (revisi No. 12).
+      // PRODUCT LOCK verbatim + kinetic typography dikunci per klip.
+      function sbBuildMasterPrompt() {
+        const sb = state.storyboard;
+        if (!sb.plan || !sb.plan.panels.length) return '';
+        const lock = sb.plan.productLock || 'the product';
+        const lines = [];
+        lines.push('VIDEO MASTER PROMPT - ' + sb.plan.durationSec + ' detik, ' + sb.plan.panelCount + ' klip (Flow / Omni Flash, 9:16).');
+        lines.push('');
+        lines.push('PRODUCT LOCK (pakai kalimat yang SAMA PERSIS di semua prompt klip, jangan diubah): ' + lock + '. Bentuk, warna, kemasan, dan label produk harus identik di setiap klip.');
+        lines.push('');
+        lines.push('KINETIC TYPOGRAPHY LOCK (teks di layar, kunci per klip): teks persis seperti tertulis di bawah, gaya serif tebal warna gelap di atas latar krem, posisi bawah-tengah, gerakan fade-in naik pelan. Jangan ubah ejaan, jangan tambah kata, jangan animasikan huruf per huruf.');
+        lines.push('');
+        sb.plan.panels.forEach((p) => {
+          const onScreen = (p.vo || p.action || '').trim();
+          lines.push('[Klip ' + (p.idx + 1) + ' | ' + p.shotLabel + ' | ' + p.durationSec + ' detik | kamera: ' + p.camera + ']');
+          lines.push('Shot: ' + p.shotPhrase + '. Aksi: ' + p.action + '.');
+          if (p.vo) lines.push('VO: "' + p.vo + '"');
+          lines.push('Teks layar: "' + onScreen + '"');
+          lines.push('Prompt klip: ' + (p.videoPrompt || '(belum ditulis)'));
+          lines.push('');
+        });
+        return lines.join('\n');
+      }
+
+      function sbSheetSectionHtml() {
+        const sb = state.storyboard;
+        if (!sb.sheet || !sb.sheet.dataUrl) return '';
+        return `
+  <div class="package-section" style="margin-top:16px;">
+    <div class="section-head"><h3>Sheet Storyboard Berlabel</h3>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-sb-download-sheet">Unduh Sheet</button>
+      </div>
+    </div>
+    <p class="page-sub" style="margin:10px 0;">Sheet ini artefak perencanaan — teks callout dibakar ke gambar. Panel bersih di atas tetap dipakai sebagai first frame di Flow.</p>
+    <img src="${sb.sheet.dataUrl}" alt="Sheet storyboard berlabel" style="width:100%; max-width:520px; border-radius:12px; border:1px solid #ddd;">
+  </div>`;
+      }
+
+      function sbMasterPromptSectionHtml() {
+        const sb = state.storyboard;
+        if (!sb.plan || !sb.plan.panels.some((p) => p.videoPrompt)) return '';
+        const text = sbBuildMasterPrompt();
+        return `
+  <div class="package-section" style="margin-top:16px;">
+    <div class="section-head"><h3>Master Prompt Video</h3>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-sb-copy-master">Salin Master Prompt</button>
+      </div>
+    </div>
+    <p class="page-sub" style="margin:10px 0;">Diturunkan dari storyboard + produk di atas — PRODUCT LOCK dan kinetic typography dikunci sama persis di semua klip.</p>
+    <textarea class="textarea" id="sb-master-prompt" rows="8" readonly>${escapeHtml(text)}</textarea>
+  </div>`;
       }
 
       async function retryStoryboardPanel(idx) {
@@ -7270,8 +7489,10 @@
         if (copyAllBtn) copyAllBtn.addEventListener('click', () => {
           const panels = (state.storyboard.plan?.panels || []).filter((p) => p.videoPrompt);
           if (!panels.length) { showToast('Belum ada prompt video.'); return; }
-          copyText(panels.map((p) => `[Panel ${p.idx + 1} | ${p.shotLabel} | ${p.durationSec} detik | ${p.camera}]\n${p.videoPrompt}`).join('\n\n'), 'Semua prompt video storyboard');
+          copyText(panels.map((p) => `[Panel ${p.idx + 1} | ${p.shotLabel} | ${p.durationSec} detik | ${p.camera}]\n${p.videoPrompt}`).join('\n\n'), 'Semua prompt video storyboard').then((ok) => { if (ok) flashCopyButton(copyAllBtn); });
         });
+        const makeSheetBtn = document.getElementById('btn-sb-make-sheet');
+        if (makeSheetBtn) makeSheetBtn.addEventListener('click', () => sbBuildSheet());
       }
 
       async function generateStoryboard() {
@@ -7593,25 +7814,13 @@
         if (!root) return;
         const mt = state.motionTransfer;
 
-        if (mt.image && mt.image.source === 'tab2' && !state.imageGen.results.some((r) => r.id === mt.image.resultId)) {
-          mt.image = null;
-        }
-
-        const tab2Results = state.imageGen.results || [];
-        const pickerHtml = tab2Results.length === 0
-          ? `<p class="flow-note" style="margin-top:0;">Belum ada gambar dari Foto Studio di sesi ini. Generate dulu di Tab 2, atau upload gambar sendiri di bawah.</p>`
-          : `<div class="sf-pick-grid" role="group" aria-label="Pilih gambar dari Foto Studio">${tab2Results.map((r) => {
-              const checked = Boolean(mt.image && mt.image.source === 'tab2' && mt.image.resultId === r.id);
-              return `<label class="sf-pick"><input type="checkbox" class="mt-pick-box" data-mt-pick="${escapeHtml(r.id)}" ${checked ? 'checked' : ''} aria-label="Pakai gambar ${escapeHtml(r.presetLabel)}"><img src="${r.dataUrl}" alt="Gambar ${escapeHtml(r.presetLabel)}"><span class="sf-pick-label">${escapeHtml(r.presetLabel)}</span>${r.isAiModel ? '<span class="meta-tag ai-model">Model AI</span>' : ''}<span class="sf-pick-sub">${escapeHtml(r.aspectRatio)}</span></label>`;
-            }).join('')}</div>`;
-
         const activeImageHtml = mt.image ? `
           <div class="sf-item" style="margin-top:10px;">
             <div class="sf-item-top">
               <img src="${mt.image.dataUrl}" alt="Gambar aktif: ${escapeHtml(mt.image.name)}">
               <div style="flex:1; min-width:0;">
                 <div class="sf-item-name">${escapeHtml(mt.image.name)}</div>
-                <div class="sf-item-sub">${mt.image.source === 'tab2' ? 'Dari Foto Studio' : 'Upload sendiri'}${mt.image.isAiModel ? ' • Model AI' : ''} • ${escapeHtml(mt.image.sub || 'Siap dipakai')}</div>
+                <div class="sf-item-sub">Upload sendiri${mt.image.isAiModel ? ' • Model AI' : ''} • ${escapeHtml(mt.image.sub || 'Siap dipakai')}</div>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="btn-mt-clear-image">Hapus</button>
             </div>
@@ -7659,10 +7868,9 @@
 
         root.innerHTML = `
           <div class="field">
-            <span class="fieldset-legend"><span class="step-num">1</span> Pilih gambar karakter/produk <span class="label-hint">(1 gambar aktif)</span></span>
-            ${pickerHtml}
+            <span class="fieldset-legend"><span class="step-num">1</span> Upload gambar karakter/produk <span class="label-hint">(1 gambar aktif)</span></span>
             <div class="field" style="margin-top:10px;">
-              <label for="mt-upload-image">Atau upload gambar sendiri <span class="label-hint">(JPG, PNG, WebP)</span></label>
+              <label for="mt-upload-image">Upload gambar <span class="label-hint">(JPG, PNG, WebP)</span></label>
               <input type="file" class="input" id="mt-upload-image" accept="image/*">
               <p class="field-error" id="err-mt-image" ${mt.imageError ? '' : 'hidden'}>${escapeHtml(mt.imageError || '')}</p>
             </div>
@@ -7684,32 +7892,6 @@
           </div>
           ${resultHtml}
         `;
-
-        // Wire: pilih gambar dari Foto Studio (1 gambar aktif)
-        root.querySelectorAll('[data-mt-pick]').forEach((box) => {
-          box.addEventListener('change', () => {
-            const resultId = box.dataset.mtPick;
-            mt.imageError = null;
-            mt.error = null;
-            if (box.checked) {
-              const r = state.imageGen.results.find((x) => x.id === resultId);
-              if (!r) { box.checked = false; return; }
-              mt.image = {
-                key: `tab2-${r.id}`,
-                source: 'tab2',
-                resultId: r.id,
-                name: r.presetLabel,
-                sub: r.aspectRatio,
-                isAiModel: !!r.isAiModel,
-                mimeType: r.mimeType,
-                dataUrl: r.dataUrl
-              };
-            } else {
-              mt.image = null;
-            }
-            renderMotionTransfer();
-          });
-        });
 
         // Wire: upload gambar sendiri
         const imgInput = root.querySelector('#mt-upload-image');
@@ -7802,7 +7984,7 @@
 
         const copyBtn = root.querySelector('#btn-mt-copy');
         if (copyBtn) copyBtn.addEventListener('click', () => {
-          if (mt.result && mt.result.prompt) copyText(mt.result.prompt, 'Prompt Motion Control');
+          if (mt.result && mt.result.prompt) copyText(mt.result.prompt, 'Prompt Motion Control').then((ok) => { if (ok) flashCopyButton(copyBtn); });
         });
 
         const clearResBtn = root.querySelector('#btn-mt-clear-result');
@@ -8631,7 +8813,7 @@
 
         // Wire output actions
         document.getElementById('btn-save-project').addEventListener('click', () => savePackageToProjects(pkg));
-        document.getElementById('btn-copy-all').addEventListener('click', () => copyText(formatPackageAsText(pkg, false), 'Seluruh paket'));
+        document.getElementById('btn-copy-all').addEventListener('click', (e) => { const btn = e.currentTarget; copyText(formatPackageAsText(pkg, false), 'Seluruh paket').then((ok) => { if (ok) flashCopyButton(btn); }); });
         document.getElementById('btn-export-txt').addEventListener('click', () => {
           downloadFile(`${slugifyFilename(pkg.input.productName)}.txt`, formatPackageAsText(pkg, false), 'text/plain;charset=utf-8');
           showToast('File .txt diunduh');
@@ -8680,27 +8862,31 @@
             }
           });
         });
-        document.getElementById('btn-copy-all-hooks').addEventListener('click', () => {
+        document.getElementById('btn-copy-all-hooks').addEventListener('click', (e) => {
+          const btn = e.currentTarget;
           const text = pkg.hooks.map((h, i) => `${i + 1}. (${h.angle}) ${h.text}${h.visual ? ` [Visual: ${h.visual}]` : ''}`).join('\n');
-          copyText(text, '3 pilihan hook');
+          copyText(text, '3 pilihan hook').then((ok) => { if (ok) flashCopyButton(btn); });
         });
-        document.getElementById('btn-copy-script').addEventListener('click', () => {
+        document.getElementById('btn-copy-script').addEventListener('click', (e) => {
+          const btn = e.currentTarget;
           const text = pkg.scriptBeats.map((b) => `[${b.time}] ${b.section}\nVisual: ${b.visual}\nUcapan: ${b.spoken}`).join('\n\n');
-          copyText(text, 'Naskah video');
+          copyText(text, 'Naskah video').then((ok) => { if (ok) flashCopyButton(btn); });
         });
-        document.getElementById('btn-copy-vo').addEventListener('click', () => copyText(pkg.voiceOver, 'Teks voice-over'));
-        document.getElementById('btn-copy-ost').addEventListener('click', () => {
+        document.getElementById('btn-copy-vo').addEventListener('click', (e) => { const btn = e.currentTarget; copyText(pkg.voiceOver, 'Teks voice-over').then((ok) => { if (ok) flashCopyButton(btn); }); });
+        document.getElementById('btn-copy-ost').addEventListener('click', (e) => {
+          const btn = e.currentTarget;
           const text = pkg.onScreenText.map((o) => `[${o.time}] ${o.line}`).join('\n');
-          copyText(text, 'Teks di layar');
+          copyText(text, 'Teks di layar').then((ok) => { if (ok) flashCopyButton(btn); });
         });
-        document.getElementById('btn-copy-caption').addEventListener('click', () => {
-          copyText(`${pkg.caption}\n\n${(pkg.hashtags || []).join(' ')}`, 'Caption dan hashtag');
+        document.getElementById('btn-copy-caption').addEventListener('click', (e) => {
+          const btn = e.currentTarget;
+          copyText(`${pkg.caption}\n\n${(pkg.hashtags || []).join(' ')}`, 'Caption dan hashtag').then((ok) => { if (ok) flashCopyButton(btn); });
         });
 
         container.querySelectorAll('[data-action="copy-hook"]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.dataset.idx);
-            copyText(pkg.hooks[idx].text, `Hook ${idx + 1}`);
+            copyText(pkg.hooks[idx].text, `Hook ${idx + 1}`).then((ok) => { if (ok) flashCopyButton(btn); });
           });
         });
 
@@ -9381,7 +9567,7 @@
             } else if (action === 'video-prompt') {
               const text = target.videoPrompt || '';
               if (text) {
-                await copyText(text, 'Prompt video disalin. Tempel di Google Flow dengan gambar ini sebagai frame awal');
+                if (await copyText(text, 'Prompt video disalin. Tempel di Google Flow dengan gambar ini sebagai frame awal')) flashCopyButton(btn);
               }
             } else if (action === 'delete') {
               state.imageGen.results = state.imageGen.results.filter((r) => r.id !== id);
@@ -10051,7 +10237,6 @@
         }
       ];
       const COVER_SUFFIX = ' The headline text must be spelled exactly as written, in Indonesian. No watermark, no extra logos, no extra text besides the headline and labels above.';
-      const CAL_FORMATS = ['Video 30–60 dtk', 'Video 15 dtk', 'Carousel'];
 
       function shortenCoverHeadline(hook) {
         const clean = String(hook || '').replace(/\s+/g, ' ').trim();
@@ -10096,6 +10281,8 @@
         if (pkg && state.coverGen.pkgId !== pkg.id) {
           state.coverGen.pkgId = pkg.id;
           state.coverGen.coverTextTouched = false;
+          state.coverGen.productNameTouched = false;
+          state.coverGen.priceTouched = false;
           state.coverGen.originalPrice = '';
           const origPriceEl = document.getElementById('cover-original-price');
           if (origPriceEl) origPriceEl.value = '';
@@ -10104,13 +10291,10 @@
         if (summary) {
           if (!pkg) {
             summary.innerHTML = `
-            <div class="state-box">
-              <h2>Belum ada paket aktif</h2>
-              <p>Cover dibuat dari paket Tab 1 (nama produk, hook, harga). Buat dulu paketnya, atau pilih dari Proyek Tersimpan.</p>
-              <div class="state-actions">
-                <button type="button" class="btn btn-primary btn-sm" id="btn-cover-goto-naskah">Buat Paket di Tab 1</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-cover-pick-pkg">Pilih Paket Tersimpan</button>
-              </div>
+            <div class="flow-note" style="margin-top:0;">Mode sendiri: isi nama produk, harga, dan foto di bawah — cover bisa dibuat tanpa paket Tab 1. Kalau ada paket aktif, kolomnya terisi otomatis dari paket.</div>
+            <div class="state-actions" style="margin-top:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-cover-goto-naskah">Buat Paket di Tab 1</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-cover-pick-pkg">Pilih Paket Tersimpan</button>
             </div>`;
             const go = document.getElementById('btn-cover-goto-naskah');
             if (go) go.addEventListener('click', () => { switchTab('naskah'); if (els.prodInput) els.prodInput.focus(); });
@@ -10118,14 +10302,14 @@
             if (pick) pick.addEventListener('click', () => toggleProjectsDrawer(true));
           } else {
             const hook = coverActiveHookText(pkg);
-            const ref = state.imageGen.refFile;
+            const ref = coverRefFile();
             summary.innerHTML = `
             <div class="output-meta-row">
               <span class="meta-tag">${escapeHtml(pkg.input.productName || 'Produk')}</span>
               ${pkg.input.price ? `<span class="meta-tag mono">${escapeHtml(pkg.input.price)}</span>` : ''}
               <span class="meta-tag">Hook: ${escapeHtml(hook || '-')}</span>
             </div>
-            <p class="page-sub" style="margin:8px 0 0;">${ref ? `Foto produk dipakai: ${escapeHtml(ref.name || 'foto Tab 2')}.` : 'Belum ada foto produk di Tab 2 — cover digambar AI dari nama produk saja, hasilnya bisa meleset.'}</p>`;
+            <p class="page-sub" style="margin:8px 0 0;">${ref ? `Foto produk dipakai: ${escapeHtml(ref.name || 'foto')}.` : 'Belum ada foto produk — cover digambar AI dari nama produk saja, hasilnya bisa meleset.'}</p>`;
           }
         }
         const textInput = document.getElementById('cover-text');
@@ -10136,26 +10320,43 @@
             state.coverGen.coverText = textInput.value;
           }
         }
+        const nameInput = document.getElementById('cover-product-name');
+        if (nameInput && !state.coverGen.productNameTouched) {
+          nameInput.value = pkg ? (pkg.input.productName || '') : (state.coverGen.productName || '');
+        }
+        const priceInput = document.getElementById('cover-price');
+        if (priceInput && !state.coverGen.priceTouched) {
+          priceInput.value = pkg ? (pkg.input.price || '') : (state.coverGen.price || '');
+        }
         const origPriceEl = document.getElementById('cover-original-price');
         if (origPriceEl && document.activeElement !== origPriceEl) {
           origPriceEl.value = state.coverGen.originalPrice || '';
         }
         renderCoverStyles();
         renderCoverResults();
-        renderCalendar();
+      }
+
+      // Referensi gambar cover: foto upload sendiri di Tab Cover didahulukan,
+      // lalu foto produk Tab 2. Tanpa keduanya, AI menggambar dari nama produk.
+      function coverRefFile() {
+        if (state.coverGen.uploadImage) return state.coverGen.uploadImage;
+        return state.imageGen.refFile || null;
       }
 
       function buildCoverPreset() {
         const style = COVER_STYLES.find((s) => s.id === state.coverGen.selectedStyleId) || COVER_STYLES[0];
         const pkg = coverPkg();
-        const productName = (pkg && pkg.input.productName) || 'Produk Affiliate';
-        const ref = state.imageGen.refFile;
+        const nameInput = document.getElementById('cover-product-name');
+        const productName = ((nameInput && nameInput.value.trim()) || (pkg && pkg.input.productName) || 'Produk Affiliate');
+        const ref = coverRefFile();
         const productSeg = ref
           ? 'The exact product from the reference image, kept faithful in shape, color, packaging, and label'
           : `The product "${productName}" (no reference photo — draw it from its name)`;
         const rawText = ((document.getElementById('cover-text') || {}).value || '').trim();
         const text = shortenCoverHeadline(rawText);
-        const price = (state.coverGen.showPrice && pkg && pkg.input.price) ? pkg.input.price : '';
+        const priceInput = document.getElementById('cover-price');
+        const priceVal = ((priceInput && priceInput.value.trim()) || (pkg && pkg.input.price) || '');
+        const price = state.coverGen.showPrice ? priceVal : '';
         const origPrice = ((document.getElementById('cover-original-price') || {}).value || state.coverGen.originalPrice || '').trim();
         const prompt = style.prompt
           .replaceAll('{PRODUCT}', productSeg)
@@ -10273,17 +10474,13 @@
           return;
         }
         const pkg = coverPkg();
-        if (!pkg) {
-          showToast('Buat paket dulu di Tab 1.');
-          switchTab('naskah');
-          return;
-        }
         const style = COVER_STYLES.find((s) => s.id === state.coverGen.selectedStyleId) || COVER_STYLES[0];
         const errOrig = document.getElementById('err-cover-original-price');
         if (errOrig) { errOrig.textContent = ''; errOrig.hidden = true; }
         if (style.id === 'cover_harga_coret') {
-          if (!pkg.input.price || !state.coverGen.showPrice) {
-            showToast('Gaya Harga Coret butuh harga dari paket — aktifkan "Tampilkan harga" dan pastikan paket punya harga.');
+          const effPrice = ((document.getElementById('cover-price') || {}).value || '').trim() || (pkg && pkg.input.price) || '';
+          if (!effPrice || !state.coverGen.showPrice) {
+            showToast('Gaya Harga Coret butuh harga — isi Harga Promo dan aktifkan "Tampilkan harga".');
             return;
           }
           const origInput = document.getElementById('cover-original-price');
@@ -10303,9 +10500,12 @@
         const countRaw = countSel ? parseInt(countSel.value, 10) : 1;
         const count = [1, 2, 4].includes(countRaw) ? countRaw : 1;
         const preset = buildCoverPreset();
-        const productNote = (pkg.input.productName || '')
-          + (pkg.input.price && state.coverGen.showPrice ? ` Harga: ${pkg.input.price}.` : '');
-        const refFiles = state.imageGen.refFile ? [state.imageGen.refFile] : [];
+        const effName = ((document.getElementById('cover-product-name') || {}).value || '').trim() || (pkg && pkg.input.productName) || '';
+        const effPrice = ((document.getElementById('cover-price') || {}).value || '').trim() || (pkg && pkg.input.price) || '';
+        const productNote = effName
+          + (effPrice && state.coverGen.showPrice ? ` Harga: ${effPrice}.` : '');
+        const coverRef = coverRefFile();
+        const refFiles = coverRef ? [coverRef] : [];
         const btn = document.getElementById('btn-generate-cover');
         state.coverGen.status = 'loading';
         state.coverGen.error = null;
@@ -10363,79 +10563,6 @@
         }
       }
 
-      // ----- Kalender Konten 30 hari -----
-      function calendarRows(pkg) {
-        const hooks = (pkg && Array.isArray(pkg.hooks) && pkg.hooks.length)
-          ? pkg.hooks
-          : [{ text: 'Hook dari paket (buat paket dulu)' }];
-        const rows = [];
-        const today = new Date();
-        const fmtDate = (d) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
-        for (let i = 0; i < 30; i++) {
-          const d = new Date(today);
-          d.setDate(today.getDate() + i);
-          rows.push({
-            day: i + 1,
-            date: fmtDate(d),
-            hook: hooks[i % hooks.length].text || '',
-            format: CAL_FORMATS[i % CAL_FORMATS.length]
-          });
-        }
-        return rows;
-      }
-
-      function calendarMarkdown(pkg) {
-        const lines = [`# Kalender Konten 30 Hari — ${pkg ? pkg.input.productName : 'Produk'}`, ''];
-        calendarRows(pkg).forEach((r) => {
-          lines.push(`- [${state.coverGen.calChecks[r.day] ? 'x' : ' '}] Hari ${r.day} (${r.date}) — ${r.format}: ${r.hook}`);
-        });
-        return lines.join('\n');
-      }
-
-      function renderCalendar() {
-        const box = document.getElementById('cal-container');
-        if (!box) return;
-        const pkg = coverPkg();
-        if (!pkg) {
-          box.innerHTML = `
-            <div class="state-box">
-              <h2>Kalender butuh paket aktif</h2>
-              <p>Hook 30 hari dirotasi dari 3 hook paket Tab 1. Buat paket dulu, kalender langsung keisi.</p>
-              <div class="state-actions">
-                <button type="button" class="btn btn-primary btn-sm" id="btn-cal-goto-naskah">Buat Paket di Tab 1</button>
-              </div>
-            </div>`;
-          const go = document.getElementById('btn-cal-goto-naskah');
-          if (go) go.addEventListener('click', () => { switchTab('naskah'); if (els.prodInput) els.prodInput.focus(); });
-          return;
-        }
-        const rows = calendarRows(pkg);
-        box.innerHTML = `
-          <div class="cal-wrap">
-            <table class="cal-table">
-              <thead><tr><th>Hari</th><th>Tanggal</th><th>Hook (rotasi)</th><th>Format</th><th>Posting</th></tr></thead>
-              <tbody>
-                ${rows.map((r) => `
-                  <tr class="${state.coverGen.calChecks[r.day] ? 'done' : ''}">
-                    <td><strong>${r.day}</strong></td>
-                    <td>${escapeHtml(r.date)}</td>
-                    <td>${escapeHtml(r.hook)}</td>
-                    <td>${escapeHtml(r.format)}</td>
-                    <td><input type="checkbox" data-cal-day="${r.day}" ${state.coverGen.calChecks[r.day] ? 'checked' : ''} aria-label="Tandai hari ${r.day} sudah posting"></td>
-                  </tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-          <p class="page-sub" style="margin:10px 0 0;">Centang hilang kalau halaman di-refresh — salin atau unduh kalendernya buat arsip.</p>`;
-        box.querySelectorAll('[data-cal-day]').forEach((cb) => {
-          cb.addEventListener('change', () => {
-            const day = Number(cb.dataset.calDay);
-            if (cb.checked) state.coverGen.calChecks[day] = true;
-            else delete state.coverGen.calChecks[day];
-            if (cb.closest('tr')) cb.closest('tr').classList.toggle('done', cb.checked);
-          });
-        });
-      }
 
       function bindCoverEvents() {
         const textInput = document.getElementById('cover-text');
@@ -10451,6 +10578,48 @@
           const errOrig = document.getElementById('err-cover-original-price');
           if (errOrig) { errOrig.textContent = ''; errOrig.hidden = true; }
         });
+        const coverNameInput = document.getElementById('cover-product-name');
+        if (coverNameInput) coverNameInput.addEventListener('input', () => {
+          state.coverGen.productName = coverNameInput.value;
+          state.coverGen.productNameTouched = true;
+        });
+        const coverPriceInput = document.getElementById('cover-price');
+        if (coverPriceInput) coverPriceInput.addEventListener('input', () => {
+          state.coverGen.price = coverPriceInput.value;
+          state.coverGen.priceTouched = true;
+        });
+        const coverUploadInput = document.getElementById('cover-upload-image');
+        if (coverUploadInput) coverUploadInput.addEventListener('change', async () => {
+          const file = coverUploadInput.files && coverUploadInput.files[0];
+          coverUploadInput.value = '';
+          if (!file) return;
+          if (!file.type || !file.type.startsWith('image/')) { showToast('Pilih file gambar (JPG, PNG, WebP).'); return; }
+          try {
+            const dataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ''));
+              reader.onerror = () => reject(new Error('read'));
+              reader.readAsDataURL(file);
+            });
+            state.coverGen.uploadImage = { id: 'cover-upload', name: file.name, mimeType: file.type, base64: (dataUrl.split(',')[1] || ''), dataUrl };
+            const thumb = document.getElementById('cover-upload-thumb');
+            const prev = document.getElementById('cover-upload-preview');
+            if (thumb) thumb.src = dataUrl;
+            if (prev) prev.hidden = false;
+            renderCoverTab();
+          } catch (_) {
+            showToast('Gagal membaca gambar.');
+          }
+        });
+        const coverClearUploadBtn = document.getElementById('btn-cover-clear-upload');
+        if (coverClearUploadBtn) coverClearUploadBtn.addEventListener('click', () => {
+          state.coverGen.uploadImage = null;
+          const thumb = document.getElementById('cover-upload-thumb');
+          const prev = document.getElementById('cover-upload-preview');
+          if (thumb) thumb.src = '';
+          if (prev) prev.hidden = true;
+          renderCoverTab();
+        });
         const btn = document.getElementById('btn-generate-cover');
         if (btn) btn.addEventListener('click', handleGenerateCover);
         const clearBtn = document.getElementById('btn-cover-clear-all');
@@ -10461,19 +10630,6 @@
           idbDeleteByFilter(currentImagePkgId(), 'cover');
           renderCoverResults();
           showToast('Hasil cover dibersihkan');
-        });
-        const copyBtn = document.getElementById('btn-cal-copy');
-        if (copyBtn) copyBtn.addEventListener('click', async () => {
-          const pkg = coverPkg();
-          if (!pkg) { showToast('Buat paket dulu di Tab 1.'); return; }
-          await copyText(calendarMarkdown(pkg), 'Kalender 30 hari disalin');
-        });
-        const dlBtn = document.getElementById('btn-cal-download');
-        if (dlBtn) dlBtn.addEventListener('click', () => {
-          const pkg = coverPkg();
-          if (!pkg) { showToast('Buat paket dulu di Tab 1.'); return; }
-          downloadFile(`kalender-30-hari-${slugifyFilename(pkg.input.productName)}-${Date.now()}.md`, calendarMarkdown(pkg), 'text/markdown');
-          showToast('Kalender diunduh (.md)');
         });
       }
 
@@ -10488,7 +10644,12 @@
           if (t && !t.disabled) haptic(10);
         });
 
-        document.querySelectorAll('.example-chip').forEach((btn) => btn.addEventListener('click', () => applyExampleProduct(btn.dataset.example)));
+        const exampleSelect = document.getElementById('example-select');
+        if (exampleSelect) exampleSelect.addEventListener('change', () => {
+          const key = exampleSelect.value;
+          exampleSelect.value = '';
+          if (key) applyExampleProduct(key);
+        });
 
         // Toggle Satuan/Batch (Tab 1), strip paket aktif, empty-state Tab 2/3,
         // dan navigasi tab lewat keyboard.
